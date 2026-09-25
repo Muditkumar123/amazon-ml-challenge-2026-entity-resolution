@@ -112,8 +112,12 @@ def train_point(exp_id: str, train_s1: int | None, rounds: int, threads: int) ->
         "early_stopping_rows": int(es.sum()),
         "best_iteration": int(booster.best_iteration),
         "round_cap": rounds,
-        "rounds_run": int(booster.current_iteration()),
-        "hit_round_cap": bool(booster.current_iteration() >= rounds),
+        # lgb.train returns the booster truncated to best_iteration, so the number of
+        # rounds run is inferred: early stopping needs `early_stopping_rounds` rounds
+        # without improvement, so a best iteration within that window of the cap means
+        # training ran to the cap without stopping.
+        "rounds_run": int(min(rounds, booster.best_iteration + config.model.early_stopping_rounds)),
+        "hit_round_cap": bool(booster.best_iteration > rounds - config.model.early_stopping_rounds),
         "best_score": {k: dict(v) for k, v in booster.best_score.items()},
         "load_seconds": round(load_seconds, 1),
         "train_seconds": round(train_seconds, 1),
@@ -268,7 +272,9 @@ def summarize(exp_ids: list[str], base: str, out: Path) -> pd.DataFrame:
         rows.append({
             "exp": exp, "train_s1": tr["sample_s1"], "positive_pairs": tr["positive_pairs"],
             "negative_pairs": tr["negative_pairs"], "best_iteration": tr["best_iteration"],
-            "rounds_run": tr.get("rounds_run"), "round_cap": tr["round_cap"], "threshold": val["threshold"],
+            "rounds_run": min(tr["round_cap"], tr["best_iteration"] + config.model.early_stopping_rounds),
+            "hit_round_cap": tr["best_iteration"] > tr["round_cap"] - config.model.early_stopping_rounds,
+            "round_cap": tr["round_cap"], "threshold": val["threshold"],
             "pair_precision": m["pair_precision"], "pair_recall": m["pair_recall"],
             "macro_precision": m["macro_precision"], "macro_recall": m["macro_recall"],
             "macro_f0_5": m["macro_f0_5"], "cross_fitted_f0_5": val["cross_fitted"]["macro_f0_5"],

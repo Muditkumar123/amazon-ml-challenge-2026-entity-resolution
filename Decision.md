@@ -1280,3 +1280,21 @@ know something LightGBM does not?".
 
 **Next validation step:**
 Start EXP-006A–D once the ladder's scale is selected.
+
+**DEC-019 addendum — pre-declared rules (pipeline, 2026-09-26 02:40, written before
+EXP-005C/D results existed; EXP-005R/A/B were known):**
+- **EXP-005E (full FIT_POOL) runs** only if EXP-005D − EXP-005C ≥ +0.0005 macro F0.5
+  on LEGACY_DEV_V1 and the paired S1 bootstrap 95% CI lower bound is > 0. Otherwise
+  the ladder is taken to have flattened.
+- **AUDIT_V2 finalists (at most 2):**
+  - The best LEGACY_DEV_V1 rung by macro F0.5, plus EXP-005A (100k, the current
+    production training scale). This measures DELTA_VS_100K on AUDIT_V2.
+  - If EXP-005A is itself the best, the finalists are the two best rungs.
+  - Thresholds stay those tuned on LEGACY_DEV_V1. Models and thresholds are frozen
+    (sha256 recorded) before AUDIT_V2 is read.
+- **Report-field correction:** in EXP-005R and EXP-005A, `training.rounds_run` and
+  `hit_round_cap` in `report.json` were computed with a wrong rule. `lgb.train`
+  returns the booster truncated to its best iteration, so both fields reflect
+  best_iteration. The ladder summary recomputes both for every rung as
+  best_iteration + 50 (capped) and best_iteration > cap − 50. The code was fixed from
+  EXP-005B on.
