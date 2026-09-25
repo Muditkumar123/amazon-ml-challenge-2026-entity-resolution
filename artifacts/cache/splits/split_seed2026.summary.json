@@ -1,0 +1,33 @@
+{
+  "seed": 2026,
+  "folds": {
+    "fit": 1765458,
+    "val": 441363
+  },
+  "fit_dev": 100000,
+  "val_dev": 50000,
+  "singleton_rate_by_fold": {
+    "fit": 0.05584839741302257,
+    "val": 0.055847454362962005
+  },
+  "country_by_subset": {
+    "fit": {
+      "US": 0.5998,
+      "India": 0.4002
+    },
+    "val": {
+      "US": 0.5998,
+      "India": 0.4002
+    },
+    "fit_dev": {
+      "US": 0.5992,
+      "India": 0.4008
+    },
+    "val_dev": {
+      "US": 0.6016,
+      "India": 0.3984
+    }
+  },
+  "singleton_rate_val_dev": 0.05514,
+  "mean_true_val_dev": 3.4552
+}

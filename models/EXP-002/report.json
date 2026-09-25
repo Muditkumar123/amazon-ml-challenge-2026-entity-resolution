@@ -1,0 +1,217 @@
+{
+  "experiment_id": "EXP-002",
+  "candidate_signature": "5f54f8928be9",
+  "candidates": {
+    "val_dev": {
+      "s1_entities": 50000,
+      "true_pairs": 172760,
+      "candidate_pairs": 1345822,
+      "blocking_recall": 0.9577564250984024,
+      "candidate_pair_precision": 0.12294493625457155,
+      "candidates_per_s1": {
+        "mean": 26.91644,
+        "median": 27.0,
+        "p90": 32.0,
+        "p95": 34.0,
+        "max": 40
+      },
+      "per_source": {
+        "S2": {
+          "true_pairs": 83425,
+          "recall": 0.9575307162121666,
+          "candidates_per_s1": {
+            "mean": 13.4566,
+            "median": 13.0,
+            "p90": 16.0,
+            "p95": 18.0,
+            "max": 20
+          }
+        },
+        "S3": {
+          "true_pairs": 89335,
+          "recall": 0.9579672021044383,
+          "candidates_per_s1": {
+            "mean": 13.45984,
+            "median": 13.0,
+            "p90": 16.0,
+            "p95": 18.0,
+            "max": 20
+          }
+        }
+      },
+      "recall_by_country": {
+        "India": 0.9262395251396648,
+        "US": 0.9785818657232946
+      },
+      "recall_at_k": {
+        "union@1": 0.6059967585089141,
+        "addr_word@1": 0.38429034498726555,
+        "name_addr_word@1": 0.4243111831442464,
+        "char3_addr@1": 0.4526047696225978,
+        "union@2": 0.8343713822644131,
+        "addr_word@2": 0.6183780967816624,
+        "name_addr_word@2": 0.6696399629543875,
+        "char3_addr@2": 0.7260476962259782,
+        "union@3": 0.9152350081037277,
+        "addr_word@3": 0.7321428571428571,
+        "name_addr_word@3": 0.7850254688585321,
+        "char3_addr@3": 0.8563614262560778,
+        "union@5": 0.9513313266959944,
+        "addr_word@5": 0.804960639036814,
+        "name_addr_word@5": 0.8472505209539245,
+        "char3_addr@5": 0.9230898356100949,
+        "union@10": 0.9577564250984024,
+        "addr_word@10": 0.804960639036814,
+        "name_addr_word@10": 0.8472505209539245,
+        "char3_addr@10": 0.9403912942810836,
+        "union@15": 0.9577564250984024,
+        "addr_word@15": 0.804960639036814,
+        "name_addr_word@15": 0.8472505209539245,
+        "char3_addr@15": 0.9403912942810836,
+        "union@20": 0.9577564250984024,
+        "addr_word@20": 0.804960639036814,
+        "name_addr_word@20": 0.8472505209539245,
+        "char3_addr@20": 0.9403912942810836
+      },
+      "oracle_macro_f0_5": 0.9845648458970528,
+      "non_singletons_fully_covered": 0.8777385009419385,
+      "zero_candidate_rate_singletons": 0.0,
+      "zero_candidate_rate_non_singletons": 0.0
+    },
+    "fit_dev": {
+      "s1_entities": 100000,
+      "true_pairs": 346320,
+      "candidate_pairs": 2693666,
+      "blocking_recall": 0.9576345576345576,
+      "candidate_pair_precision": 0.12312142633867748,
+      "candidates_per_s1": {
+        "mean": 26.93666,
+        "median": 27.0,
+        "p90": 32.0,
+        "p95": 34.0,
+        "max": 40
+      },
+      "per_source": {
+        "S2": {
+          "true_pairs": 167388,
+          "recall": 0.9574222763877936,
+          "candidates_per_s1": {
+            "mean": 13.46946,
+            "median": 13.0,
+            "p90": 16.0,
+            "p95": 18.0,
+            "max": 20
+          }
+        },
+        "S3": {
+          "true_pairs": 178932,
+          "recall": 0.9578331433170143,
+          "candidates_per_s1": {
+            "mean": 13.4672,
+            "median": 13.0,
+            "p90": 16.0,
+            "p95": 18.0,
+            "max": 20
+          }
+        }
+      },
+      "recall_by_country": {
+        "India": 0.9261765743453877,
+        "US": 0.9787003244608791
+      },
+      "recall_at_k": {
+        "union@1": 0.6033783783783784,
+        "addr_word@1": 0.38316297066297067,
+        "name_addr_word@1": 0.42348983598983597,
+        "char3_addr@1": 0.45183933933933934,
+        "union@2": 0.8329204204204205,
+        "addr_word@2": 0.6166435666435667,
+        "name_addr_word@2": 0.6690661815661816,
+        "char3_addr@2": 0.7249509124509125,
+        "union@3": 0.914480826980827,
+        "addr_word@3": 0.7296488796488797,
+        "name_addr_word@3": 0.7840956340956341,
+        "char3_addr@3": 0.8551137676137676,
+        "union@5": 0.951051051051051,
+        "addr_word@5": 0.8024486024486025,
+        "name_addr_word@5": 0.8465754215754215,
+        "char3_addr@5": 0.9226235851235851,
+        "union@10": 0.9576345576345576,
+        "addr_word@10": 0.8024486024486025,
+        "name_addr_word@10": 0.8465754215754215,
+        "char3_addr@10": 0.9396223146223146,
+        "union@15": 0.9576345576345576,
+        "addr_word@15": 0.8024486024486025,
+        "name_addr_word@15": 0.8465754215754215,
+        "char3_addr@15": 0.9396223146223146,
+        "union@20": 0.9576345576345576,
+        "addr_word@20": 0.8024486024486025,
+        "name_addr_word@20": 0.8465754215754215,
+        "char3_addr@20": 0.9396223146223146
+      },
+      "oracle_macro_f0_5": 0.9846211120982872,
+      "non_singletons_fully_covered": 0.8779410830386073,
+      "zero_candidate_rate_singletons": 0.0,
+      "zero_candidate_rate_non_singletons": 0.0
+    }
+  },
+  "training": {
+    "rows": 2693666,
+    "positives": 331648,
+    "early_stopping_rows": 269751,
+    "best_iteration": 2000,
+    "seconds": 342.3
+  },
+  "validation": {
+    "threshold": 0.69,
+    "at_tuned_threshold": {
+      "entities": 50000,
+      "macro_f0_5": 0.9553113284371499,
+      "macro_precision": 0.9757648412698413,
+      "macro_recall": 0.9122736746031748,
+      "pair_precision": 0.9847253187705103,
+      "pair_recall": 0.9101470247742534,
+      "singleton_entities": 2757,
+      "singleton_accuracy": 0.9332607907145448,
+      "non_singleton_f0_5": 0.9565981504531358,
+      "empty_prediction_rate": 0.05986,
+      "predicted_pairs": 159676
+    },
+    "at_threshold_0_5": {
+      "entities": 50000,
+      "macro_f0_5": 0.9515412436340916,
+      "macro_precision": 0.9666319365079364,
+      "macro_recall": 0.9236481507936508,
+      "pair_precision": 0.974490262411996,
+      "pair_recall": 0.9253878212549201,
+      "singleton_entities": 2757,
+      "singleton_accuracy": 0.8857453754080522,
+      "non_singleton_f0_5": 0.9553809491714028,
+      "empty_prediction_rate": 0.05562,
+      "predicted_pairs": 164055
+    },
+    "cross_fitted": {
+      "macro_f0_5": 0.9553113284371498,
+      "halves": [
+        {
+          "threshold": 0.69,
+          "macro_f0_5": 0.9549650002294271,
+          "entities": 24942
+        },
+        {
+          "threshold": 0.69,
+          "macro_f0_5": 0.9556560534015133,
+          "entities": 25058
+        }
+      ]
+    },
+    "macro_f0_5_by_country": {
+      "India": 0.9345011020298737,
+      "US": 0.9690925687972876
+    }
+  },
+  "runtime_seconds": {
+    "candidates_and_features": 1.4,
+    "total": 414.7
+  }
+}

@@ -1,0 +1,29 @@
+# Raw competition data (never tracked)
+dataset/
+
+# Large regenerable caches: normalized parquet, split manifest, candidate/feature pairs,
+# blocking-study rank tables. Small JSON reports inside them are tracked explicitly below.
+artifacts/**
+!artifacts/
+!artifacts/cache/
+!artifacts/cache/*/
+!artifacts/cache/pairs/*/
+!artifacts/cache/**/*.json
+
+# Submission outputs (large); the small inference report is tracked
+output/*
+!output/inference_report.json
+
+# Model binaries and per-pair validation predictions (large); metadata/reports tracked
+models/*/model.txt
+models/*/*.parquet
+
+# Local / generated
+__pycache__/
+*.pyc
+*.nbc
+*.nbi
+.ipynb_checkpoints/
+.DS_Store
+graphify-out/
+*.zip

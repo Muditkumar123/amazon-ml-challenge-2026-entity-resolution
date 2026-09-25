@@ -1,0 +1,263 @@
+{
+  "signature": "5f54f8928be9",
+  "config": {
+    "experiment_id": "EXP-002",
+    "paths": {
+      "root": ".",
+      "dataset": "dataset",
+      "cache": "artifacts/cache",
+      "models": "models",
+      "output": "output"
+    },
+    "split": {
+      "seed": 2026,
+      "validation_fraction": 0.2,
+      "fit_dev_size": 100000,
+      "val_dev_size": 50000
+    },
+    "blocking": {
+      "channels": [
+        {
+          "name": "name_char3",
+          "field": "name",
+          "analyzer": "char3",
+          "top_k": 0,
+          "max_df_frac": 0.01,
+          "min_max_df": 2000,
+          "components": []
+        },
+        {
+          "name": "name_word",
+          "field": "name",
+          "analyzer": "word",
+          "top_k": 0,
+          "max_df_frac": 0.01,
+          "min_max_df": 2000,
+          "components": []
+        },
+        {
+          "name": "addr_word",
+          "field": "addr",
+          "analyzer": "word",
+          "top_k": 5,
+          "max_df_frac": 0.01,
+          "min_max_df": 2000,
+          "components": []
+        },
+        {
+          "name": "name_addr_word",
+          "field": "",
+          "analyzer": "",
+          "top_k": 5,
+          "max_df_frac": 0.01,
+          "min_max_df": 2000,
+          "components": [
+            "name_word",
+            "addr_word"
+          ]
+        },
+        {
+          "name": "char3_addr",
+          "field": "",
+          "analyzer": "",
+          "top_k": 10,
+          "max_df_frac": 0.01,
+          "min_max_df": 2000,
+          "components": [
+            "name_char3",
+            "addr_word"
+          ]
+        }
+      ],
+      "hash_features": 4194304,
+      "query_block": 200000
+    },
+    "model": {
+      "family": "lightgbm",
+      "params": {
+        "objective": "binary",
+        "learning_rate": 0.05,
+        "num_leaves": 63,
+        "min_data_in_leaf": 100,
+        "feature_fraction": 0.8,
+        "bagging_fraction": 0.8,
+        "bagging_freq": 1,
+        "lambda_l2": 1.0,
+        "verbose": -1,
+        "num_threads": 8,
+        "seed": 2026,
+        "deterministic": true
+      },
+      "num_boost_round": 2000,
+      "early_stopping_rounds": 50,
+      "early_stopping_fraction": 0.1,
+      "train_negative_rate": 1.0
+    },
+    "threshold": {
+      "grid_start": 0.05,
+      "grid_stop": 0.95,
+      "grid_step": 0.01,
+      "default": 0.5
+    },
+    "n_jobs": 8
+  },
+  "units": {
+    "India|S2": {
+      "queries": 60005,
+      "corpus": 2017799,
+      "pairs": 832287,
+      "channels": {
+        "name_char3": {
+          "vectorize_seconds": 16.16
+        },
+        "name_word": {
+          "vectorize_seconds": 3.17
+        },
+        "addr_word": {
+          "vectorize_seconds": 5.76,
+          "max_df": 20177,
+          "pruned_terms": 149,
+          "kept_postings": 10269082,
+          "total_postings": 21302221,
+          "search_seconds": 32.73
+        },
+        "name_addr_word": {
+          "vectorize_seconds": 0.41,
+          "max_df": 20177,
+          "pruned_terms": 197,
+          "kept_postings": 14433144,
+          "total_postings": 28837494,
+          "search_seconds": 46.36
+        },
+        "char3_addr": {
+          "vectorize_seconds": 0.93,
+          "max_df": 20177,
+          "pruned_terms": 544,
+          "kept_postings": 30091312,
+          "total_postings": 65453942,
+          "search_seconds": 105.84
+        }
+      },
+      "candidate_seconds": 229.59,
+      "first_block_feature_seconds": 12.57
+    },
+    "India|S3": {
+      "queries": 60005,
+      "corpus": 2115547,
+      "pairs": 838599,
+      "channels": {
+        "name_char3": {
+          "vectorize_seconds": 11.65
+        },
+        "name_word": {
+          "vectorize_seconds": 3.41
+        },
+        "addr_word": {
+          "vectorize_seconds": 5.47,
+          "max_df": 21155,
+          "pruned_terms": 143,
+          "kept_postings": 9782928,
+          "total_postings": 20324325,
+          "search_seconds": 42.5
+        },
+        "name_addr_word": {
+          "vectorize_seconds": 0.39,
+          "max_df": 21155,
+          "pruned_terms": 180,
+          "kept_postings": 14283393,
+          "total_postings": 28196374,
+          "search_seconds": 62.92
+        },
+        "char3_addr": {
+          "vectorize_seconds": 1.23,
+          "max_df": 21155,
+          "pruned_terms": 499,
+          "kept_postings": 29342770,
+          "total_postings": 65858732,
+          "search_seconds": 108.47
+        }
+      },
+      "candidate_seconds": 256.59,
+      "first_block_feature_seconds": 12.51
+    },
+    "US|S2": {
+      "queries": 89995,
+      "corpus": 3016817,
+      "pairs": 1187489,
+      "channels": {
+        "name_char3": {
+          "vectorize_seconds": 13.94
+        },
+        "name_word": {
+          "vectorize_seconds": 4.27
+        },
+        "addr_word": {
+          "vectorize_seconds": 5.33,
+          "max_df": 30168,
+          "pruned_terms": 60,
+          "kept_postings": 10256630,
+          "total_postings": 16570557,
+          "search_seconds": 36.62
+        },
+        "name_addr_word": {
+          "vectorize_seconds": 0.42,
+          "max_df": 30168,
+          "pruned_terms": 83,
+          "kept_postings": 17674570,
+          "total_postings": 26700598,
+          "search_seconds": 73.74
+        },
+        "char3_addr": {
+          "vectorize_seconds": 1.14,
+          "max_df": 30168,
+          "pruned_terms": 457,
+          "kept_postings": 37608552,
+          "total_postings": 71662754,
+          "search_seconds": 266.34
+        }
+      },
+      "candidate_seconds": 426.93,
+      "first_block_feature_seconds": 12.88
+    },
+    "US|S3": {
+      "queries": 89995,
+      "corpus": 3170056,
+      "pairs": 1181113,
+      "channels": {
+        "name_char3": {
+          "vectorize_seconds": 17.62
+        },
+        "name_word": {
+          "vectorize_seconds": 4.78
+        },
+        "addr_word": {
+          "vectorize_seconds": 6.16,
+          "max_df": 31700,
+          "pruned_terms": 66,
+          "kept_postings": 11188936,
+          "total_postings": 18644032,
+          "search_seconds": 53.78
+        },
+        "name_addr_word": {
+          "vectorize_seconds": 0.57,
+          "max_df": 31700,
+          "pruned_terms": 90,
+          "kept_postings": 19211650,
+          "total_postings": 29551838,
+          "search_seconds": 93.95
+        },
+        "char3_addr": {
+          "vectorize_seconds": 1.65,
+          "max_df": 31700,
+          "pruned_terms": 472,
+          "kept_postings": 40715316,
+          "total_postings": 77639393,
+          "search_seconds": 296.46
+        }
+      },
+      "candidate_seconds": 502.18,
+      "first_block_feature_seconds": 14.16
+    },
+    "total_seconds": 1505.9
+  }
+}

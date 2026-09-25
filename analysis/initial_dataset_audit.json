@@ -1,0 +1,392 @@
+{
+  "audit_version": 1,
+  "normalization": "Unicode NFKC, casefold, replace every non-alphanumeric character with a space, and collapse whitespace; empty-empty is not an exact match",
+  "files": {
+    "train_source1": {
+      "path": "dataset/train/train_source1.tsv",
+      "bytes": 210069713,
+      "rows": 2206821,
+      "columns": [
+        "entity_id",
+        "business_name",
+        "business_address",
+        "country"
+      ],
+      "dtypes": {
+        "entity_id": "string",
+        "business_name": "string",
+        "business_address": "string",
+        "country": "string"
+      },
+      "missing": {
+        "entity_id": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "business_name": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "business_address": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "country": {
+          "count": 0,
+          "percentage": 0.0
+        }
+      },
+      "countries": {
+        "India": 883188,
+        "US": 1323633
+      },
+      "invalid_entity_id_prefix": 0
+    },
+    "train_ground_truth": {
+      "path": "dataset/train/train_ground_truth.tsv",
+      "bytes": 127015583,
+      "rows": 2206821,
+      "columns": [
+        "source1_entity_id",
+        "matched_entity_ids"
+      ],
+      "dtypes": {
+        "source1_entity_id": "string",
+        "matched_entity_ids": "string"
+      },
+      "missing": {
+        "source1_entity_id": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "matched_entity_ids": {
+          "count": 123247,
+          "percentage": 5.584820880352326
+        }
+      },
+      "countries": {},
+      "invalid_entity_id_prefix": 0
+    },
+    "train_source2": {
+      "path": "dataset/train/train_source2.tsv",
+      "bytes": 489301488,
+      "rows": 5034616,
+      "columns": [
+        "entity_id",
+        "business_name",
+        "business_address",
+        "country"
+      ],
+      "dtypes": {
+        "entity_id": "string",
+        "business_name": "string",
+        "business_address": "string",
+        "country": "string"
+      },
+      "missing": {
+        "entity_id": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "business_name": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "business_address": {
+          "count": 168967,
+          "percentage": 3.3561050137686768
+        },
+        "country": {
+          "count": 0,
+          "percentage": 0.0
+        }
+      },
+      "countries": {
+        "India": 2017799,
+        "US": 3016817
+      },
+      "invalid_entity_id_prefix": 0
+    },
+    "train_source3": {
+      "path": "dataset/train/train_source3.tsv",
+      "bytes": 503705637,
+      "rows": 5285603,
+      "columns": [
+        "entity_id",
+        "business_name",
+        "business_address",
+        "country"
+      ],
+      "dtypes": {
+        "entity_id": "string",
+        "business_name": "string",
+        "business_address": "string",
+        "country": "string"
+      },
+      "missing": {
+        "entity_id": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "business_name": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "business_address": {
+          "count": 175916,
+          "percentage": 3.328210612866687
+        },
+        "country": {
+          "count": 0,
+          "percentage": 0.0
+        }
+      },
+      "countries": {
+        "India": 2115547,
+        "US": 3170056
+      },
+      "invalid_entity_id_prefix": 0
+    },
+    "test_source1": {
+      "path": "dataset/test/test_source1.tsv",
+      "bytes": 175022086,
+      "rows": 1732544,
+      "columns": [
+        "entity_id",
+        "business_name",
+        "business_address",
+        "country"
+      ],
+      "dtypes": {
+        "entity_id": "string",
+        "business_name": "string",
+        "business_address": "string",
+        "country": "string"
+      },
+      "missing": {
+        "entity_id": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "business_name": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "business_address": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "country": {
+          "count": 0,
+          "percentage": 0.0
+        }
+      },
+      "countries": {
+        "France": 259452,
+        "India": 809986,
+        "US": 663106
+      },
+      "invalid_entity_id_prefix": 0
+    },
+    "test_source2": {
+      "path": "dataset/test/test_source2.tsv",
+      "bytes": 509456422,
+      "rows": 4887273,
+      "columns": [
+        "entity_id",
+        "business_name",
+        "business_address",
+        "country"
+      ],
+      "dtypes": {
+        "entity_id": "string",
+        "business_name": "string",
+        "business_address": "string",
+        "country": "string"
+      },
+      "missing": {
+        "entity_id": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "business_name": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "business_address": {
+          "count": 129408,
+          "percentage": 2.647856995097266
+        },
+        "country": {
+          "count": 0,
+          "percentage": 0.0
+        }
+      },
+      "countries": {
+        "France": 703378,
+        "India": 2312565,
+        "US": 1871330
+      },
+      "invalid_entity_id_prefix": 0
+    },
+    "test_source3": {
+      "path": "dataset/test/test_source3.tsv",
+      "bytes": 506002772,
+      "rows": 5082316,
+      "columns": [
+        "entity_id",
+        "business_name",
+        "business_address",
+        "country"
+      ],
+      "dtypes": {
+        "entity_id": "string",
+        "business_name": "string",
+        "business_address": "string",
+        "country": "string"
+      },
+      "missing": {
+        "entity_id": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "business_name": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "business_address": {
+          "count": 136098,
+          "percentage": 2.6778736308407427
+        },
+        "country": {
+          "count": 0,
+          "percentage": 0.0
+        }
+      },
+      "countries": {
+        "France": 731615,
+        "India": 2405000,
+        "US": 1945701
+      },
+      "invalid_entity_id_prefix": 0
+    }
+  },
+  "source1_duplicate_rows": 0,
+  "ground_truth": {
+    "rows": 2206821,
+    "unique_source1_ids": 2206821,
+    "duplicate_source1_rows": 0,
+    "source1_rows_missing_from_ground_truth": 0,
+    "ground_truth_source1_ids_absent_from_source1": 0,
+    "singleton_entities": 123247,
+    "singleton_percentage": 5.584820880352326,
+    "non_singleton_entities": 2083574,
+    "total_true_pairs": 7638365,
+    "mean_true_matches_per_s1": 3.4612526344456573,
+    "median_true_matches_per_s1": 3,
+    "p90_true_matches_per_s1": 6,
+    "p95_true_matches_per_s1": 6,
+    "max_true_matches_per_s1": 11,
+    "true_match_count_distribution": {
+      "0": 123247,
+      "1": 119157,
+      "2": 375212,
+      "3": 530841,
+      "4": 484115,
+      "5": 321957,
+      "6": 164868,
+      "7": 63968,
+      "8": 18680,
+      "9": 4205,
+      "10": 534,
+      "11": 37
+    },
+    "s2_match_count_distribution": {
+      "0": 287745,
+      "1": 789108,
+      "2": 652779,
+      "3": 333957,
+      "4": 119078,
+      "5": 24154
+    },
+    "s3_match_count_distribution": {
+      "0": 266276,
+      "1": 716417,
+      "2": 668375,
+      "3": 372443,
+      "4": 145116,
+      "5": 35378,
+      "6": 2816
+    },
+    "source_pattern_by_s1": {
+      "both": 1776047,
+      "none": 123247,
+      "s2_only": 143029,
+      "s3_only": 164498
+    },
+    "true_pairs_by_source": {
+      "S2": 3693619,
+      "S3": 3944746
+    },
+    "duplicate_target_ids_within_rows": 0,
+    "target_ids_linked_to_multiple_s1": 0,
+    "invalid_target_prefixes": {},
+    "unresolved_target_ids": 0,
+    "unresolved_true_pairs": 0
+  },
+  "exact_normalized_true_pair_matches": {
+    "business_name": {
+      "all": {
+        "true_pairs": 7638365,
+        "both_present": 7638365,
+        "both_present_percentage": 100.0,
+        "exact_matches": 1668793,
+        "exact_rate_among_both_present": 0.21847515796901562,
+        "exact_rate_over_all_true_pairs": 0.21847515796901562
+      },
+      "S2": {
+        "true_pairs": 3693619,
+        "both_present": 3693619,
+        "both_present_percentage": 100.0,
+        "exact_matches": 792009,
+        "exact_rate_among_both_present": 0.2144262848983612,
+        "exact_rate_over_all_true_pairs": 0.2144262848983612
+      },
+      "S3": {
+        "true_pairs": 3944746,
+        "both_present": 3944746,
+        "both_present_percentage": 100.0,
+        "exact_matches": 876784,
+        "exact_rate_among_both_present": 0.2222662751923698,
+        "exact_rate_over_all_true_pairs": 0.2222662751923698
+      }
+    },
+    "business_address": {
+      "all": {
+        "true_pairs": 7638365,
+        "both_present": 7301347,
+        "both_present_percentage": 95.58782540504414,
+        "exact_matches": 631369,
+        "exact_rate_among_both_present": 0.08647294807382802,
+        "exact_rate_over_all_true_pairs": 0.0826576106274052
+      },
+      "S2": {
+        "true_pairs": 3693619,
+        "both_present": 3528435,
+        "both_present_percentage": 95.52785493035421,
+        "exact_matches": 460928,
+        "exact_rate_among_both_present": 0.13063241918867713,
+        "exact_rate_over_all_true_pairs": 0.12479034789457169
+      },
+      "S3": {
+        "true_pairs": 3944746,
+        "both_present": 3772912,
+        "both_present_percentage": 95.64397809136507,
+        "exact_matches": 170441,
+        "exact_rate_among_both_present": 0.04517492059183994,
+        "exact_rate_over_all_true_pairs": 0.043207091153650956
+      }
+    }
+  },
+  "runtime_seconds": 389.3037159000014
+}

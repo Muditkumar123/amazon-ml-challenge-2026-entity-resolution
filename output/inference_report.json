@@ -1,0 +1,33 @@
+{
+  "countries": {
+    "France": {
+      "s1": 259452,
+      "candidate_pairs": 6595316,
+      "candidates_per_s1": 25.420177913448345,
+      "predicted_pairs": 850146,
+      "empty_prediction_rate": 0.05577524937175282,
+      "seconds": 457.8
+    },
+    "India": {
+      "s1": 809986,
+      "candidate_pairs": 21872685,
+      "candidates_per_s1": 27.00378154684155,
+      "predicted_pairs": 2473643,
+      "empty_prediction_rate": 0.06749622832987234,
+      "seconds": 2441.7
+    },
+    "US": {
+      "s1": 663106,
+      "candidate_pairs": 16865438,
+      "candidates_per_s1": 25.43399999396778,
+      "predicted_pairs": 2166598,
+      "empty_prediction_rate": 0.05752323157986805,
+      "seconds": 1621.4
+    }
+  },
+  "threshold": 0.72,
+  "model_dir": "models\\EXP-003",
+  "rows": 1732544,
+  "seconds": 4525.9,
+  "validator_exit_code": 0
+}
