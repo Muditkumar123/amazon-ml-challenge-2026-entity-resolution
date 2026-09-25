@@ -1,0 +1,78 @@
+{
+  "population": "AUDIT_V2",
+  "audit_s1": 100000,
+  "candidate_pairs": 2684024,
+  "manifest_v2_sha256": "972d5ca38deb904e6f3e871e42984cb65082baa42ec0a6b34833ceeacb869283",
+  "pair_signature": "0e2d73f71daa",
+  "models": {
+    "EXP-005A": {
+      "model_dir": "models/EXP-005A",
+      "frozen_threshold": 0.68,
+      "model_sha256": "f4a5245a090e90562cb5b246d4204e0b2cf4614a881e1b05082f429ab5e13f9d",
+      "model_unchanged_during_audit": true,
+      "metrics": {
+        "entities": 100000,
+        "macro_f0_5": 0.9548686842827623,
+        "macro_precision": 0.9747366702741703,
+        "macro_recall": 0.9133407651515152,
+        "pair_precision": 0.9841150079658793,
+        "pair_recall": 0.9114134577625834,
+        "singleton_entities": 5594,
+        "singleton_accuracy": 0.9208080085806221,
+        "non_singleton_f0_5": 0.956886939688963,
+        "empty_prediction_rate": 0.05992,
+        "predicted_pairs": 320743
+      },
+      "macro_f0_5_by_country": {
+        "India": 0.934206381571308,
+        "US": 0.9686694000209023
+      },
+      "score_seconds": 7.0
+    },
+    "EXP-005E": {
+      "model_dir": "models/EXP-005E",
+      "frozen_threshold": 0.66,
+      "model_sha256": "9b2c9f8728b1943f0450ccc3e1bfb532a426ae3e83452e5978e77093e74a98ac",
+      "model_unchanged_during_audit": true,
+      "metrics": {
+        "entities": 100000,
+        "macro_f0_5": 0.9607356139098,
+        "macro_precision": 0.9787019361471863,
+        "macro_recall": 0.922744658008658,
+        "pair_precision": 0.9869804319637049,
+        "pair_recall": 0.9208669238409831,
+        "singleton_entities": 5594,
+        "singleton_accuracy": 0.9340364676439041,
+        "non_singleton_f0_5": 0.962317664035972,
+        "empty_prediction_rate": 0.05965,
+        "predicted_pairs": 323129
+      },
+      "macro_f0_5_by_country": {
+        "India": 0.941865648668895,
+        "US": 0.9733391958974908
+      },
+      "score_seconds": 13.5
+    }
+  },
+  "paired_comparisons": {
+    "EXP-005E - EXP-005A": {
+      "delta_macro_f0_5": 0.005866929627037451,
+      "bootstrap": {
+        "reps": 10000,
+        "seed": 2039,
+        "mean": 0.005867425722722761,
+        "std": 0.00022091995235968534,
+        "ci95": [
+          0.0054464270838158555,
+          0.006304221601557036
+        ],
+        "p_delta_le_0": 0.0
+      },
+      "by_country": {
+        "India": 0.007659267097587037,
+        "US": 0.004669795876588646
+      }
+    }
+  },
+  "final_gate_touched": false
+}

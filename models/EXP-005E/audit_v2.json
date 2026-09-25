@@ -1,0 +1,24 @@
+{
+  "model_dir": "models/EXP-005E",
+  "frozen_threshold": 0.66,
+  "model_sha256": "9b2c9f8728b1943f0450ccc3e1bfb532a426ae3e83452e5978e77093e74a98ac",
+  "model_unchanged_during_audit": true,
+  "metrics": {
+    "entities": 100000,
+    "macro_f0_5": 0.9607356139098,
+    "macro_precision": 0.9787019361471863,
+    "macro_recall": 0.922744658008658,
+    "pair_precision": 0.9869804319637049,
+    "pair_recall": 0.9208669238409831,
+    "singleton_entities": 5594,
+    "singleton_accuracy": 0.9340364676439041,
+    "non_singleton_f0_5": 0.962317664035972,
+    "empty_prediction_rate": 0.05965,
+    "predicted_pairs": 323129
+  },
+  "macro_f0_5_by_country": {
+    "India": 0.941865648668895,
+    "US": 0.9733391958974908
+  },
+  "score_seconds": 13.5
+}

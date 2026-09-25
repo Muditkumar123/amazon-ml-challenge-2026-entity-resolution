@@ -73,10 +73,12 @@ now under git (baseline commit `d4f87ca` = migrated EXP-003 state).
 | EXP-005B | 2026-09-26 | Pipeline | Ladder 250k S1 (⊃ 100k) | fit: nested FIT_POOL sample (manifest v2), 10% entity-hash early stopping inside it; eval: LEGACY_DEV_V1 50,000 S1 (threshold tuned there; model-selection bias applies); all-S1 cache 0e2d73f71daa; LightGBM DEC-011 params, 32 threads | 0.9578 | pair 0.9869 / macro 0.9781 | pair 0.9134 / macro 0.9154 | **0.95812** @ t=0.71 (cross-fitted 0.95807); singleton 0.9402; India 0.9387 / US 0.9710; best iter 5,085 | train 634 s; peak RAM 7.9 GB | Δ vs 005A +0.00273 [95% CI +0.00221, +0.00323]; India +0.00376 / US +0.00205 |
 | EXP-005C | 2026-09-26 | Pipeline | Ladder 500k S1 (⊃ 250k) | fit: nested FIT_POOL sample (manifest v2), 10% entity-hash early stopping inside it; eval: LEGACY_DEV_V1 50,000 S1 (threshold tuned there; model-selection bias applies); all-S1 cache 0e2d73f71daa; LightGBM DEC-011 params, 32 threads | 0.9578 | pair 0.9871 / macro 0.9785 | pair 0.9162 / macro 0.9182 | **0.95927** @ t=0.70 (cross-fitted 0.95907); singleton 0.9438; India 0.9401 / US 0.9720; best iter 6,000 (**cap hit**) | train 1,322 s; peak RAM 13.7 GB | Δ vs 005A +0.00387 [+0.00333, +0.00439]; India +0.00506 / US +0.00308. Cap binds, so the effect of scale is understated |
 | EXP-005D | 2026-09-26 | Pipeline | Ladder 1M S1 (⊃ 500k) | fit: nested FIT_POOL sample (manifest v2), 10% entity-hash early stopping inside it; eval: LEGACY_DEV_V1 50,000 S1 (threshold tuned there; model-selection bias applies); all-S1 cache 0e2d73f71daa; LightGBM DEC-011 params, 32 threads | 0.9578 | pair 0.9878 / macro 0.9791 | pair 0.9176 / macro 0.9196 | **0.96024** @ t=0.70 (cross-fitted 0.96003); singleton 0.9456; India 0.9411 / US 0.9729; best iter 5,994 (**cap hit**) | train 2,805 s; peak RAM 24.3 GB | Δ vs 005A +0.00484 [+0.00427, +0.00539]; India +0.00608 / US +0.00403. Δ vs 005C +0.00097 [+0.00056, +0.00138], which meets the pre-declared EXP-005E rule |
+| EXP-005E | 2026-09-26 | Pipeline | Ladder full FIT_POOL 1,765,458 S1 (⊃ 1M); run because EXP-005D − 005C met the pre-declared rule | fit: full FIT_POOL (manifest v2), 10% entity-hash early stopping inside it; eval: LEGACY_DEV_V1 (threshold tuned there); all-S1 cache 0e2d73f71daa; LightGBM DEC-011 params, 32 threads | 0.9578 | pair 0.9866 / macro 0.9784 | pair 0.9220 / macro 0.9235 | **0.96081** @ t=0.66 (cross-fitted 0.96051); singleton 0.9394; India 0.9424 / US 0.9730; best iter 6,000 (**cap hit**) | train 4,857 s (EXP-006 GPU runs using 8 CPU threads each overlapped ≈25 min); peak RAM 40.1 GB | Δ vs 005A +0.00541 [+0.00483, +0.00598]; India +0.00745 / US +0.00406; Δ vs 005D +0.00057 [+0.00019, +0.00095]. Best rung. The lower tuned threshold trades singleton accuracy for recall |
 | EXP-006A | 2026-09-26 | Pipeline | Shootout LightGBM reference = EXP-005D (reused, not retrained) | as EXP-005D | 0.9578 | pair 0.9878 / macro 0.9791 | pair 0.9176 / macro 0.9196 | 0.96024 @ t=0.70 | train 2,805 s (CPU 32 threads); LEGACY_DEV inference 72 s at 8 threads, measured while EXP-005E was training | Reference |
 | EXP-006B | 2026-09-26 | Pipeline | XGBoost 3.2 baseline (GPU hist, lossguide max_leaves 63, eta 0.05, subsample/colsample 0.8, λ 1, cap 6,000, ES 50) | same 1M nested FIT sample, early-stopping entities and all-S1 candidates as EXP-005D; LEGACY_DEV_V1 threshold tuning; env ber310-shootout; ran concurrently with EXP-005E (8 CPU threads each) | 0.9578 | pair 0.9882 / macro 0.9794 | pair 0.9162 / macro 0.9184 | 0.96006 @ t=0.71; singleton 0.9481; India 0.9413 / US 0.9725; best iter 5,993 (cap) | train 471 s (1 × A100); inference 1.4 s; peak RAM 19.5 GB | Δ vs LightGBM −0.00018 [95% CI −0.00056, +0.00019], so tied. Scores correlate 0.9994; LightGBM-only-correct 893 vs XGBoost-only-correct 713 pairs. Not complementary; 6× faster to train |
 | EXP-006C | 2026-09-26 | Pipeline | CatBoost 1.2.10 baseline (GPU, depth 8, lr 0.05, l2 3, 254 borders, cap 6,000, od_wait 50) | same 1M nested FIT sample, early-stopping entities and all-S1 candidates as EXP-005D; LEGACY_DEV_V1 threshold tuning; env ber310-shootout; ran concurrently with EXP-005E (8 CPU threads each) | 0.9578 | pair 0.9877 / macro 0.9787 | pair 0.9107 / macro 0.9133 | 0.95790 @ t=0.71; singleton 0.9478; India 0.9384 / US 0.9708; best iter 6,000 (cap) | train 664 s (1 × A100); inference 0.9 s; peak RAM 18.0 GB | Δ vs LightGBM −0.00234 [−0.00282, −0.00186]. Worse; not expanded |
 | EXP-006D | 2026-09-26 | Pipeline | MLP on feat-v1 (NaN median-fill + 4 missing indicators, standardised; BN-256-128-64 GELU, dropout 0.1; 56,179 weights; BCE pos_weight √(neg/pos) ≈ 2.7; AdamW 2e-3, batch 8,192, ES patience 3) | same 1M nested FIT sample, early-stopping entities and all-S1 candidates as EXP-005D; LEGACY_DEV_V1 threshold tuning; env ber310-shootout; ran concurrently with EXP-005E (8 CPU threads each) | 0.9578 | pair 0.9870 / macro 0.9783 | pair 0.9078 / macro 0.9111 | 0.95695 @ t=0.85; singleton 0.9518 (best of all models); India 0.9366 / US 0.9704; best epoch 6 of 9; ECE 0.0045 | train 171 s (1 × A100); inference 0.6 s; peak RAM 29.0 GB | Δ vs LightGBM −0.00329 [−0.00389, −0.00266]. The most complementary model: MLP-only-correct 1,520 pairs, both wrong 7,381 (lowest), and it recovers 954 of 6,936 true pairs LightGBM scores below threshold. Candidate for EXP-008 hybrid |
+| AUDIT_V2-001 | 2026-09-26 | Pipeline | First AUDIT_V2 read: frozen finalists EXP-005A (100k, t=0.68) and EXP-005E (full FIT_POOL, t=0.66), hashes recorded before the read; nothing tuned | AUDIT_V2 100,000 S1 (2,684,024 candidate pairs); paired S1 bootstrap, 10,000 reps; FINAL_GATE_V2 untouched | 0.9578-level (same Config A) | 005A pair 0.9841 / macro 0.9747; 005E pair 0.9870 / macro 0.9787 | 005A pair 0.9114 / macro 0.9133; 005E pair 0.9209 / macro 0.9227 | **005E 0.96074** vs 005A 0.95487: Δ **+0.00587** [+0.00545, +0.00630]; India 0.94187 vs 0.93421 (+0.00766); US 0.97334 vs 0.96867 (+0.00467); singleton 0.9340 vs 0.9208 | 43 s | Confirms the scale gain on an S1 set with no selection bias. The LEGACY_DEV_V1 estimate for 005E (0.96081) matches AUDIT_V2 (0.96074). EXP-005E is the promotion candidate |
 
 ## Decision History
 
@@ -1316,3 +1318,64 @@ Finalists follow the pre-declared DEC-019 rule: the best LEGACY_DEV_V1 rung, EXP
 
 Blocking (Config A), features (feat-v1) and the pair cache (0e2d73f71daa) are
 unchanged. Nothing is tuned on AUDIT_V2, and FINAL_GATE_V2 stays sealed.
+
+### DEC-021 — Training Scale Selected: Full FIT_POOL (EXP-005E); Shootout Tracks A/B Outcome
+
+**Role:** Pipeline
+**Status:** accepted for the scale choice. The test submission is not yet regenerated
+(user decision).
+
+**Context:**
+The EXP-005 ladder (DEC-019) and AUDIT_V2-001 are complete. Tracks A and B of the
+DEC-020 shootout ran at 1M against EXP-005D.
+
+**Options considered:**
+- 100k (current production, EXP-003).
+- 1M (cheaper, 24 GB, 47 min).
+- Full FIT_POOL (40 GB, 81 min).
+
+**Decision:**
+The reference training scale is the **full FIT_POOL** (EXP-005E, LightGBM feat-v1,
+t = 0.66). It is the promotion candidate for the next test submission.
+**LightGBM stays the reference family.** XGBoost is tied at 1M (−0.00018, CI spans
+0), and CatBoost (−0.0023) and the MLP (−0.0033) are worse standalone.
+
+**WHY:**
+- Macro F0.5 rises monotonically with training S1s on LEGACY_DEV_V1:
+  - 100k: 0.95540.
+  - 250k: 0.95812.
+  - 500k: 0.95927.
+  - 1M: 0.96024.
+  - Full: 0.96081.
+- Every step's paired CI excludes 0. India gains the most (+0.0075 vs +0.0041 US,
+  100k → full).
+- AUDIT_V2 confirms it with frozen models: +0.00587 [+0.00545, +0.00630] for full
+  vs 100k.
+
+**Evidence:**
+- Tables: `artifacts/benchmarks/exp005_ladder.json`,
+  `artifacts/benchmarks/exp006_shootout.json`.
+- Audit: `models/AUDIT_V2-001/report.json`.
+- Models: `models/EXP-005*/report.json`.
+
+**Risks / assumptions:**
+- Every rung from 500k up hit the 6,000-round cap at lr 0.05, so their capacity is
+  capped. The gain from scale is a lower bound, and a higher cap or learning rate is a
+  separate one-change experiment.
+- The full-scale threshold (0.66) is lower than before, so singleton accuracy falls
+  from 0.9456 at 1M to 0.9394 on LEGACY and to 0.9340 on AUDIT. France's score
+  distribution is unknown.
+- Test inference needs `inference.predict_test` to accept the all-S1 `pair_signature`
+  metadata. The legacy check compares against the split-dependent candidate
+  signature, so that is a small code change before submission.
+- EXP-005E's train time overlapped ≈25 min with the GPU shootout runs.
+- The MLP's errors are the most complementary (1,520 pairs only it gets right, and
+  954 of the 6,936 true pairs LightGBM scores below threshold). That makes EXP-008
+  (hybrid) worth testing; blind averaging is not.
+
+**Next validation step:**
+1. Decide (user/reviewer) whether to regenerate the test submission with EXP-005E.
+2. Run the 3-fold OOF exclusivity study at full scale (DEC-019 step 5).
+3. Continue the shootout Tracks C–F per DEC-020.
+4. As a separate one-change experiment, raise the round cap or learning rate at full
+   scale.
