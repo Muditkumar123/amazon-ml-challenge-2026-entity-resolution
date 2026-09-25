@@ -1,0 +1,175 @@
+{
+  "seed": 2026,
+  "v1_manifest_sha256": "71bbcc5c4d1f26eafdb5202a1846278cb547401aecf055d09e89df72fcba464e",
+  "roles": {
+    "AUDIT_V2": {
+      "s1": 100000,
+      "country_share": {
+        "US": 0.5996,
+        "India": 0.4004
+      },
+      "singleton_rate": 0.05594,
+      "mean_true": 3.4633,
+      "stratum_share": {
+        "India|0|none": 0.0224,
+        "India|1-2|both": 0.0488,
+        "India|1-2|s2": 0.0194,
+        "India|1-2|s3": 0.0212,
+        "India|3-4|both": 0.1697,
+        "India|3-4|s2": 0.0061,
+        "India|3-4|s3": 0.0079,
+        "India|5-6|both": 0.088,
+        "India|5-6|s2": 0.0004,
+        "India|5-6|s3": 0.0006,
+        "India|7+|both": 0.0159,
+        "US|0|none": 0.0335,
+        "US|1-2|both": 0.0733,
+        "US|1-2|s2": 0.029,
+        "US|1-2|s3": 0.0319,
+        "US|3-4|both": 0.2552,
+        "US|3-4|s2": 0.0092,
+        "US|3-4|s3": 0.0119,
+        "US|5-6|both": 0.1305,
+        "US|5-6|s2": 0.0005,
+        "US|5-6|s3": 0.0009,
+        "US|7+|both": 0.0236
+      }
+    },
+    "FINAL_GATE_V2": {
+      "s1": 291363,
+      "country_share": {
+        "US": 0.5996,
+        "India": 0.4004
+      },
+      "singleton_rate": 0.05594,
+      "mean_true": 3.4621,
+      "stratum_share": {
+        "India|0|none": 0.0224,
+        "India|1-2|both": 0.0488,
+        "India|1-2|s2": 0.0194,
+        "India|1-2|s3": 0.0212,
+        "India|3-4|both": 0.1697,
+        "India|3-4|s2": 0.0061,
+        "India|3-4|s3": 0.0079,
+        "India|5-6|both": 0.088,
+        "India|5-6|s2": 0.0004,
+        "India|5-6|s3": 0.0006,
+        "India|7+|both": 0.0159,
+        "US|0|none": 0.0335,
+        "US|1-2|both": 0.0733,
+        "US|1-2|s2": 0.029,
+        "US|1-2|s3": 0.0319,
+        "US|3-4|both": 0.2552,
+        "US|3-4|s2": 0.0092,
+        "US|3-4|s3": 0.0119,
+        "US|5-6|both": 0.1305,
+        "US|5-6|s2": 0.0005,
+        "US|5-6|s3": 0.0009,
+        "US|7+|both": 0.0236
+      }
+    },
+    "FIT_POOL": {
+      "s1": 1765458,
+      "country_share": {
+        "US": 0.5998,
+        "India": 0.4002
+      },
+      "singleton_rate": 0.05585,
+      "mean_true": 3.4612,
+      "stratum_share": {
+        "India|0|none": 0.0224,
+        "India|1-2|both": 0.0488,
+        "India|1-2|s2": 0.0194,
+        "India|1-2|s3": 0.0212,
+        "India|3-4|both": 0.1697,
+        "India|3-4|s2": 0.0062,
+        "India|3-4|s3": 0.0079,
+        "India|5-6|both": 0.0878,
+        "India|5-6|s2": 0.0003,
+        "India|5-6|s3": 0.0006,
+        "India|7+|both": 0.0159,
+        "US|0|none": 0.0335,
+        "US|1-2|both": 0.0734,
+        "US|1-2|s2": 0.0292,
+        "US|1-2|s3": 0.032,
+        "US|3-4|both": 0.255,
+        "US|3-4|s2": 0.0092,
+        "US|3-4|s3": 0.0119,
+        "US|5-6|both": 0.1305,
+        "US|5-6|s2": 0.0005,
+        "US|5-6|s3": 0.0009,
+        "US|7+|both": 0.0238
+      }
+    },
+    "LEGACY_DEV_V1": {
+      "s1": 50000,
+      "country_share": {
+        "US": 0.6016,
+        "India": 0.3984
+      },
+      "singleton_rate": 0.05514,
+      "mean_true": 3.4552,
+      "stratum_share": {
+        "India|0|none": 0.0221,
+        "India|1-2|both": 0.0489,
+        "India|1-2|s2": 0.0193,
+        "India|1-2|s3": 0.0214,
+        "India|3-4|both": 0.1699,
+        "India|3-4|s2": 0.0066,
+        "India|3-4|s3": 0.0083,
+        "India|5-6|both": 0.0858,
+        "India|5-6|s2": 0.0002,
+        "India|5-6|s3": 0.0006,
+        "India|7+|both": 0.0152,
+        "US|0|none": 0.033,
+        "US|1-2|both": 0.0738,
+        "US|1-2|s2": 0.0306,
+        "US|1-2|s3": 0.0326,
+        "US|3-4|both": 0.253,
+        "US|3-4|s2": 0.0097,
+        "US|3-4|s3": 0.0122,
+        "US|5-6|both": 0.1306,
+        "US|5-6|s2": 0.0006,
+        "US|5-6|s3": 0.0009,
+        "US|7+|both": 0.0246
+      }
+    }
+  },
+  "fit_ladder": {
+    "100000": {
+      "country_share": {
+        "US": 0.5992,
+        "India": 0.4008
+      },
+      "singleton_rate": 0.05562
+    },
+    "250000": {
+      "country_share": {
+        "US": 0.5995,
+        "India": 0.4005
+      },
+      "singleton_rate": 0.05578
+    },
+    "500000": {
+      "country_share": {
+        "US": 0.5998,
+        "India": 0.4002
+      },
+      "singleton_rate": 0.05583
+    },
+    "1000000": {
+      "country_share": {
+        "US": 0.5998,
+        "India": 0.4002
+      },
+      "singleton_rate": 0.05586
+    },
+    "1765458": {
+      "country_share": {
+        "US": 0.5998,
+        "India": 0.4002
+      },
+      "singleton_rate": 0.05585
+    }
+  }
+}

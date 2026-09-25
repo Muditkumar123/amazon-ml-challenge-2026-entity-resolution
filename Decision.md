@@ -1068,3 +1068,215 @@ Build the all-train cache and confirm that its val-dev rows are bitwise equal to
 **What will change depending on the answer:**
 The manifest v2 split sizes, and the order and infrastructure of the next three
 experiments.
+
+**Resolution (2026-09-26, reviewer via user):** resolved by DEC-018 (protocol: the B
+variant, LEGACY_DEV_V1 + AUDIT_V2 100k + FINAL_GATE_V2 291,363; the pipeline's option C is
+not adopted), DEC-019 (order: all-S1 cache → scale ladder → 3-fold OOF exclusivity)
+and DEC-020 (model-family shootout after the ladder).
+
+### DEC-018 — Validation Protocol V2 (adopted)
+
+**Role:** Pipeline (recording the reviewer resolution of ADVICE-003)
+**Status:** accepted; supersedes the DEC-016 proposal
+
+**Context:**
+LEGACY_DEV_V1 (the 50,000 val-dev S1s) chose the blocking configuration and the
+threshold, and it also carries the reported score. Its score is therefore affected by
+**validation contamination / model-selection bias**. No label-feature leakage has
+been found (AUDIT-002), and that term must not be used unless actual leakage is found.
+
+**Options considered:**
+DEC-016 options A–D. The reviewer resolution chose a locked 100k audit set plus a
+sealed final gate.
+
+**Decision:**
+Roles, all by S1 entity. Folds and val-dev are unchanged from the seed-2026 v1
+manifest (sha256 `71bbcc5c…`, verified on build):
+- **FIT_POOL:** 1,765,458 S1 (fit fold). Used for training samples and early
+  stopping.
+- **LEGACY_DEV_V1:** 50,000 S1 (= val-dev). Used for routine experimentation and
+  threshold tuning. It is no longer reported as an unbiased final validation.
+- **AUDIT_V2:** 100,000 S1. Promotion evaluation only. Candidate generation, features,
+  model and threshold must all be frozen before it is scored, and nothing is tuned
+  on it.
+- **FINAL_GATE_V2:** 291,363 S1. Sealed until near-final pipeline evaluation.
+  `split.role_ids` raises `PermissionError` unless it is explicitly unlocked.
+
+AUDIT_V2 and FINAL_GATE_V2 come from the 391,363 val-fold S1s outside val-dev. The
+split is stratified by the existing strata (country × match-count band, where band 0
+= singleton, × source-match pattern; 22 strata), with a largest-remainder quota and
+seed [2026, 2]. FIT_POOL also has a nested training order `fit_rank`. Ranks 0–99,999
+are exactly the historical fit-dev S1s (so a 100k run matches EXP-003's training
+S1s), and the remaining fit-fold S1s follow in systematic stratified order. A sample
+of size n is `fit_rank < n`, which gives 100k ⊂ 250k ⊂ 500k ⊂ 1M ⊂ full.
+
+**Manifest files (immutable; rebuilding only verifies them):**
+`manifests/split_v2_seed2026.parquet` (sha256
+`972d5ca38deb904e6f3e871e42984cb65082baa42ec0a6b34833ceeacb869283`),
+`.sha256`, and `.summary.json`.
+
+**Evidence:**
+Balance check (US share / singleton rate / mean true matches):
+
+| Role | US share | Singleton rate | Mean true matches |
+| --- | ---: | ---: | ---: |
+| FIT_POOL | 0.5998 | 0.05585 | 3.4612 |
+| LEGACY_DEV_V1 | 0.6016 | 0.05514 | 3.4552 |
+| AUDIT_V2 | 0.5996 | 0.05594 | 3.4633 |
+| FINAL_GATE_V2 | 0.5996 | 0.05594 | 3.4621 |
+
+Ladder prefixes (US share / singleton rate):
+
+| Prefix | US share | Singleton rate |
+| --- | ---: | ---: |
+| 100k | 0.5992 | 0.05562 |
+| 250k | 0.5995 | 0.05578 |
+| 500k–full | 0.5998 | 0.0558–0.0559 |
+
+**WHY:**
+- AUDIT_V2 gives an estimate free of selection bias for up to two frozen finalists
+  per decision (SE ≈ 0.0004 unpaired).
+- FINAL_GATE_V2 stays unused so it can support one near-final estimate.
+- LEGACY_DEV_V1 keeps every historical row comparable.
+
+**Risks / assumptions:**
+- Repeated AUDIT_V2 reads would gradually introduce selection bias, so each read is
+  logged as an EXP row.
+- France is absent from every local set.
+- Labels for FINAL_GATE_V2 S1s exist in the ground-truth file and the pair cache.
+  Only the role guard keeps them sealed.
+
+**Next validation step:**
+EXP-005 ladder on LEGACY_DEV_V1, then AUDIT_V2 for at most 2 frozen finalists.
+
+### DEC-019 — Order of Work, All-S1 Pair Cache and Training-Scale Ladder Protocol
+
+**Role:** Pipeline (recording the reviewer resolution of ADVICE-003)
+**Status:** accepted
+
+**Context:**
+DEC-014 (audit) and DEC-017 (pipeline) both put the scale ladder first. ADVICE-003
+asked in what order to run the ladder and the exclusivity study.
+
+**Options considered:**
+Ladder first; exclusivity first; both together on shared infrastructure.
+
+**Decision:**
+**Order:**
+1. Build the all-S1 candidate+feature cache.
+2. Verify it against the EXP-003 cache.
+3. Run the EXP-005 ladder.
+4. Select the scale/model.
+5. Run 3-fold OOF exclusivity.
+
+The global uniqueness study does not run before step 5.
+
+**All-S1 cache:**
+- `src/pair_cache.py`, one cache for all 2,206,821 train S1s.
+- The signature covers only the layout, normalization, blocking and feature
+  versions; there is no split term.
+- Training and evaluation samples are row filters. No per-scale caches are built.
+
+**Ladder (`src/ladder.py`):**
+- Rungs:
+  - EXP-005A: 100k (= historical fit-dev S1s).
+  - EXP-005B: 250k.
+  - EXP-005C: 500k.
+  - EXP-005D: 1M.
+  - EXP-005E: full FIT_POOL, only if B–D justify it.
+- All samples are nested.
+- Held constant: norm-v1, Config A, feat-v1 (52 features), the LightGBM structural
+  parameters of DEC-011, the threshold procedure of DEC-012, and the evaluation
+  populations.
+- Round cap 6,000 with early stopping (50 rounds; binary_logloss and AUC as before).
+  Early stopping uses the 10% entity-hash subset of the current sample, the same
+  policy at every scale.
+- 32 LightGBM threads (DEC-015).
+- Recorded per rung: best iteration, rounds run, train time and peak RAM (VmHWM).
+- Evaluation: every rung on LEGACY_DEV_V1 with the threshold tuned there. Then at most
+  2 frozen finalists on AUDIT_V2.
+
+**Future uniqueness study (set now, not run):**
+K = 3 OOF folds across FIT_POOL, so every S1 is scored by a model not trained on it.
+Compare at least A (unconditional winner-takes-all) and B (margin-gated abstention).
+
+**WHY:**
+- The classifier gap (+0.0297 to the oracle) is larger than the blocking gap.
+- EXP-003 hit its round cap.
+- 93% of train S1s were unused.
+- A shared cache removes duplicate caches and the split-size cache pitfall.
+
+**Risks / assumptions:**
+- Early-stopping sets grow with the sample, since the fraction is the same at every
+  scale.
+- Row order differs from the EXP-003 cache and bagging is order-sensitive, so a
+  control rerun (EXP-005R: EXP-003 settings through the new path) measures this
+  plumbing effect.
+
+**Next validation step:**
+Cache verification against `b1ce91b4dd87`, then EXP-005R and EXP-005A–D.
+
+### DEC-020 — Model-Family Shootout Plan (future phase)
+
+**Role:** Pipeline (recording the user/reviewer directive)
+**Status:** accepted as plan; starts only after DEC-019 selects a training scale
+
+**Context:**
+The user and the reviewer want to know whether other model families or neural
+representations add entity-level macro F0.5 over LightGBM. LightGBM remains the
+reference, and the shootout does not replace the pipeline.
+
+**Decision:**
+**Shared protocol:**
+Every track uses the same normalization, blocking, candidate pairs, features where
+applicable, FIT sample, LEGACY_DEV_V1 threshold tuning, and AUDIT_V2 promotion rule.
+FINAL_GATE_V2 stays sealed. Promotion is decided mainly on macro F0.5, not AUC or pair
+accuracy. Macro precision/recall, singleton accuracy, India/US, cost, robustness and
+error complementarity are also inspected.
+
+**Tracks and IDs:**
+- EXP-006A: LightGBM reference at the chosen scale.
+- EXP-006B: XGBoost.
+- EXP-006C: CatBoost.
+- EXP-006D: MLP on the 52 features (class imbalance handled, early stopping,
+  calibration checked, threshold tuned for macro F0.5).
+- EXP-007A: pretrained text-embedding similarity features added to feat-v1 in
+  LightGBM.
+- EXP-007B: bi-encoder trained on hard negatives from our blocked candidates.
+- EXP-007C: cross-encoder on blocked candidates only, starting with hard or uncertain
+  pairs; inference cost is measured first.
+- EXP-008: hybrid/ensemble only if errors are complementary; no blind averaging.
+
+**Required error analysis:**
+Every serious comparison reports LightGBM-correct/new-wrong, new-correct/
+LightGBM-wrong, both-correct and both-wrong. These are broken down by India, Indic/
+Latin mismatch, missing-address US pairs, retrieved-but-below-threshold true pairs and
+collision cases.
+
+**Licence rule (competition README, constraint 5):**
+The final model must be MIT or Apache 2.0 licensed, with at most 8B parameters. Every
+checkpoint is recorded with name, parameter count, licence, embedding dimension, GPU
+time and cache size. Pretrained weights are model usage, not business lookup. No
+external entity lookup or augmentation is allowed.
+
+**GPU plan:**
+GPU 0 for embeddings and the bi-encoder; GPU 1 for the MLP and cross-encoder. GPU work
+never modifies the frozen classical baseline.
+
+**Environment:**
+New dependencies (xgboost, catboost, torch, sentence-transformers) go in a separate
+conda environment cloned from `ber310`. The production environment and
+`requirements.txt` stay unchanged unless a model is promoted.
+
+**WHY:**
+The tracks are ordered by cost and risk. Each answers both "is X better?" and "does X
+know something LightGBM does not?".
+
+**Risks / assumptions:**
+- GPU availability on a shared server.
+- Checkpoint licences must be verified per model.
+- Neural tracks must reuse identical candidates, or the comparisons are not
+  controlled.
+
+**Next validation step:**
+Start EXP-006A–D once the ladder's scale is selected.

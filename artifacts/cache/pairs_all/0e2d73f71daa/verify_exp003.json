@@ -1,0 +1,35 @@
+{
+  "reference": "artifacts/cache/pairs/b1ce91b4dd87",
+  "cache": "artifacts/cache/pairs_all/0e2d73f71daa",
+  "units": {
+    "India_s2_000.parquet": {
+      "rows_ref": 831471,
+      "rows_new": 831471,
+      "identical_pair_keys": true,
+      "columns_compared": 56,
+      "columns_differing": []
+    },
+    "India_s3_000.parquet": {
+      "rows_ref": 836940,
+      "rows_new": 836940,
+      "identical_pair_keys": true,
+      "columns_compared": 56,
+      "columns_differing": []
+    },
+    "US_s2_000.parquet": {
+      "rows_ref": 1182996,
+      "rows_new": 1182996,
+      "identical_pair_keys": true,
+      "columns_compared": 56,
+      "columns_differing": []
+    },
+    "US_s3_000.parquet": {
+      "rows_ref": 1176644,
+      "rows_new": 1176644,
+      "identical_pair_keys": true,
+      "columns_compared": 56,
+      "columns_differing": []
+    }
+  },
+  "identical": true
+}

@@ -266,53 +266,11 @@ def run_experiment(config: PipelineConfig, stage: str = "all") -> dict:
     val = _read_parts(pair_dir, fold="val")
     val["score"] = score_candidates(booster, val, features)
     universe = manifest[manifest["val_dev"]].reset_index(drop=True)
-    s1_index = pd.Index(universe["source1_entity_id"]).get_indexer(val["source1_entity_id"])
-    if (s1_index < 0).any():
-        raise ValueError("validation candidates reference S1 ids outside val_dev")
-    n_true = universe["n_true"].to_numpy()
-    labels = val["label"].to_numpy().astype(bool)
-    scores = val["score"].to_numpy()
-    grid = np.round(np.arange(config.threshold.grid_start, config.threshold.grid_stop + 1e-9, config.threshold.grid_step), 4)
-    sweep = threshold_sweep(n_true, s1_index, labels, scores, grid)
-    best = sweep.loc[sweep["macro_f0_5"].idxmax()]
-    threshold = float(best["threshold"])
-
-    # Cross-fitted threshold estimate: tune on one half of val entities, score the other.
-    half = _entity_hash_fraction(universe["source1_entity_id"], config.split.seed + 1) < 0.5
-    cross = []
-    for tune_half in (True, False):
-        tune_entities = half == tune_half
-        pair_tune = tune_entities[s1_index]
-        tune_sweep = threshold_sweep(
-            n_true[tune_entities], _reindex(s1_index[pair_tune], tune_entities), labels[pair_tune], scores[pair_tune], grid
-        )
-        chosen = float(tune_sweep.loc[tune_sweep["macro_f0_5"].idxmax(), "threshold"])
-        eval_entities = ~tune_entities
-        pair_eval = eval_entities[s1_index] & (scores >= chosen)
-        metrics = evaluate_entity_level(
-            n_true[eval_entities], _reindex(s1_index[pair_eval], eval_entities), labels[pair_eval]
-        )
-        cross.append({"threshold": chosen, "macro_f0_5": metrics["macro_f0_5"], "entities": metrics["entities"]})
-    cross_fit_f = sum(c["macro_f0_5"] * c["entities"] for c in cross) / sum(c["entities"] for c in cross)
-
-    at_best = evaluate_entity_level(n_true, s1_index[scores >= threshold], labels[scores >= threshold])
-    at_half = evaluate_entity_level(n_true, s1_index[scores >= 0.5], labels[scores >= 0.5])
-    by_country = {}
-    for country, group in universe.groupby("country"):
-        mask_entities = (universe["country"] == country).to_numpy()
-        pair_mask = mask_entities[s1_index] & (scores >= threshold)
-        by_country[country] = evaluate_entity_level(
-            n_true[mask_entities], _reindex(s1_index[pair_mask], mask_entities), labels[pair_mask]
-        )["macro_f0_5"]
+    validation, sweep = evaluate_validation(val, universe, config)
+    threshold = validation["threshold"]
 
     report["training"] = train_summary
-    report["validation"] = {
-        "threshold": threshold,
-        "at_tuned_threshold": at_best,
-        "at_threshold_0_5": at_half,
-        "cross_fitted": {"macro_f0_5": cross_fit_f, "halves": cross},
-        "macro_f0_5_by_country": by_country,
-    }
+    report["validation"] = validation
     report["runtime_seconds"] = {
         "candidates_and_features": round(candidate_seconds, 1),
         "total": round(time.perf_counter() - started, 1),
@@ -341,6 +299,71 @@ def run_experiment(config: PipelineConfig, stage: str = "all") -> dict:
     print(json.dumps(report["validation"], indent=2), flush=True)
     print(json.dumps(report["runtime_seconds"], indent=2), flush=True)
     return report
+
+
+def evaluate_validation(val: pd.DataFrame, universe: pd.DataFrame, config: PipelineConfig) -> tuple[dict, pd.DataFrame]:
+    """Threshold sweep, tuned-threshold metrics, cross-fitted estimate and per-country F0.5.
+
+    ``val`` holds every scored candidate (source1_entity_id, label, score) of the S1s in
+    ``universe`` (columns source1_entity_id, n_true, country). The threshold is tuned
+    on this same universe (DEC-012); the cross-fitted estimate tunes on one entity half
+    and scores the other.
+    """
+
+    s1_index = pd.Index(universe["source1_entity_id"]).get_indexer(val["source1_entity_id"])
+    if (s1_index < 0).any():
+        raise ValueError("validation candidates reference S1 ids outside the universe")
+    n_true = universe["n_true"].to_numpy()
+    labels = val["label"].to_numpy().astype(bool)
+    scores = val["score"].to_numpy()
+    grid = np.round(np.arange(config.threshold.grid_start, config.threshold.grid_stop + 1e-9, config.threshold.grid_step), 4)
+    sweep = threshold_sweep(n_true, s1_index, labels, scores, grid)
+    best = sweep.loc[sweep["macro_f0_5"].idxmax()]
+    threshold = float(best["threshold"])
+
+    # Cross-fitted threshold estimate: tune on one half of val entities, score the other.
+    half = _entity_hash_fraction(universe["source1_entity_id"], config.split.seed + 1) < 0.5
+    cross = []
+    for tune_half in (True, False):
+        tune_entities = half == tune_half
+        pair_tune = tune_entities[s1_index]
+        tune_sweep = threshold_sweep(
+            n_true[tune_entities], _reindex(s1_index[pair_tune], tune_entities), labels[pair_tune], scores[pair_tune], grid
+        )
+        chosen = float(tune_sweep.loc[tune_sweep["macro_f0_5"].idxmax(), "threshold"])
+        eval_entities = ~tune_entities
+        pair_eval = eval_entities[s1_index] & (scores >= chosen)
+        metrics = evaluate_entity_level(
+            n_true[eval_entities], _reindex(s1_index[pair_eval], eval_entities), labels[pair_eval]
+        )
+        cross.append({"threshold": chosen, "macro_f0_5": metrics["macro_f0_5"], "entities": metrics["entities"]})
+    cross_fit_f = sum(c["macro_f0_5"] * c["entities"] for c in cross) / sum(c["entities"] for c in cross)
+
+    at_best = evaluate_entity_level(n_true, s1_index[scores >= threshold], labels[scores >= threshold])
+    at_half = evaluate_entity_level(n_true, s1_index[scores >= 0.5], labels[scores >= 0.5])
+    validation = {
+        "threshold": threshold,
+        "at_tuned_threshold": at_best,
+        "at_threshold_0_5": at_half,
+        "cross_fitted": {"macro_f0_5": cross_fit_f, "halves": cross},
+        "macro_f0_5_by_country": evaluate_by_country(val, universe, threshold),
+    }
+    return validation, sweep
+
+
+def evaluate_by_country(val: pd.DataFrame, universe: pd.DataFrame, threshold: float) -> dict:
+    s1_index = pd.Index(universe["source1_entity_id"]).get_indexer(val["source1_entity_id"])
+    n_true = universe["n_true"].to_numpy()
+    labels = val["label"].to_numpy().astype(bool)
+    scores = val["score"].to_numpy()
+    by_country = {}
+    for country in sorted(universe["country"].unique()):
+        mask_entities = (universe["country"] == country).to_numpy()
+        pair_mask = mask_entities[s1_index] & (scores >= threshold)
+        by_country[country] = evaluate_entity_level(
+            n_true[mask_entities], _reindex(s1_index[pair_mask], mask_entities), labels[pair_mask]
+        )["macro_f0_5"]
+    return by_country
 
 
 def _reindex(global_index: np.ndarray, entity_mask: np.ndarray) -> np.ndarray:

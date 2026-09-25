@@ -7,7 +7,7 @@ artifacts/**
 !artifacts/
 !artifacts/cache/
 !artifacts/cache/*/
-!artifacts/cache/pairs/*/
+!artifacts/cache/*/*/
 !artifacts/cache/**/*.json
 !artifacts/benchmarks/
 !artifacts/benchmarks/*.json
