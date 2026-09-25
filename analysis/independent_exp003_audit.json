@@ -1,0 +1,368 @@
+{
+  "independent_validation": {
+    "entities": 50000,
+    "macro_f0_5": 0.954851540319303,
+    "pair_precision": 0.9858710640146578,
+    "pair_recall": 0.9063382727483213,
+    "macro_precision": 0.9764656587301589,
+    "macro_recall": 0.9089338015873015,
+    "singleton_accuracy": 0.9368879216539717,
+    "predicted_pairs": 158823,
+    "true_positives": 156579,
+    "false_positives": 2244,
+    "false_negatives": 16181,
+    "true_pairs": 172760,
+    "blocking_found": 165465,
+    "blocking_recall": 0.9577737902292197,
+    "label_mismatches": 0,
+    "candidate_pairs": 1342144,
+    "duplicate_candidate_pairs": 0
+  },
+  "metric_discrepancy_independent_minus_pipeline": {
+    "macro_f0_5": 0.0,
+    "pair_precision": 0.0,
+    "pair_recall": 0.0,
+    "macro_precision": 0.0,
+    "macro_recall": 0.0,
+    "singleton_accuracy": 0.0
+  },
+  "s1_accounting": {
+    "total_train_s1": 2206821,
+    "full_fit_fold_s1": 1765458,
+    "full_val_fold_s1": 441363,
+    "fit_dev_s1": 100000,
+    "booster_fit_s1": 89990,
+    "early_stopping_s1": 10010,
+    "threshold_tuning_s1": 50000,
+    "final_scored_s1": 50000,
+    "unused_s1": 2056821,
+    "threshold_tuning_and_final_scoring_use_same_s1": true
+  },
+  "out_of_selection_blocking": {
+    "selection_status": "fit_dev was outside the 50,000-S1 blocking-study sample",
+    "entities": 100000,
+    "candidate_pairs": 2685907,
+    "found_true_pairs": 331643,
+    "true_pairs": 346320,
+    "global_blocking_recall": 0.9576201201201201,
+    "India_blocking_recall": 0.9262485691041692,
+    "US_blocking_recall": 0.9786280077716335,
+    "S2_blocking_recall": 0.9573924056682678,
+    "S3_blocking_recall": 0.9578331433170143,
+    "mean_candidates": 26.85907,
+    "median_candidates": 27.0,
+    "p95_candidates": 34.0,
+    "max_candidates": 40,
+    "label_mismatches": 0,
+    "duplicate_candidate_pairs": 0
+  },
+  "ground_truth_ownership": {
+    "ground_truth_rows": 2206821,
+    "total_match_edges": 7638365,
+    "unique_s2_s3_target_ids": 7638365,
+    "target_ids_linked_to_multiple_s1": 0,
+    "max_s1_per_target": 1,
+    "duplicate_ids_within_rows": 0
+  },
+  "test_prediction_collisions": {
+    "rows": 1732544,
+    "predicted_pairs": 5490387,
+    "unique_predicted_targets": 5443578,
+    "colliding_target_ids": 37654,
+    "excess_assignments": 46809,
+    "assignments_involving_colliding_targets": 84463,
+    "max_predicted_s1_per_target": 26,
+    "affected_s1": 57444,
+    "minimum_false_pair_rate": 0.008525628521268173
+  },
+  "error_analysis": {
+    "counts": {
+      "group_a_retrieved_below_threshold": 8886,
+      "group_b_not_retrieved": 7295,
+      "total_false_negatives": 16181,
+      "by_country_source": [
+        {
+          "failure_group": "A_retrieved_below_threshold",
+          "country": "India",
+          "source": 2,
+          "count": 1942
+        },
+        {
+          "failure_group": "A_retrieved_below_threshold",
+          "country": "India",
+          "source": 3,
+          "count": 2054
+        },
+        {
+          "failure_group": "A_retrieved_below_threshold",
+          "country": "US",
+          "source": 2,
+          "count": 2418
+        },
+        {
+          "failure_group": "A_retrieved_below_threshold",
+          "country": "US",
+          "source": 3,
+          "count": 2472
+        },
+        {
+          "failure_group": "B_not_retrieved",
+          "country": "India",
+          "source": 2,
+          "count": 2478
+        },
+        {
+          "failure_group": "B_not_retrieved",
+          "country": "India",
+          "source": 3,
+          "count": 2592
+        },
+        {
+          "failure_group": "B_not_retrieved",
+          "country": "US",
+          "source": 2,
+          "count": 1064
+        },
+        {
+          "failure_group": "B_not_retrieved",
+          "country": "US",
+          "source": 3,
+          "count": 1161
+        }
+      ]
+    },
+    "group_a_classifier_diagnostics": {
+      "score_bins": {
+        "<0.10": 1525,
+        "0.10-<0.50": 4110,
+        "0.50-<0.65": 2017,
+        "0.65-<0.72": 1234
+      },
+      "score_quantiles": {
+        "0.0": 3.9759488572599366e-05,
+        "0.1": 0.0531500019133091,
+        "0.25": 0.16366294771432877,
+        "0.5": 0.3858816772699356,
+        "0.75": 0.5828386098146439,
+        "0.9": 0.6705657243728638,
+        "1.0": 0.7199651002883911
+      },
+      "false_candidate_scores_higher": 945,
+      "false_candidate_above_threshold": 224,
+      "best_retrieval_rank_quantiles": {
+        "0.0": 1.0,
+        "0.5": 2.0,
+        "0.9": 5.0,
+        "0.95": 7.0,
+        "1.0": 10.0
+      },
+      "retrieved_only_by_char3_rank_6_to_10": 712
+    },
+    "error_budget_counterfactual_macro_f0_5": {
+      "current": 0.954851540319303,
+      "remove_all_current_false_positives": 0.9669172446489507,
+      "recover_all_retrieved_true_below_threshold": 0.9725966016223097,
+      "recover_all_unretrieved_true": 0.9718319595945539,
+      "perfect_within_current_candidates": 0.9845746234600254
+    },
+    "error_budget_counterfactual_delta": {
+      "current": 0.0,
+      "remove_all_current_false_positives": 0.012065704329647708,
+      "recover_all_retrieved_true_below_threshold": 0.01774506130300668,
+      "recover_all_unretrieved_true": 0.016980419275250958,
+      "perfect_within_current_candidates": 0.029723083140722473
+    },
+    "textual_signals_are_nonexclusive": true,
+    "group_a_textual_signals": {
+      "overall": {
+        "indic_latin_name_mismatch": 1317,
+        "business_name_abbreviation": 102,
+        "same_script_typo_noise": 5047,
+        "severe_name_corruption": 1688,
+        "partial_address": 578,
+        "address_reordering": 624,
+        "numeric_token_disagreement": 1974,
+        "one_address_missing": 2397,
+        "other_or_unclear": 262,
+        "total": 8886
+      },
+      "India": {
+        "indic_latin_name_mismatch": 1317,
+        "business_name_abbreviation": 72,
+        "same_script_typo_noise": 1760,
+        "severe_name_corruption": 615,
+        "partial_address": 498,
+        "address_reordering": 437,
+        "numeric_token_disagreement": 584,
+        "one_address_missing": 713,
+        "other_or_unclear": 100,
+        "total": 3996
+      },
+      "US": {
+        "indic_latin_name_mismatch": 0,
+        "business_name_abbreviation": 30,
+        "same_script_typo_noise": 3287,
+        "severe_name_corruption": 1073,
+        "partial_address": 80,
+        "address_reordering": 187,
+        "numeric_token_disagreement": 1390,
+        "one_address_missing": 1684,
+        "other_or_unclear": 162,
+        "total": 4890
+      }
+    },
+    "group_b_textual_signals": {
+      "overall": {
+        "indic_latin_name_mismatch": 2858,
+        "business_name_abbreviation": 104,
+        "same_script_typo_noise": 3193,
+        "severe_name_corruption": 780,
+        "partial_address": 2160,
+        "address_reordering": 954,
+        "numeric_token_disagreement": 434,
+        "one_address_missing": 2669,
+        "other_or_unclear": 91,
+        "total": 7295
+      },
+      "India": {
+        "indic_latin_name_mismatch": 2858,
+        "business_name_abbreviation": 88,
+        "same_script_typo_noise": 1553,
+        "severe_name_corruption": 370,
+        "partial_address": 2146,
+        "address_reordering": 925,
+        "numeric_token_disagreement": 312,
+        "one_address_missing": 1016,
+        "other_or_unclear": 52,
+        "total": 5070
+      },
+      "US": {
+        "indic_latin_name_mismatch": 0,
+        "business_name_abbreviation": 16,
+        "same_script_typo_noise": 1640,
+        "severe_name_corruption": 410,
+        "partial_address": 14,
+        "address_reordering": 29,
+        "numeric_token_disagreement": 122,
+        "one_address_missing": 1653,
+        "other_or_unclear": 39,
+        "total": 2225
+      }
+    },
+    "transliteration_note": "No transliteration label is assigned without an independent transliteration comparison; Indic/Latin name mismatches are reported separately as the evidence-backed proxy.",
+    "examples": {
+      "A_retrieved_below_threshold": [
+        {
+          "source1_entity_id": "S1-100354688",
+          "target_id": "S2-948801611",
+          "country": "India",
+          "q_name": "Jay Hospitality Private Limited",
+          "d_name": "ஜெய் ஹாஸ்பிடாலிட்டி பிரைவேட் லிமிடெட்",
+          "q_addr": "Tamil Nadu, Tamilnadu, No. 6 Beheemasena Garde Streetmylapore, Chennai 600 004, Chennai",
+          "d_addr": "#6 BEHEEMASENA GARDE STREETMYLAPORE, CHENNAI 600 004, CHENNAI, TAMILNADU, தமிழ்நாடு"
+        },
+        {
+          "source1_entity_id": "S1-100568757",
+          "target_id": "S2-187786798",
+          "country": "India",
+          "q_name": "India Jyotika Services Private Limited",
+          "d_name": "India Jy0tika Private Services Limited",
+          "q_addr": "Nitin Residency, Bhatasai Road Near Vashind Station, Vashind, Thane, Maharashtra",
+          "d_addr": "BLOCK C-1-5 NITIN RESIDENCY, BHATASAI ROAD NEAR VASHIND STATION, VASHIND, Maharashtra"
+        },
+        {
+          "source1_entity_id": "S1-101914664",
+          "target_id": "S2-977327023",
+          "country": "India",
+          "q_name": "D-105 South Ganesh Nagar Technologies LLP",
+          "d_name": "Center D-105 South Ganesh Nagar LLP",
+          "q_addr": "Iind Floor, D-105 South Ganesh Nagar, Shakarpur, Delhi",
+          "d_addr": "HN 67 IIND FLOOR, D-105 SOUTH GANESH NAGAR, SHAKARPUR, Delhi"
+        },
+        {
+          "source1_entity_id": "S1-10075235",
+          "target_id": "S2-938304847",
+          "country": "US",
+          "q_name": "Family Association VI",
+          "d_name": "Calodrex | www.calodrex.com",
+          "q_addr": "6750 Ryan Crest Drive, Florissant, MO",
+          "d_addr": "MO, FLORISSANT, 6750C RYAN CREST DR"
+        },
+        {
+          "source1_entity_id": "S1-101102799",
+          "target_id": "S2-393011228",
+          "country": "US",
+          "q_name": "Better Choice Pembina LLC",
+          "d_name": "Better Choice Pembina  LLC",
+          "q_addr": "106 Line Street, Columbia City, IN",
+          "d_addr": ""
+        },
+        {
+          "source1_entity_id": "S1-10113088",
+          "target_id": "S2-215716042",
+          "country": "US",
+          "q_name": "The Dent Tavern!",
+          "d_name": "... THE  DENT TAVERN! INC",
+          "q_addr": "208 3rd Avenue, Mineral Wells, TX",
+          "d_addr": "481 3RD AVENUE, MINERAL WELLS, TX"
+        }
+      ],
+      "B_not_retrieved": [
+        {
+          "source1_entity_id": "S1-100354688",
+          "target_id": "S2-914160672",
+          "country": "India",
+          "q_name": "Jay Hospitality Private Limited",
+          "d_name": "JAY HOSPITALITY PRIVATE LTD",
+          "q_addr": "Tamil Nadu, Tamilnadu, No. 6 Beheemasena Garde Streetmylapore, Chennai 600 004, Chennai",
+          "d_addr": ""
+        },
+        {
+          "source1_entity_id": "S1-100786649",
+          "target_id": "S2-908576231",
+          "country": "India",
+          "q_name": "Ram Infotech Private Limited",
+          "d_name": "राम इंफोटेक प्राइवेट लिमिटेड",
+          "q_addr": "H.No.213/D, Gala 01, Gr Flr, Shelar Village, Wada Road, Opp. Hanuman Mandir, Bhiwandi, Thane, Maharashtra",
+          "d_addr": "NO 214/D, BHIWANDI, THANE, Maharashtra"
+        },
+        {
+          "source1_entity_id": "S1-100786649",
+          "target_id": "S2-107051879",
+          "country": "India",
+          "q_name": "Ram Infotech Private Limited",
+          "d_name": "Ram Infotech  Private Limited",
+          "q_addr": "H.No.213/D, Gala 01, Gr Flr, Shelar Village, Wada Road, Opp. Hanuman Mandir, Bhiwandi, Thane, Maharashtra",
+          "d_addr": ""
+        },
+        {
+          "source1_entity_id": "S1-100795547",
+          "target_id": "S2-646258110",
+          "country": "US",
+          "q_name": "Piedmont Committee",
+          "d_name": "Piedmont  Committee LLC",
+          "q_addr": "1193 Cr 175 Road, Garwood, TX",
+          "d_addr": ""
+        },
+        {
+          "source1_entity_id": "S1-101316623",
+          "target_id": "S2-688172977",
+          "country": "US",
+          "q_name": "Eye Center, Inc.",
+          "d_name": "EYE-CENTER,",
+          "q_addr": "4 Oakbriar Court, Unit Unit 9, Penfield, NY",
+          "d_addr": ""
+        },
+        {
+          "source1_entity_id": "S1-101327984",
+          "target_id": "S2-494822735",
+          "country": "US",
+          "q_name": "Dermatology Star Associates LLC",
+          "d_name": "DERMATOLOGY STAR ASSOCIATES LLC",
+          "q_addr": "13500 Us Highway 20-26, Natrona, WY",
+          "d_addr": ""
+        }
+      ]
+    }
+  }
+}
