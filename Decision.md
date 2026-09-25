@@ -1307,3 +1307,12 @@ EXP-005C/D results existed; EXP-005R/A/B were known):**
   best_iteration. The ladder summary recomputes both for every rung as
   best_iteration + 50 (capped) and best_iteration > cap − 50. The code was fixed from
   EXP-005B on.
+
+**AUDIT_V2 freeze record (pipeline, 2026-09-26 05:03, written before AUDIT_V2 was read):**
+Finalists follow the pre-declared DEC-019 rule: the best LEGACY_DEV_V1 rung, EXP-005E
+(0.96081), plus the 100k reference EXP-005A (0.95540). Frozen:
+- EXP-005A model.txt sha256 f4a5245a090e90562cb5b246d4204e0b2cf4614a881e1b05082f429ab5e13f9d, threshold=0.68.
+- EXP-005E model.txt sha256 9b2c9f8728b1943f0450ccc3e1bfb532a426ae3e83452e5978e77093e74a98ac, threshold=0.66.
+
+Blocking (Config A), features (feat-v1) and the pair cache (0e2d73f71daa) are
+unchanged. Nothing is tuned on AUDIT_V2, and FINAL_GATE_V2 stays sealed.

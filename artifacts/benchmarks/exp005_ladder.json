@@ -115,6 +115,29 @@
       "train_seconds": 2805.0,
       "total_seconds": 2861.1,
       "peak_ram_gb": 24.27
+    },
+    {
+      "exp": "EXP-005E",
+      "train_s1": 1765458,
+      "positive_pairs": 5853030,
+      "negative_pairs": 41537694,
+      "best_iteration": 6000,
+      "rounds_run": 6000,
+      "hit_round_cap": true,
+      "round_cap": 6000,
+      "threshold": 0.66,
+      "pair_precision": 0.9865846634088333,
+      "pair_recall": 0.9220363510071776,
+      "macro_precision": 0.9784461190476191,
+      "macro_recall": 0.9234596746031747,
+      "macro_f0_5": 0.9608077540616384,
+      "cross_fitted_f0_5": 0.9605121529718285,
+      "singleton_accuracy": 0.9394269133115706,
+      "india_f0_5": 0.9424370318559155,
+      "us_f0_5": 0.9729734716925558,
+      "train_seconds": 4857.4,
+      "total_seconds": 4970.9,
+      "peak_ram_gb": 40.06
     }
   ],
   "deltas": {
@@ -196,6 +219,24 @@
       "delta_by_country": {
         "India": 0.006075719727481409,
         "US": 0.004026533949699732
+      }
+    },
+    "EXP-005E": {
+      "delta_macro_f0_5": 0.005412161297553483,
+      "bootstrap": {
+        "reps": 10000,
+        "seed": 2043,
+        "mean": 0.0054125323950404034,
+        "std": 0.00029244658244560295,
+        "ci95": [
+          0.004833999551554745,
+          0.005977605470218553
+        ],
+        "p_delta_le_0": 0.0
+      },
+      "delta_by_country": {
+        "India": 0.007450078213747097,
+        "US": 0.004062583339755055
       }
     }
   }
