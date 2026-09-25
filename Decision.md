@@ -50,6 +50,14 @@ France 3.28, India 3.05, US 3.27. Empty-prediction rate: France 5.6%, India 6.7%
 US 5.8%. Inference runtime 4,526 s (see `output/inference_report.json`). No
 leaderboard score is known to the pipeline.
 
+**Update 2026-09-26 (pipeline):** project migrated to a Linux server (DEC-015). This
+server copy of `Decision.md` is the canonical log from now on. EXP-003 was
+reproduced on the server (EXP-003-SERVER-CHECK): every validation metric is identical,
+and the normalized data, split manifest and all candidate pairs/features are
+bitwise identical. EXP-003-SERVER-CHECK is the same-machine reference for later
+experiments. The submission (EXP-003, `output/`) is unchanged. The repository is
+now under git (baseline commit `d4f87ca` = migrated EXP-003 state).
+
 ## Experiment Leaderboard
 
 | ID | Date | Agent | Change | Validation Setup | Blocking Recall | Precision | Recall | Macro F0.5 | Runtime | Verdict |
@@ -58,6 +66,8 @@ leaderboard score is known to the pipeline.
 | EXP-001 (executed) | 2026-09-25 | Pipeline | Retrieval-only study of the audit's A→D sequence plus word/combined channels, per-source k ∈ {5,10,20,30} grid (`src/blocking_study.py`) | val-dev 50,000 S1 (seed 2026) vs full per-country S2/S3 corpus | Audit D@k=10: 0.9392 @ 44.2 cands/S1; D@30: 0.9601 @ 120.9; frontier config A: 0.9578 @ 26.8 | — | — | — | ≈27 min (retrieval of 5 channels + exact) | Config A adopted (DEC-009); char-gram address channel not run (cost, DEC-009) |
 | EXP-002 | 2026-09-25 | Pipeline | First end-to-end baseline: norm-v1, config-A blocking, feat-v1 (52 features), LightGBM, global threshold | fit-dev 100,000 S1 train / val-dev 50,000 S1 score, seed 2026; threshold tuned on val-dev, cross-fitted check | 0.9578 (26.9 cands/S1; oracle macro F0.5 0.9846) | pair 0.9848 / macro 0.9758 | pair 0.9101 / macro 0.9123 | **0.9553** @ t=0.69 (cross-fitted 0.9553; @0.5: 0.9515); singleton acc 0.9333; India 0.9345 / US 0.9691 | candidates+features 1,506 s; train+score 415 s | Baseline accepted; model hit 2,000-round cap |
 | EXP-003 | 2026-09-25 | Pipeline | Engineering only: cache-sharded exact top-k search (131,072 docs/shard) + deterministic (score desc, doc asc) tie order; blocking/feature/model config unchanged | same as EXP-002 | 0.9578 (26.8 cands/S1; oracle 0.9846) | pair 0.9859 / macro 0.9765 | pair 0.9063 / macro 0.9089 | 0.9549 @ t=0.72 (cross-fitted 0.9545; @0.5: 0.9517); singleton acc 0.9369; India 0.9340 / US 0.9687 | candidates+features 503 s (vs 1,506 s); train+score 496 s | Accepted for speed. −0.0005 vs EXP-002 comes from ≈0.3% of candidate pairs changing with tie order plus retraining; within run-to-run noise, not claimed as better or worse. Model used for first test submission |
+| EXP-003-SERVER-CHECK | 2026-09-26 | Pipeline | Reproducibility only: EXP-003 config on the Linux server (AMD EPYC 7452, Python 3.10.20, identical pinned packages). (a) Model retrained + rescored on the laptop pair cache, LightGBM 8 threads as on the laptop; (b) full chain (norm-v1 → split → candidates/features) rebuilt from raw TSVs into scratch and compared with the laptop caches | same as EXP-003 | 0.9578 (26.84 cands/S1; identical 1,342,144 val pairs; oracle 0.9846) | pair 0.9859 / macro 0.9765 | pair 0.9063 / macro 0.9089 | 0.9549 @ t=0.72 (cross-fitted 0.9545; @0.5: 0.9517); singleton acc 0.9369; India 0.9340 / US 0.9687 — identical to EXP-003 in every reported digit | normalize 167 s (16 proc); candidates+features 226 s (16 threads) vs 503 s laptop; train 152 s vs 424 s, train+score 166 s vs 496 s (8 threads both) | Reproduced. Normalized data (24.2M records), split manifest, and all 4,028,051 candidate pairs × 57 columns bitwise identical. LightGBM scores differ only in float rounding across machines (max abs diff 1.1e-3, 99.93% of rows < 1e-6, 0 decisions change at t=0.72); a second server run is bitwise identical. Server reference for later comparisons |
+| EXP-004A | 2026-09-26 | Pipeline | Post-processing screen only: unique-target exclusivity (each S2/S3 target kept only for its highest-scoring predicted S1; no ties occurred) on EXP-003 val-dev predictions at t=0.72; no retraining (`src/conflict_study.py`) | val-dev 50,000 S1; only val-dev S1s compete for targets (≈2.3% of train S1 density); paired bootstrap over S1, 10,000 reps | unchanged | pair 0.98587 → 0.98601 / macro 0.97647 → 0.97659 | pair 0.90634 → 0.90631 / macro 0.90893 → 0.90891 | 0.954852 → 0.954937 (Δ +0.000085, 95% CI [+0.000043, +0.000134]); singleton acc 0.93689 → 0.93689; India Δ +0.000100 [+0.000024, +0.000191]; US Δ +0.000076 [+0.000028, +0.000134] | 25 s | Positive but tiny, because conflicts are rare at val-dev density: 27 conflicting targets (S2 11, S3 16), 27 pairs removed (22 false, 5 true), 23 S1 affected (0.046%; 19 better, 4 worse). Test predictions show ≈50× the conflict rate. Not adopted for test; needs realistic-density validation (ADVICE-002/003) |
 
 ## Decision History
 
@@ -653,3 +663,408 @@ may lose a target it shares with a higher-scoring wrong S1.
 **What will change depending on the answer:**
 Whether to build cross-fitted full-train scoring infrastructure next, versus
 spending that effort on India recall (transliteration) and model capacity.
+
+## Independent Audit History
+
+### AUDIT-001 — Migration and EXP-003 Metric Reproduction
+
+**Role:** Audit  
+**Date:** 2026-09-26  
+**Status:** completed
+
+**Scope:**
+Independent migration audit and recomputation from the migrated raw ground truth,
+saved EXP-003 validation predictions, split manifest, and candidate cache. Neither
+project metric implementation was imported for the numeric recomputation.
+
+**Migration findings:**
+- Source, tests, notebook, all seven datasets, normalized/split/pair caches,
+  EXP-002/003 artifacts, reports, and test outputs are present and readable.
+- `Decision.md` retained all append-only content through DEC-013 and ADVICE-002.
+  This directory has no `.git`, so Git history did not migrate and cannot be audited.
+- Active paths derive from `src/config.py` and resolve to the SSH repository. Old
+  `C:/Users/<user>/...` strings remain only in five historical JSON/cache provenance
+  files and are not used by runtime code.
+- All 26 unit tests pass in the pinned `ber310` environment. The organizer validator
+  passes with `--check-ids` over all 1,732,544 test S1 rows and 9,969,589 target IDs.
+
+**Independent EXP-003 result:**
+Macro F0.5 0.954851540319303; blocking recall 0.957773790229220; pair precision
+0.985871064014658; pair recall 0.906338272748321; macro precision
+0.976465658730159; macro recall 0.908933801587302; singleton accuracy
+0.936887921653972. Every discrepancy from the pipeline's saved report is exactly zero.
+
+**Supporting counts:**
+172,760 true pairs; 165,465 retrieved true pairs; 158,823 predicted pairs; 156,579
+TP; 2,244 FP; 16,181 FN. Rebuilt labels disagree with zero saved labels, and there
+are zero duplicate validation candidate pairs.
+
+**Artifacts:**
+`analysis/independent_exp003_audit.py`,
+`analysis/independent_exp003_audit.json`, and
+`analysis/independent_exp003_audit.md`.
+
+### AUDIT-002 — Validation Protocol and Blocking Generalization
+
+**Role:** Audit  
+**Date:** 2026-09-26  
+**Status:** leakage found; reported numbers are correct but not untouched estimates
+
+**Stage classifications:**
+- S1 split: **SAFE**.
+- Sampling before split: **SAFE**; the full split precedes dev sampling.
+- Candidate generation for a fixed configuration: **SAFE** and label-free.
+- Blocking configuration selection: **LEAKAGE**. Config A was selected on the same
+  50,000 val-dev S1 labels used for final reporting (133 frontier configurations in
+  the saved study).
+- TF-IDF fitting: **SAFE** under the documented transductive protocol; it uses only
+  the complete target text corpus without labels, identically at inference.
+- Pair-feature generation: **SAFE**; labels are attached afterward.
+- Context features: **SAFE**; they are within-S1/source, label-free, and train/serve
+  consistent.
+- Model training: **SAFE** relative to val-dev; only fit-dev S1s are used.
+- Threshold tuning: **LEAKAGE for the headline score**. The same 50,000 S1s select
+  threshold 0.72 and receive the final score. Threshold cross-fit is 0.954505701576,
+  but it does not undo blocking-selection reuse.
+- Final metric reporting: **LEAKAGE** as a final estimate, despite exact arithmetic.
+
+**Exact S1 accounting:**
+TOTAL_TRAIN_S1 2,206,821; full fit fold 1,765,458; full val fold 441,363;
+FIT_DEV_S1 100,000 (89,990 booster fit + 10,010 early stopping);
+THRESHOLD_TUNING_S1 50,000; FINAL_SCORED_S1 50,000; UNUSED_S1 2,056,821.
+The tuning and final-scored S1 sets are identical.
+
+The manifest is genuinely 80/20, but EXP-003 uses only 150,000 S1s (6.7971% of
+training) in an effective 100k/50k development design. Calling the scored experiment
+"80/20" without this qualification is misleading.
+
+**Out-of-selection blocking check:**
+On 100,000 fit-dev S1s not used in the blocking study: global recall
+0.957620120120120; India 0.926248569104169; US 0.978628007771634; S2
+0.957392405668268; S3 0.957833143317014; mean/median/P95 candidates
+26.85907/27/34. This reproduces blocking behavior outside the selection sample but
+does not make the final model metric independent.
+
+**Validation decision:**
+Create a locked audit subset from the 391,363 validation-fold S1s not in val-dev.
+Freeze candidate configuration, model, and threshold before scoring it. Keep val-dev
+as a tuning set and do not promote future experiments on repeated audit-set feedback.
+
+### AUDIT-003 — Ownership Invariant and EXP-003 Error Budget
+
+**Role:** Audit  
+**Date:** 2026-09-26  
+**Status:** completed
+
+**Ownership invariant, measured over complete ground truth:**
+TOTAL_MATCH_EDGES 7,638,365; UNIQUE_S2_S3_TARGET_IDS 7,638,365;
+TARGET_IDS_LINKED_TO_MULTIPLE_S1 0; MAX_S1_PER_TARGET 1; duplicate IDs within a
+ground-truth row 0.
+
+**Test prediction collision correction:**
+EXP-003 has 37,654 distinct target IDs assigned to multiple S1s and 46,809 assignments
+in excess of one owner, involving 84,463 assignments and 57,444 S1s. At least 46,809
+predicted pairs (0.852563%) must therefore be false under the measured invariant.
+The ADVICE-002 phrase "46,809 distinct IDs" conflates distinct colliding targets
+(37,654) with excess assignments (46,809); the false-pair lower bound remains 46,809.
+
+**False-negative groups:**
+- A, retrieved but score < 0.72: 8,886 (India 3,996; US 4,890).
+- B, not retrieved: 7,295 (India 5,070; US 2,225).
+
+Conservative non-exclusive signals for A: same-script typo/noise 5,047; missing one
+address 2,397; numeric disagreement 1,974; severe name corruption 1,688; Indic/Latin
+name mismatch 1,317. Scores are genuinely weak: 5,635 are below 0.50, only 1,234 are
+in [0.65, 0.72), only 945 have a higher-scoring false neighbor, and only 224 have a
+false neighbor above threshold.
+
+For B, India dominates. India blocking misses include 2,858 Indic/Latin name
+mismatches, 2,146 partial-address signals, 1,016 missing-address signals, and 925
+address-reordering signals. US misses include 1,653/2,225 with one address missing,
+exposing the lack of a searched name-only fallback. Transliteration was not assigned
+as a separate category without an independent transliteration comparison.
+
+**Counterfactual validation error budget:**
+Current 0.954851540319; remove all current FP 0.966917244649 (+0.012065704330);
+recover all retrieved true pairs 0.972596601622 (+0.017745061303); recover all
+unretrieved true pairs 0.971831959595 (+0.016980419275); perfect classification
+within current candidates 0.984574623460 (+0.029723083141).
+
+### DEC-014 — Server-Scale Optimization Priority
+
+**Role:** Audit  
+**Date:** 2026-09-26  
+**Status:** proposed
+
+**Decision:**
+Optimize **A, more S1 training data**, first after establishing the locked audit
+score. Run a one-change scale ladder (100k -> 500k -> 1M fit S1s) with Config A,
+feat-v1, LightGBM parameters, and tuning protocol fixed. Tune on val-dev and score a
+frozen winner once on the locked audit S1s.
+
+**WHY:**
+The classifier-side candidate-oracle gap (+0.02972) exceeds the perfect-blocking-only
+counterfactual gain (+0.01698), the baseline hit its 2,000-round cap, and 93.2029% of
+training S1s were unused. The server's CPU/RAM directly enables this experiment; GPU
+availability does not make embeddings the evidence-based first move.
+
+**Next priorities:**
+1. **C:** India cross-script/transliteration retrieval plus a capped exact/name-only
+   fallback for weak or missing addresses.
+2. **B:** globally cross-fitted target exclusivity. The structural collision lower
+   bound makes it important, but unvalidated winner-takes-all can steal a target from
+   its true lower-scoring S1.
+3. **D/E:** LightGBM-capacity and embedding/neural experiments only after the data
+   scale, targeted retrieval, and exclusivity baselines establish their gains.
+
+**Open questions:**
+- Should the locked audit protocol use one fixed 100k subset and reserve the remaining
+  291,363 untouched val-fold S1s for a final gate, or use a predeclared multi-fold
+  promotion rule?
+- For target exclusivity, should assignment permit abstention/margin constraints
+  rather than unconditional highest-score ownership when all competing scores are
+  weak or close?
+
+### DEC-015 — Server Environment and Reproducibility Baseline
+
+**Role:** Pipeline
+**Status:** accepted
+
+**Context:**
+The project moved from a Windows laptop (Python 3.10.0, 8 threads) to a shared Linux
+server: AMD EPYC 7452 (2 × 32 cores, 128 threads), 251 GiB RAM, 2 × A100 40 GB,
+126 GB `/dev/shm`, ≈1.3 TB free disk. Base Python here is 3.13 with none of the
+pipeline packages. The pinned numpy 1.25.2 / scipy 1.9.3 have no 3.13 wheels.
+
+**Options considered:**
+- Upgrade the pins for Python 3.13 (changes numerics; breaks comparability).
+- Reuse another existing conda environment (not ours; unknown contents).
+- A dedicated Python 3.10 environment with `requirements.txt` unchanged.
+
+**Decision:**
+Conda env `ber310` (Python 3.10.20) with every pinned version installed unchanged.
+Git initialised; baseline commit `d4f87ca` is the migrated EXP-003 state. Untracked
+large artifacts (models, caches, submission) are pinned by sha256 in
+`ARTIFACT_CHECKSUMS.sha256`. EXP-003-SERVER-CHECK is the same-machine reference.
+Thread policy for new work: 32 threads for numba and LightGBM, never all 128.
+Changing LightGBM's thread count changes float rounding, so the first model
+experiment at 32 threads must also re-run the reference config at 32 threads.
+
+**WHY:**
+Identical package versions isolate machine effects. The benchmarks (DEC-017) show 64
+threads give ≤4% more LightGBM speed and slower retrieval than 32.
+
+**Evidence (EXP-003-SERVER-CHECK; `models/EXP-003-SERVER-CHECK/repro_check.json`,
+`repro_rebuild.json`):**
+26/26 unit tests pass. Normalized data (all 6 files, 24.2M records), the split
+manifest, and all 4,028,051 candidate pairs × 57 columns are bitwise identical to the
+laptop caches. Every validation metric is identical to EXP-003 in every reported
+digit (macro F0.5 0.954851540319303 @ 0.72, cross-fitted 0.954505701576). LightGBM
+scores differ only in float rounding: the first leaf difference is 9e-16 in tree 245.
+It cascades into different late splits in 28 of 1,999 trees. Score max abs diff is
+1.1e-3, and 99.93% of pairs differ by < 1e-6. 0 decisions change at t = 0.72, and 1
+pair flips in the whole 0.05–0.95 grid (at 0.49). A second server run is bitwise
+identical (model.txt and scores). AUDIT-001 independently reproduces the
+metrics. Runtimes (server vs laptop): normalization 167 s (16 processes) vs ≈390 s;
+candidates+features 226 s (16 threads) vs 503 s; train 152 s vs 424 s and train+score
+166 s vs 496 s (8 LightGBM threads both).
+
+**Risks / assumptions:**
+Laptop LightGBM results cannot be matched bitwise (MSVC vs GCC build and/or Intel vs
+AMD). Decisions near a threshold could flip across machines. The server is shared,
+so runtimes vary with load (load average 1–6 during these runs).
+
+**Next validation step:**
+Re-baseline the reference config at 32 LightGBM threads alongside the first model
+experiment.
+
+### DEC-016 — Validation Protocol v2: FIT → DEV → Locked FINAL HOLDOUT
+
+**Role:** Pipeline
+**Status:** proposed (awaiting ADVICE-003; does not replace benchmark v1 yet)
+
+**Context:**
+The audit (this session, consistent with AUDIT-002) shows that val-dev
+(50,000 S1) influenced:
+- **Blocking:** yes. The EXP-001 frontier and the DEC-009 df-cap sweep used val-dev
+  queries (the 30,080 US / 19,920 India val-dev S1s).
+- **Feature choices:** no, not by val-dev scores. feat-v1 was designed from generic
+  EDA samples that are not split-aware (first-N-row samples plus full-train audit
+  statistics), and no feature ablation was run.
+- **Model hyperparameters:** no; they were fixed a priori.
+- **Early stopping:** no; it uses 10,010 fit-dev S1s chosen by entity hash.
+- **Threshold:** yes.
+- **Post-processing:** yes. Per-source thresholds were rejected on val-dev, and
+  EXP-004A was screened on it.
+- **Final reported score:** yes, on the same 50,000 S1s.
+
+Measured optimism: 0.00035 from threshold selection (0.95485 vs cross-fitted
+0.95451). Optimism from blocking selection is unmeasured. The audit's out-of-selection
+check (fit-dev recall 0.95762 vs 0.95777) suggests it is small for recall.
+Current use: TOTAL_TRAIN_S1 2,206,821; FIT_S1 100,000 (89,990 + 10,010 early
+stopping); THRESHOLD_TUNING_S1 = FINAL_SCORING_S1 = the same 50,000;
+UNUSED_S1 2,056,821 (1,665,458 fit fold + 391,363 val fold).
+
+**Options considered:**
+- A. Keep val-dev as the only benchmark.
+- B. audit (AUDIT-002 / DEC-014 question): lock a 100k audit subset from the untouched
+  val remainder and reserve the other 291,363 for a final gate.
+- C. DEV = val-dev + DEV_EXT; one locked FINAL_HOLDOUT from the untouched val
+  remainder.
+- D. A multi-fold promotion rule.
+
+**Decision (proposed, option C):**
+- Keep the fold assignment and val-dev exactly as they are (seed-2026 manifest, bitwise
+  verified). Every historical row stays comparable as "benchmark v1 (val-dev,
+  tuning-reused)".
+- Add a new manifest file, `split_seed2026_v2.parquet`, rather than changing the cached
+  one. It adds a `role` column; all roles are by S1 entity and stratified with the
+  existing strata:
+  - FIT: the 1,765,458 fit-fold S1s. Early stopping uses the 10% entity hash of the FIT
+    S1s used in a run.
+  - DEV: val-dev 50,000 + DEV_EXT 191,363 = 241,363. Blocking, features,
+    hyperparameters, thresholds and post-processing are chosen here.
+  - FINAL_HOLDOUT: 200,000, seeded, drawn from the 391,363 untouched val-fold S1s.
+- Holdout gate:
+  - Scored only for a frozen model directory (config, threshold and post-processing
+    fixed).
+  - Every read is logged as an EXP row whatever the outcome.
+  - A read is never used to choose between candidates, and there is at most one read
+    per submission candidate.
+- Every experiment reports DEV, plus val-dev v1 for continuity.
+- Test-like density for target exclusivity: every train S1 needs a score from a model
+  not trained on it. FIT S1s are scored out-of-fold (K-fold by S1), and DEV/HOLDOUT
+  S1s by the FIT model. Exclusivity is applied over all S1s of a country and then
+  measured on DEV (for tuning) and on HOLDOUT (for the final estimate).
+- Corpus IDF fitted on all S2/S3 text, including holdout targets, stays allowed. It is
+  label-free and identical at test time (DEC-001; AUDIT-002 SAFE).
+
+**WHY:**
+The per-S1 F0.5 SD is 0.131, so the macro-F0.5 SE is 0.00059 at 50k, 0.00027 at
+241k and 0.00029 at 200k. Paired comparisons are far tighter (EXP-004A bootstrap
+SD 0.000023). A single large locked holdout gives one clean final estimate, and a
+larger DEV reduces selection noise and gives India more samples.
+
+**Risks / assumptions:**
+France is absent from every local set. The holdout comes only from the val fold (same
+strata). Out-of-fold FIT scores come from models trained on 1 − 1/K of FIT, so they
+are slightly weaker than full-FIT scores.
+
+**Next validation step:**
+After ADVICE-003, build manifest v2. Verify that folds and val-dev are unchanged, then
+score DEV with the reference model.
+
+### DEC-017 — Training-Scale Analysis and Split-Independent Pair Cache
+
+**Role:** Pipeline
+**Status:** proposed
+
+**Context:**
+EXP-003 trains on 100k of 1.77M fit S1s. Why:
+- The laptop had 16 GB RAM with ≈2.4 GB free (DEC-006). The training loader holds
+  ≈930 B/row (measured on the server: 2.32 GB RSS for 2.69M rows; three object ID
+  columns), so 100k S1 is already ≈2.3 GB.
+- Retrieval before DEC-013 took 1,416 s per 150k S1, or ≈6 h for all train S1s.
+- The pair-cache signature includes the split subset sizes, so every size change
+  regenerates all candidates.
+
+**Measurements (server, `artifacts/benchmarks/{lgb,unit}_scaling.json`):**
+- LightGBM, EXP-003 params, seconds per round at 8 / 16 / 32 / 64 threads:
+  - 2.42M rows: 0.093 / 0.061 / 0.067 / 0.101.
+  - 9.67M rows: 0.339 / 0.278 / 0.232 / 0.219.
+  - 19.3M rows: 0.740 / 0.596 / 0.437 / 0.420.
+  - That is ≈0.021 s per million rows per round at 32 threads.
+- Candidates + features for the largest unit (US S3, 3.17M docs), total seconds at
+  8 / 16 / 32 / 64 threads:
+  - 90k queries: 63.7 / 50.4 / 52.6 / 54.4.
+  - 360k queries: 143.1 / 104.7 / 91.5 / 106.7.
+  - That is ≈40 s fixed per unit plus 0.144 ms per query at 32 threads.
+  - The feature stage costs 5.8 µs/pair and does not scale with threads.
+
+**Estimates (32 threads; per S1: 3.32 positives, 23.54 negatives; 65 B/row on disk;
+`artifacts/benchmarks/scale_estimates.json`):**
+
+| S1 | Pos pairs | Neg pairs | Float32 matrix | Loaded frame | Train peak RAM | Pair cache | Candidates | Features | LGB s/round | 2,000 rounds | 6,000 rounds |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 100k | 0.33M | 2.35M | 0.5 GB | 2.3 GB | 3.5 GB | 0.16 GB | 172 s | 16 s | 0.078 | 2.6 min | 7.8 min |
+| 250k | 0.83M | 5.89M | 1.3 GB | 5.8 GB | 8.8 GB | 0.41 GB | 191 s | 39 s | 0.155 | 5.2 min | 15.5 min |
+| 500k | 1.66M | 11.77M | 2.6 GB | 11.6 GB | 17.6 GB | 0.81 GB | 224 s | 78 s | 0.283 | 9.4 min | 28.3 min |
+| 1M | 3.32M | 23.54M | 5.2 GB | 23.2 GB | 35.2 GB | 1.63 GB | 290 s | 157 s | 0.539 | 18.0 min | 53.9 min |
+| 1,765,458 (full fit fold) | 5.86M | 41.56M | 9.2 GB | 41.0 GB | 62.2 GB | 2.87 GB | 390 s | 277 s | 0.932 | 31.1 min | 93.2 min |
+| 2,206,821 (all train S1) | 7.32M | 51.95M | 11.5 GB | 51.2 GB | 77.7 GB | 3.59 GB | 448 s | 346 s | 1.159 | 38.6 min | 115.9 min |
+
+**Main bottleneck:**
+LightGBM training time per model experiment. It grows linearly with rows and stops
+improving above 32 threads. EXP-003 already hit its 2,000-round cap, so full scale
+probably needs more rounds (≥1.5 h per model). Secondary bottlenecks are loader RAM
+(≈62 GB peak at the full fit fold; limits parallel runs) and the split-size-keyed
+cache. Candidate generation is no longer a bottleneck: ≈15 min one-time and
+≈3.6 GB of disk for all 2.2M train S1s.
+
+**Decision (proposed):**
+1. Build one split-independent pair cache for all 2,206,821 train S1s, keyed only by
+   normalization + blocking + features. Every subset or protocol becomes a filter,
+   which removes the `make_split_manifest` size pitfall. Candidates and features are
+   per-query functions: IDF depends only on the corpus, and context features are
+   within-S1. A unit test will assert that a subset's features equal its rows in the
+   full cache.
+2. Training loader: read only the feature, label and S1-hash columns, as float32
+   (≈0.3 KB/row instead of ≈0.93).
+3. Scale ladder, in agreement with DEC-014: 100k → 250k → 500k → 1M → full fit
+   fold, one change per experiment, with the round cap changed only in its own
+   experiment.
+4. The GPU stays unused for now. LightGBM CUDA is an option only if CPU training
+   becomes the binding constraint.
+
+**Risks / assumptions:**
+The row-scaling benchmark replicated the 2.4M rows. Real data at scale may grow
+deeper trees or need more rounds. The feature-stage cost is flat in threads, so it
+could be parallelised across units if it becomes large.
+
+**Next validation step:**
+Build the all-train cache and confirm that its val-dev rows are bitwise equal to
+`b1ce91b4dd87`.
+
+## Advice Needed (continued)
+
+### ADVICE-003
+
+**Asked by:** Pipeline
+
+**Question:**
+1. Which validation protocol v2 should we use (DEC-016)? The options are C (DEV
+   241,363 = val-dev + 191,363; one locked 200k FINAL_HOLDOUT), the audit's B (100k locked
+   audit set + 291,363 reserved), or D (multi-fold)?
+2. EXP-004A is positive but tiny at val-dev density. Should realistic-density
+   exclusivity validation use K-fold out-of-fold scoring of all FIT S1s (DEC-016) on
+   the all-train cache (DEC-017), and with which K?
+3. Order of work: the training-scale ladder (DEC-014) and cross-fitted
+   exclusivity need the same all-train cache. Should the ladder run first?
+
+**Evidence:**
+- EXP-004A (val-dev, t = 0.72): macro F0.5 +0.000085, 95% CI [+0.000043,
+  +0.000134]; India +0.000100; US +0.000076.
+- 27 conflicting targets: highest-score ownership removed 22 false and 5 true pairs;
+  19 S1s improved and 4 got worse.
+- Test predictions: 37,654 colliding targets / 46,809 excess assignments (AUDIT-003),
+  i.e. 0.853% of predicted pairs, vs 0.017% on val-dev (≈50×). The S1-to-corpus
+  density ratio test vs val-dev is ≈36×.
+- Full-fit-fold training costs ≈31 min per 2,000 rounds (DEC-017).
+
+**Options:**
+1. Protocol: A / B / C / D, as listed in DEC-016.
+2. Exclusivity validation: K = 2, 3, 4 or 5; or val-fold-only density (441k S1,
+   ADVICE-002 option C); or add margin/abstention variants (DEC-014 question).
+3. Order: scale ladder first, exclusivity first, or both on the same infrastructure.
+
+**Current leaning:**
+1. Option C.
+2. K = 4: each fold model trains on 1.32M S1s, ≈23 min per 2,000 rounds. Test plain
+   highest-score ownership first, and margin variants as separate one-change
+   experiments.
+3. Build the all-train cache first (≈15 min), then the scale ladder, then cross-fitted
+   exclusivity at the chosen scale.
+
+**What will change depending on the answer:**
+The manifest v2 split sizes, and the order and infrastructure of the next three
+experiments.

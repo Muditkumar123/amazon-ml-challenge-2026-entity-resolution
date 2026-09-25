@@ -1,0 +1,166 @@
+{
+  "machine": {
+    "host": "gpu-server",
+    "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+    "cpu": "AMD EPYC 7452 32-Core Processor",
+    "logical_cpus": 128,
+    "python": "3.10.20",
+    "n_jobs": 16,
+    "lightgbm_threads": 0,
+    "numba_threads": 16,
+    "versions": {
+      "numpy": "1.25.2",
+      "pandas": "2.3.3",
+      "pyarrow": "24.0.0",
+      "scipy": "1.9.3",
+      "sklearn": "1.7.2",
+      "numba": "0.60.0",
+      "rapidfuzz": "3.14.5",
+      "lightgbm": "4.7.0"
+    }
+  },
+  "scratch": "/dev/shm/ber_repro",
+  "seconds": {
+    "normalize": 167.4,
+    "split": 30.8,
+    "candidates_and_features": 225.5
+  },
+  "normalization": {
+    "train/source1": {
+      "identical": true,
+      "rows": 2206821,
+      "mismatched_values": {}
+    },
+    "train/source2": {
+      "identical": true,
+      "rows": 5034616,
+      "mismatched_values": {}
+    },
+    "train/source3": {
+      "identical": true,
+      "rows": 5285603,
+      "mismatched_values": {}
+    },
+    "test/source1": {
+      "identical": true,
+      "rows": 1732544,
+      "mismatched_values": {}
+    },
+    "test/source2": {
+      "identical": true,
+      "rows": 4887273,
+      "mismatched_values": {}
+    },
+    "test/source3": {
+      "identical": true,
+      "rows": 5082316,
+      "mismatched_values": {}
+    }
+  },
+  "split_manifest": {
+    "identical": true,
+    "rows": 2206821,
+    "mismatched_values": {}
+  },
+  "signature_new": "b1ce91b4dd87",
+  "signature_ref": "b1ce91b4dd87",
+  "pairs": {
+    "India_s2_000.parquet": {
+      "rows_new": 831471,
+      "rows_ref": 831471,
+      "pairs_only_new": 0,
+      "pairs_only_ref": 0,
+      "columns_bitwise_identical": 57,
+      "columns_total": 57,
+      "columns_differing": {}
+    },
+    "India_s3_000.parquet": {
+      "rows_new": 836940,
+      "rows_ref": 836940,
+      "pairs_only_new": 0,
+      "pairs_only_ref": 0,
+      "columns_bitwise_identical": 57,
+      "columns_total": 57,
+      "columns_differing": {}
+    },
+    "US_s2_000.parquet": {
+      "rows_new": 1182996,
+      "rows_ref": 1182996,
+      "pairs_only_new": 0,
+      "pairs_only_ref": 0,
+      "columns_bitwise_identical": 57,
+      "columns_total": 57,
+      "columns_differing": {}
+    },
+    "US_s3_000.parquet": {
+      "rows_new": 1176644,
+      "rows_ref": 1176644,
+      "pairs_only_new": 0,
+      "pairs_only_ref": 0,
+      "columns_bitwise_identical": 57,
+      "columns_total": 57,
+      "columns_differing": {}
+    }
+  },
+  "unit_timings_new": {
+    "India|S2": {
+      "queries": 60005,
+      "corpus": 2017799,
+      "pairs": 831471,
+      "candidate_seconds": 42.91,
+      "first_block_feature_seconds": 5.71
+    },
+    "India|S3": {
+      "queries": 60005,
+      "corpus": 2115547,
+      "pairs": 836940,
+      "candidate_seconds": 41.04,
+      "first_block_feature_seconds": 5.51
+    },
+    "US|S2": {
+      "queries": 89995,
+      "corpus": 3016817,
+      "pairs": 1182996,
+      "candidate_seconds": 40.43,
+      "first_block_feature_seconds": 7.72
+    },
+    "US|S3": {
+      "queries": 89995,
+      "corpus": 3170056,
+      "pairs": 1176644,
+      "candidate_seconds": 43.87,
+      "first_block_feature_seconds": 7.49
+    }
+  },
+  "unit_timings_ref": {
+    "India|S2": {
+      "queries": 60005,
+      "corpus": 2017799,
+      "pairs": 831471,
+      "candidate_seconds": 84.44,
+      "first_block_feature_seconds": 12.79
+    },
+    "India|S3": {
+      "queries": 60005,
+      "corpus": 2115547,
+      "pairs": 836940,
+      "candidate_seconds": 88.19,
+      "first_block_feature_seconds": 12.72
+    },
+    "US|S2": {
+      "queries": 89995,
+      "corpus": 3016817,
+      "pairs": 1182996,
+      "candidate_seconds": 114.21,
+      "first_block_feature_seconds": 13.59
+    },
+    "US|S3": {
+      "queries": 89995,
+      "corpus": 3170056,
+      "pairs": 1176644,
+      "candidate_seconds": 124.93,
+      "first_block_feature_seconds": 13.03
+    }
+  },
+  "total_seconds_ref": 502.8
+}

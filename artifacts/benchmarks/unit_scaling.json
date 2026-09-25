@@ -1,0 +1,104 @@
+{
+  "country": "US",
+  "source": 3,
+  "corpus": 3170056,
+  "runs": [
+    {
+      "queries": 90000,
+      "threads": 8,
+      "numba_threads": 8,
+      "pairs": 1175648,
+      "total_seconds": 63.7,
+      "candidate_stage_seconds": 55.82,
+      "search_seconds": 25.7,
+      "vectorize_seconds": 14.7,
+      "feature_seconds": 7.9,
+      "peak_rss_gb": 6.09
+    },
+    {
+      "queries": 90000,
+      "threads": 16,
+      "numba_threads": 16,
+      "pairs": 1175648,
+      "total_seconds": 50.4,
+      "candidate_stage_seconds": 43.59,
+      "search_seconds": 16.2,
+      "vectorize_seconds": 13.8,
+      "feature_seconds": 6.8,
+      "peak_rss_gb": 6.1
+    },
+    {
+      "queries": 90000,
+      "threads": 32,
+      "numba_threads": 32,
+      "pairs": 1175648,
+      "total_seconds": 52.6,
+      "candidate_stage_seconds": 44.99,
+      "search_seconds": 14.3,
+      "vectorize_seconds": 15.2,
+      "feature_seconds": 7.6,
+      "peak_rss_gb": 6.26
+    },
+    {
+      "queries": 90000,
+      "threads": 64,
+      "numba_threads": 64,
+      "pairs": 1175648,
+      "total_seconds": 54.4,
+      "candidate_stage_seconds": 47.17,
+      "search_seconds": 12.6,
+      "vectorize_seconds": 20.0,
+      "feature_seconds": 7.2,
+      "peak_rss_gb": 6.26
+    },
+    {
+      "queries": 360000,
+      "threads": 8,
+      "numba_threads": 8,
+      "pairs": 4705217,
+      "total_seconds": 143.1,
+      "candidate_stage_seconds": 114.89,
+      "search_seconds": 80.5,
+      "vectorize_seconds": 18.2,
+      "feature_seconds": 28.2,
+      "peak_rss_gb": 6.5
+    },
+    {
+      "queries": 360000,
+      "threads": 16,
+      "numba_threads": 16,
+      "pairs": 4705217,
+      "total_seconds": 104.7,
+      "candidate_stage_seconds": 77.84,
+      "search_seconds": 45.3,
+      "vectorize_seconds": 15.8,
+      "feature_seconds": 26.9,
+      "peak_rss_gb": 6.5
+    },
+    {
+      "queries": 360000,
+      "threads": 32,
+      "numba_threads": 32,
+      "pairs": 4705217,
+      "total_seconds": 91.5,
+      "candidate_stage_seconds": 64.02,
+      "search_seconds": 29.6,
+      "vectorize_seconds": 18.5,
+      "feature_seconds": 27.5,
+      "peak_rss_gb": 6.5
+    },
+    {
+      "queries": 360000,
+      "threads": 64,
+      "numba_threads": 64,
+      "pairs": 4705217,
+      "total_seconds": 106.7,
+      "candidate_stage_seconds": 74.22,
+      "search_seconds": 31.7,
+      "vectorize_seconds": 24.1,
+      "feature_seconds": 32.5,
+      "peak_rss_gb": 6.5
+    }
+  ],
+  "host_cpus": 128
+}

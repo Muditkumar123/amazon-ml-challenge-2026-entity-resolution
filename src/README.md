@@ -5,10 +5,14 @@ Owner: Pipeline (production pipeline). Decisions and experiment results are logg
 
 ## Reproduce end to end
 
-From the repository root (the directory containing `dataset/`), Python 3.10:
+From the repository root (the directory containing `dataset/`), Python 3.10.
+On the Linux server the environment is the conda env `ber310` (Python 3.10.20, exact
+pins from `requirements.txt`; DEC-015):
 
 ```bash
+conda create -n ber310 python=3.10 pip && conda activate ber310
 pip install -r requirements.txt
+export NUMBA_NUM_THREADS=32   # shared server: never use all 128 threads
 python -m src.pipeline preprocess --split all     # normalize all TSVs -> artifacts/cache/norm-v1/
 python -m src.pipeline split                      # seeded S1-entity split manifest
 python -m src.pipeline experiment --exp EXP-002   # candidates -> features -> model -> threshold -> metrics
@@ -20,6 +24,17 @@ Outputs: `output/matching_results.tsv`, `output/candidate_pairs.tsv`,
 runs automatically at the end of `predict`.
 
 Blocking study (retrieval only, no model): `python -m src.blocking_study`.
+
+Reproducibility, post-processing screens and scale benchmarks (write only to new
+directories; never overwrite a reference model or cache):
+
+```bash
+python -m src.repro_check model   --exp EXP-003-SERVER-CHECK --reference models/EXP-003
+python -m src.repro_check rebuild --scratch /dev/shm/ber_repro --n-jobs 16
+python -m src.conflict_study --model-dir models/EXP-003 --out models/EXP-004A
+python -m src.scale_bench --out artifacts/benchmarks/lgb_scaling.json lgb --threads 8 16 32 64
+python -m src.scale_bench --out artifacts/benchmarks/scale_estimates.json estimate
+```
 
 Tests: `python -m unittest discover -s tests -v`.
 
@@ -38,6 +53,9 @@ Tests: `python -m unittest discover -s tests -v`.
 | Metric | `metrics.py` | `evaluate_entity_level`, `threshold_sweep` |
 | Submission | `inference.py`, `submission.py` | `predict_test`, `run_validator` |
 | Configuration | `config.py` | `PipelineConfig` |
+| Cross-machine reproducibility | `repro_check.py` | `run_model_check`, `run_rebuild` |
+| Target-exclusivity screen | `conflict_study.py` | `resolve_conflicts`, `paired_bootstrap` |
+| Scale benchmarks / estimates | `scale_bench.py` | `bench_lgb`, `bench_unit`, `estimate` |
 
 ## Design constraints
 

@@ -1,0 +1,136 @@
+{
+  "experiment_id": "EXP-004A",
+  "model_dir": "models/EXP-003",
+  "threshold": 0.72,
+  "universe": "val_dev",
+  "val_dev_s1": 50000,
+  "predicted_pairs_before": 158823,
+  "conflicting_targets": 27,
+  "targets_with_tied_top_score": 0,
+  "pairs_in_conflict": 54,
+  "pairs_removed": 27,
+  "removed_true_pairs": 5,
+  "removed_false_pairs": 22,
+  "max_s1_per_target": 2,
+  "affected_s1": 23,
+  "affected_s1_rate": 0.00046,
+  "affected_s1_became_empty": 0,
+  "affected_s1_became_empty_singletons": 0,
+  "per_s1_delta": {
+    "improved": 19,
+    "worsened": 4,
+    "unchanged": 49977,
+    "sum_gain": 4.637805753935518,
+    "sum_loss": -0.36742424242424243
+  },
+  "before": {
+    "macro_f0_5": 0.954851540319303,
+    "macro_precision": 0.9764656587301589,
+    "macro_recall": 0.9089338015873015,
+    "pair_precision": 0.9858710640146578,
+    "pair_recall": 0.9063382727483213,
+    "singleton_accuracy": 0.9368879216539717,
+    "non_singleton_f0_5": 0.9558998585179846,
+    "empty_prediction_rate": 0.06038,
+    "predicted_pairs": 158823
+  },
+  "after": {
+    "macro_f0_5": 0.9549369479495332,
+    "macro_precision": 0.9765866587301588,
+    "macro_recall": 0.9089081349206349,
+    "pair_precision": 0.986007204211693,
+    "pair_recall": 0.9063093308636259,
+    "singleton_accuracy": 0.9368879216539717,
+    "non_singleton_f0_5": 0.9559902503540557,
+    "empty_prediction_rate": 0.06038,
+    "predicted_pairs": 158796
+  },
+  "delta_macro_f0_5": 8.540763023023867e-05,
+  "bootstrap": {
+    "reps": 10000,
+    "seed": 2033,
+    "mean": 8.557548640219933e-05,
+    "std": 2.3455748827548985e-05,
+    "ci95": [
+      4.314065594367318e-05,
+      0.00013396680168616422
+    ],
+    "p_delta_le_0": 0.0
+  },
+  "by_source": {
+    "S2": {
+      "predicted_pairs": 76604,
+      "distinct_predicted_targets": 76593,
+      "conflicting_targets": 11,
+      "pairs_in_conflict": 22,
+      "pairs_removed": 11,
+      "removed_true_pairs": 2,
+      "removed_false_pairs": 9,
+      "conflict_winner_is_true": 6,
+      "conflict_winner_is_false": 5
+    },
+    "S3": {
+      "predicted_pairs": 82219,
+      "distinct_predicted_targets": 82203,
+      "conflicting_targets": 16,
+      "pairs_in_conflict": 32,
+      "pairs_removed": 16,
+      "removed_true_pairs": 3,
+      "removed_false_pairs": 13,
+      "conflict_winner_is_true": 5,
+      "conflict_winner_is_false": 11
+    }
+  },
+  "by_country": {
+    "India": {
+      "entities": 19920,
+      "macro_f0_5_before": 0.9339987295703558,
+      "macro_f0_5_after": 0.9340983196633244,
+      "delta": 9.959009296878011e-05,
+      "affected_s1": 9,
+      "bootstrap": {
+        "reps": 10000,
+        "seed": 2037,
+        "mean": 9.97004493224178e-05,
+        "std": 4.336482613664667e-05,
+        "ci95": [
+          2.4124840813470354e-05,
+          0.00019090348634549138
+        ],
+        "p_delta_le_0": 0.0018
+      }
+    },
+    "US": {
+      "entities": 30080,
+      "macro_f0_5_before": 0.9686609814801751,
+      "macro_f0_5_after": 0.9687369970007725,
+      "delta": 7.601552059751246e-05,
+      "affected_s1": 14,
+      "bootstrap": {
+        "reps": 10000,
+        "seed": 2037,
+        "mean": 7.619838765191508e-05,
+        "std": 2.6603477128084196e-05,
+        "ci95": [
+          2.8468255211741876e-05,
+          0.00013404960083280613
+        ],
+        "p_delta_le_0": 0.0001
+      }
+    }
+  },
+  "threshold_diagnostic": {
+    "best_independent": {
+      "threshold": 0.72,
+      "macro_f0_5_independent": 0.954851540319303,
+      "macro_f0_5_exclusive": 0.9549369479495332,
+      "pairs_removed": 27.0
+    },
+    "best_exclusive": {
+      "threshold": 0.72,
+      "macro_f0_5_independent": 0.954851540319303,
+      "macro_f0_5_exclusive": 0.9549369479495332,
+      "pairs_removed": 27.0
+    }
+  }
+}

@@ -9,6 +9,8 @@ artifacts/**
 !artifacts/cache/*/
 !artifacts/cache/pairs/*/
 !artifacts/cache/**/*.json
+!artifacts/benchmarks/
+!artifacts/benchmarks/*.json
 
 # Submission outputs (large); the small inference report is tracked
 output/*
