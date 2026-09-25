@@ -29,3 +29,4 @@ __pycache__/
 .DS_Store
 graphify-out/
 *.zip
+catboost_info/
