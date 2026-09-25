@@ -1,0 +1,257 @@
+{
+  "experiment_id": "EXP-005D",
+  "feature_names": [
+    "is_source3",
+    "cos_name_char3",
+    "cos_name_word",
+    "ntok_q_name_word",
+    "ntok_d_name_word",
+    "overlap_name_word",
+    "containment_name_word",
+    "cos_addr_word",
+    "ntok_q_addr_word",
+    "ntok_d_addr_word",
+    "overlap_addr_word",
+    "containment_addr_word",
+    "rank_addr_word",
+    "rank_name_addr_word",
+    "rank_char3_addr",
+    "name_ratio",
+    "name_token_sort",
+    "name_token_set",
+    "name_partial",
+    "name_jaro_winkler",
+    "name_compact_ratio",
+    "addr_ratio",
+    "addr_token_set",
+    "addr_partial",
+    "name_len_q",
+    "name_len_d",
+    "name_len_ratio",
+    "addr_len_q",
+    "addr_len_d",
+    "addr_len_ratio",
+    "addr_missing_d",
+    "name_nonlatin_q",
+    "name_nonlatin_d",
+    "name_exact",
+    "addr_exact",
+    "first_number_equal",
+    "num_q",
+    "num_d",
+    "num_overlap",
+    "num_jaccard",
+    "num_q_coverage",
+    "group_size",
+    "cos_name_char3_gap",
+    "cos_name_char3_grank",
+    "cos_name_word_gap",
+    "cos_name_word_grank",
+    "cos_addr_word_gap",
+    "cos_addr_word_grank",
+    "name_token_set_gap",
+    "name_token_set_grank",
+    "addr_token_set_gap",
+    "addr_token_set_grank"
+  ],
+  "threshold": 0.7,
+  "pair_signature": "0e2d73f71daa",
+  "manifest_v2_sha256": "972d5ca38deb904e6f3e871e42984cb65082baa42ec0a6b34833ceeacb869283",
+  "train_s1": 1000000,
+  "config": {
+    "experiment_id": "EXP-005D",
+    "paths": {
+      "root": ".",
+      "dataset": "dataset",
+      "cache": "artifacts/cache",
+      "models": "models",
+      "output": "output"
+    },
+    "split": {
+      "seed": 2026,
+      "validation_fraction": 0.2,
+      "fit_dev_size": 100000,
+      "val_dev_size": 50000
+    },
+    "blocking": {
+      "channels": [
+        {
+          "name": "name_char3",
+          "field": "name",
+          "analyzer": "char3",
+          "top_k": 0,
+          "max_df_frac": 0.01,
+          "min_max_df": 2000,
+          "components": []
+        },
+        {
+          "name": "name_word",
+          "field": "name",
+          "analyzer": "word",
+          "top_k": 0,
+          "max_df_frac": 0.01,
+          "min_max_df": 2000,
+          "components": []
+        },
+        {
+          "name": "addr_word",
+          "field": "addr",
+          "analyzer": "word",
+          "top_k": 5,
+          "max_df_frac": 0.01,
+          "min_max_df": 2000,
+          "components": []
+        },
+        {
+          "name": "name_addr_word",
+          "field": "",
+          "analyzer": "",
+          "top_k": 5,
+          "max_df_frac": 0.01,
+          "min_max_df": 2000,
+          "components": [
+            "name_word",
+            "addr_word"
+          ]
+        },
+        {
+          "name": "char3_addr",
+          "field": "",
+          "analyzer": "",
+          "top_k": 10,
+          "max_df_frac": 0.01,
+          "min_max_df": 2000,
+          "components": [
+            "name_char3",
+            "addr_word"
+          ]
+        }
+      ],
+      "hash_features": 4194304,
+      "query_block": 200000,
+      "shard_docs": 131072
+    },
+    "model": {
+      "family": "lightgbm",
+      "params": {
+        "objective": "binary",
+        "learning_rate": 0.05,
+        "num_leaves": 63,
+        "min_data_in_leaf": 100,
+        "feature_fraction": 0.8,
+        "bagging_fraction": 0.8,
+        "bagging_freq": 1,
+        "lambda_l2": 1.0,
+        "verbose": -1,
+        "num_threads": 32,
+        "seed": 2026,
+        "deterministic": true
+      },
+      "num_boost_round": 6000,
+      "early_stopping_rounds": 50,
+      "early_stopping_fraction": 0.1,
+      "train_negative_rate": 1.0
+    },
+    "threshold": {
+      "grid_start": 0.05,
+      "grid_stop": 0.95,
+      "grid_step": 0.01,
+      "default": 0.5
+    },
+    "n_jobs": 8
+  },
+  "versions": {
+    "python": "3.10.20",
+    "lightgbm": "4.7.0",
+    "numpy": "1.25.2"
+  },
+  "report": {
+    "experiment_id": "EXP-005D",
+    "evaluation_population": "LEGACY_DEV_V1",
+    "pair_signature": "0e2d73f71daa",
+    "manifest_v2_sha256": "972d5ca38deb904e6f3e871e42984cb65082baa42ec0a6b34833ceeacb869283",
+    "training": {
+      "train_s1_requested": 1000000,
+      "sample_s1": 1000000,
+      "booster_fit_s1": 899549,
+      "early_stopping_s1": 100451,
+      "rows": 26843937,
+      "positive_pairs": 3315391,
+      "negative_pairs": 23528546,
+      "early_stopping_rows": 2695809,
+      "best_iteration": 5994,
+      "round_cap": 6000,
+      "rounds_run": 6000,
+      "hit_round_cap": true,
+      "best_score": {
+        "early_stopping": {
+          "binary_logloss": 0.015731892920097214,
+          "auc": 0.9996353919666476
+        }
+      },
+      "load_seconds": 17.6,
+      "train_seconds": 2805.0,
+      "rss_after_load_gb": 13.92
+    },
+    "validation": {
+      "threshold": 0.7,
+      "at_tuned_threshold": {
+        "entities": 50000,
+        "macro_f0_5": 0.9602385223276529,
+        "macro_precision": 0.9791481190476191,
+        "macro_recall": 0.9196177301587302,
+        "pair_precision": 0.9877565516467905,
+        "pair_recall": 0.9176256077795786,
+        "singleton_entities": 2757,
+        "singleton_accuracy": 0.9455930359085963,
+        "non_singleton_f0_5": 0.961093201455933,
+        "empty_prediction_rate": 0.06032,
+        "predicted_pairs": 160494
+      },
+      "at_threshold_0_5": {
+        "entities": 50000,
+        "macro_f0_5": 0.9574577397403181,
+        "macro_precision": 0.9715254285714287,
+        "macro_recall": 0.9308231984126982,
+        "pair_precision": 0.978629257737473,
+        "pair_recall": 0.9319749942116231,
+        "singleton_entities": 2757,
+        "singleton_accuracy": 0.9060573086688429,
+        "non_singleton_f0_5": 0.9604573584873084,
+        "empty_prediction_rate": 0.05622,
+        "predicted_pairs": 164524
+      },
+      "cross_fitted": {
+        "macro_f0_5": 0.9600267727177991,
+        "halves": [
+          {
+            "threshold": 0.65,
+            "macro_f0_5": 0.9600064031032325,
+            "entities": 24942
+          },
+          {
+            "threshold": 0.72,
+            "macro_f0_5": 0.9600470480361214,
+            "entities": 25058
+          }
+        ]
+      },
+      "macro_f0_5_by_country": {
+        "India": 0.9410626733696499,
+        "US": 0.9729374223025004
+      }
+    },
+    "legacy_dev_candidate_pairs": 1342144,
+    "runtime_seconds": {
+      "load": 17.6,
+      "train": 2805.0,
+      "legacy_dev_score_and_eval": 16.2,
+      "total": 2861.1
+    },
+    "peak_ram_gb": 24.27,
+    "threads": {
+      "lightgbm": 32
+    },
+    "host": "gpu-server"
+  }
+}

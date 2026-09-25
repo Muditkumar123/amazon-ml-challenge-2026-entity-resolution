@@ -29,6 +29,7 @@ from .pair_cache import load_pairs, pair_signature
 from .split import ROLE_LEGACY_DEV, fit_sample_ids, role_ids
 
 NONLATIN_COLUMNS = ("name_nonlatin_q", "name_nonlatin_d")
+CPU_THREADS = 8  # CPU threads for data prep; set from --cpu-threads
 
 
 def _load(config: PipelineConfig, train_s1: int | None, features: list[str]):
@@ -55,6 +56,7 @@ def fit_xgboost(x, y, es, features, rounds, seed, device):
         "objective": "binary:logistic", "eval_metric": ["logloss", "auc"], "tree_method": "hist",
         "device": device, "eta": 0.05, "grow_policy": "lossguide", "max_leaves": 63, "max_depth": 0,
         "subsample": 0.8, "colsample_bytree": 0.8, "lambda": 1.0, "seed": seed, "max_bin": 256,
+        "nthread": CPU_THREADS,
     }
     dtrain = xgb.QuantileDMatrix(x[~es], label=y[~es], feature_names=features)
     dvalid = xgb.QuantileDMatrix(x[es], label=y[es], feature_names=features, ref=dtrain)
@@ -77,7 +79,7 @@ def fit_catboost(x, y, es, features, rounds, seed, device):
         "iterations": rounds, "learning_rate": 0.05, "depth": 8, "l2_leaf_reg": 3.0,
         "loss_function": "Logloss", "eval_metric": "Logloss", "od_type": "Iter", "od_wait": 50,
         "random_seed": seed, "task_type": "GPU" if device == "cuda" else "CPU", "border_count": 254,
-        "use_best_model": True, "verbose": 250,
+        "use_best_model": True, "verbose": 250, "thread_count": CPU_THREADS,
     }
     if device == "cuda":
         params["devices"] = "0"
@@ -245,6 +247,75 @@ def error_comparison(val: pd.DataFrame, new_scores: np.ndarray, new_t: float, re
     return out
 
 
+def compare(reference: Path, exps: list[str], out: Path, lgb_threads: int = 8) -> pd.DataFrame:
+    """Model-comparison table on LEGACY_DEV_V1 with paired S1 bootstrap deltas vs LightGBM."""
+
+    import lightgbm as lgb
+
+    from .conflict_study import paired_bootstrap
+    from .ladder import _per_s1_f
+    from .train import load_model
+
+    config = PipelineConfig()
+    manifest, _ = _manifest_v2(config)
+    universe = _universe(config, role_ids(manifest, ROLE_LEGACY_DEV))
+    country = universe["country"].to_numpy()
+    features = _feature_names(config)
+    ref_report = json.loads((reference / "report.json").read_text())
+    ref_pred = pd.read_parquet(reference / "legacy_dev_predictions.parquet")
+    ref_f = _per_s1_f(universe, ref_pred, ref_pred["score"].to_numpy() >= ref_report["validation"]["threshold"])
+
+    booster, _ = load_model(reference)
+    val = load_pairs(config, role_ids(manifest, ROLE_LEGACY_DEV), columns=[*META, *features])
+    started = time.perf_counter()
+    booster.predict(val[features], num_threads=lgb_threads)
+    lgb_infer = time.perf_counter() - started
+    dump = booster.dump_model()
+    lgb_leaves = sum(tree["num_leaves"] for tree in dump["tree_info"])
+
+    def row(name, report, family, device, params, train_s, infer_s, per_s1):
+        v = report["validation"]
+        m = v["at_tuned_threshold"]
+        delta = per_s1 - ref_f
+        boot = paired_bootstrap(delta, 10_000, config.split.seed + 23) if name != "LightGBM" else None
+        return {
+            "MODEL": name, "FAMILY": family, "TRAIN_S1": report.get("train_s1") or report["training"]["sample_s1"],
+            "FEATURES": "feat-v1 (52)", "PARAMETERS": params, "GPU/CPU": device,
+            "BEST_THRESHOLD": v["threshold"], "MACRO_F0_5": m["macro_f0_5"],
+            "MACRO_PRECISION": m["macro_precision"], "MACRO_RECALL": m["macro_recall"],
+            "PAIR_PRECISION": m["pair_precision"], "PAIR_RECALL": m["pair_recall"],
+            "SINGLETON_ACC": m["singleton_accuracy"],
+            "INDIA_F0_5": v["macro_f0_5_by_country"]["India"], "US_F0_5": v["macro_f0_5_by_country"]["US"],
+            "TRAIN_TIME_S": train_s, "INFERENCE_TIME_S": infer_s,
+            "DELTA_VS_LIGHTGBM": float(delta.mean()),
+            "DELTA_CI95": boot["ci95"] if boot else None,
+            "DELTA_INDIA": float(delta[country == "India"].mean()), "DELTA_US": float(delta[country == "US"].mean()),
+        }
+
+    rows = [row("LightGBM", ref_report, "lightgbm", f"CPU {ref_report['threads']['lightgbm']} threads",
+                f"{len(dump['tree_info'])} trees / {lgb_leaves} leaves", ref_report["training"]["train_seconds"],
+                round(lgb_infer, 1), ref_f)]
+    for exp in exps:
+        model_dir = config.paths.models / exp
+        report = json.loads((model_dir / "report.json").read_text())
+        pred = pd.read_parquet(model_dir / "legacy_dev_predictions.parquet")
+        per_s1 = _per_s1_f(universe, pred, pred["score"].to_numpy() >= report["validation"]["threshold"])
+        info = report["model"]
+        params = (f"{info['parameters']} weights" if "parameters" in info
+                  else f"{info.get('trees')} trees" + (f", depth {info['depth']}" if "depth" in info else ", <=63 leaves"))
+        device = f"GPU A100 + {report.get('cpu_threads', '?')} CPU threads" if report["device"] == "cuda" else "CPU"
+        rows.append(row(f"{exp} {report['family']}", report, report["family"], device, params,
+                        report["runtime_seconds"]["train"], report["runtime_seconds"]["legacy_dev_inference"], per_s1))
+    table = pd.DataFrame(rows)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    table.to_csv(out.with_suffix(".csv"), index=False)
+    out.with_suffix(".json").write_text(json.dumps({"reference": str(reference.relative_to(ROOT)),
+                                                    "lightgbm_inference_threads": lgb_threads,
+                                                    "rows": rows}, indent=2, default=str))
+    print(table.drop(columns=["FEATURES"]).to_string(index=False), flush=True)
+    return table
+
+
 FITTERS = {"xgboost": fit_xgboost, "catboost": fit_catboost, "mlp": fit_mlp}
 
 
@@ -277,6 +348,7 @@ def run(family: str, exp_id: str, train_s1: int | None, reference: Path, rounds:
         "experiment_id": exp_id,
         "family": family,
         "device": device,
+        "cpu_threads": CPU_THREADS,
         "evaluation_population": ROLE_LEGACY_DEV,
         "pair_signature": pair_signature(config),
         "manifest_v2_sha256": manifest_sha,
@@ -311,6 +383,18 @@ def run(family: str, exp_id: str, train_s1: int | None, reference: Path, rounds:
 
 
 def main() -> int:
+    import sys
+
+    if len(sys.argv) > 1 and sys.argv[1] == "compare":
+        cmp = argparse.ArgumentParser()
+        cmp.add_argument("compare")
+        cmp.add_argument("--reference", required=True)
+        cmp.add_argument("--exps", nargs="+", required=True)
+        cmp.add_argument("--out", default="artifacts/benchmarks/exp006_shootout")
+        cmp.add_argument("--lgb-threads", type=int, default=8)
+        a = cmp.parse_args()
+        compare(ROOT / a.reference, a.exps, ROOT / a.out, a.lgb_threads)
+        return 0
     parser = argparse.ArgumentParser()
     parser.add_argument("family", choices=sorted(FITTERS))
     parser.add_argument("--exp", required=True)
@@ -318,7 +402,18 @@ def main() -> int:
     parser.add_argument("--reference", required=True)
     parser.add_argument("--rounds", type=int, default=None, help="boosting rounds cap / MLP max epochs")
     parser.add_argument("--device", default="cuda")
+    parser.add_argument("--cpu-threads", type=int, default=8)
     args = parser.parse_args()
+    global CPU_THREADS
+    CPU_THREADS = args.cpu_threads
+    import pyarrow as pa
+
+    pa.set_cpu_count(CPU_THREADS)
+    pa.set_io_thread_count(CPU_THREADS)
+    if args.family == "mlp":
+        import torch
+
+        torch.set_num_threads(CPU_THREADS)
     rounds = args.rounds or (40 if args.family == "mlp" else 6000)
     run(args.family, args.exp, args.train_s1, ROOT / args.reference, rounds, args.device)
     return 0

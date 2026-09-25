@@ -1,0 +1,250 @@
+{
+  "experiment_id": "EXP-006D",
+  "family": "mlp",
+  "device": "cuda",
+  "cpu_threads": 8,
+  "evaluation_population": "LEGACY_DEV_V1",
+  "pair_signature": "0e2d73f71daa",
+  "manifest_v2_sha256": "972d5ca38deb904e6f3e871e42984cb65082baa42ec0a6b34833ceeacb869283",
+  "train_s1": 1000000,
+  "training_rows": 26843937,
+  "training_positive_pairs": 3315391,
+  "model": {
+    "architecture": "BN-256-GELU-DO0.1-128-GELU-DO0.1-64-GELU-1",
+    "inputs": 57,
+    "nan_indicator_columns": [
+      "rank_addr_word",
+      "rank_name_addr_word",
+      "rank_char3_addr",
+      "first_number_equal",
+      "num_q_coverage"
+    ],
+    "parameters": 56179,
+    "pos_weight": 2.6639741419835565,
+    "optimizer": "AdamW lr 2e-3 wd 1e-4 cosine",
+    "batch": 8192,
+    "best_epoch": 6,
+    "best_iteration": 6,
+    "best_valid_logloss": 0.019837068393826485,
+    "history": [
+      {
+        "epoch": 1,
+        "valid_logloss": 0.025132324546575546
+      },
+      {
+        "epoch": 2,
+        "valid_logloss": 0.022856662049889565
+      },
+      {
+        "epoch": 3,
+        "valid_logloss": 0.02226668782532215
+      },
+      {
+        "epoch": 4,
+        "valid_logloss": 0.02095003053545952
+      },
+      {
+        "epoch": 5,
+        "valid_logloss": 0.021939683705568314
+      },
+      {
+        "epoch": 6,
+        "valid_logloss": 0.019837068393826485
+      },
+      {
+        "epoch": 7,
+        "valid_logloss": 0.020609499886631966
+      },
+      {
+        "epoch": 8,
+        "valid_logloss": 0.02053682692348957
+      },
+      {
+        "epoch": 9,
+        "valid_logloss": 0.020291758701205254
+      }
+    ]
+  },
+  "validation": {
+    "threshold": 0.85,
+    "at_tuned_threshold": {
+      "entities": 50000,
+      "macro_f0_5": 0.9569467626081385,
+      "macro_precision": 0.9783458015873017,
+      "macro_recall": 0.9111319126984128,
+      "pair_precision": 0.9870482136226613,
+      "pair_recall": 0.907843250752489,
+      "singleton_entities": 2757,
+      "singleton_accuracy": 0.9517591585056221,
+      "non_singleton_f0_5": 0.9572495000403644,
+      "empty_prediction_rate": 0.06112,
+      "predicted_pairs": 158897
+    },
+    "at_threshold_0_5": {
+      "entities": 50000,
+      "macro_f0_5": 0.9420427378474328,
+      "macro_precision": 0.9517827063492064,
+      "macro_recall": 0.932323746031746,
+      "pair_precision": 0.9578729811922407,
+      "pair_recall": 0.9389384116693679,
+      "singleton_entities": 2757,
+      "singleton_accuracy": 0.8200943054044251,
+      "non_singleton_f0_5": 0.9491593864143184,
+      "empty_prediction_rate": 0.0501,
+      "predicted_pairs": 169345
+    },
+    "cross_fitted": {
+      "macro_f0_5": 0.9568707609882657,
+      "halves": [
+        {
+          "threshold": 0.84,
+          "macro_f0_5": 0.9567577711523425,
+          "entities": 24942
+        },
+        {
+          "threshold": 0.85,
+          "macro_f0_5": 0.956983227764848,
+          "entities": 25058
+        }
+      ]
+    },
+    "macro_f0_5_by_country": {
+      "India": 0.9365953979833426,
+      "US": 0.9704241290750915
+    }
+  },
+  "calibration_legacy_dev": {
+    "ece": 0.004536881516063398,
+    "bins": [
+      {
+        "bin": 0,
+        "n": 1152683,
+        "mean_score": 0.0012140119215473533,
+        "positive_rate": 0.0005144519351807913
+      },
+      {
+        "bin": 1,
+        "n": 8113,
+        "mean_score": 0.14519843459129333,
+        "positive_rate": 0.06582028842598299
+      },
+      {
+        "bin": 2,
+        "n": 5313,
+        "mean_score": 0.2483002096414566,
+        "positive_rate": 0.12177677395068699
+      },
+      {
+        "bin": 3,
+        "n": 3727,
+        "mean_score": 0.3469338119029999,
+        "positive_rate": 0.17681781593775153
+      },
+      {
+        "bin": 4,
+        "n": 2963,
+        "mean_score": 0.44814422726631165,
+        "positive_rate": 0.2770840364495444
+      },
+      {
+        "bin": 5,
+        "n": 2608,
+        "mean_score": 0.5499479174613953,
+        "positive_rate": 0.3485429447852761
+      },
+      {
+        "bin": 6,
+        "n": 2576,
+        "mean_score": 0.6506124138832092,
+        "positive_rate": 0.45108695652173914
+      },
+      {
+        "bin": 7,
+        "n": 3171,
+        "mean_score": 0.7531962394714355,
+        "positive_rate": 0.5856196783349101
+      },
+      {
+        "bin": 8,
+        "n": 4981,
+        "mean_score": 0.8556550145149231,
+        "positive_rate": 0.7410158602690223
+      },
+      {
+        "bin": 9,
+        "n": 156009,
+        "mean_score": 0.9953018426895142,
+        "positive_rate": 0.9909171906748969
+      }
+    ]
+  },
+  "reference": {
+    "model_dir": "models/EXP-005D",
+    "macro_f0_5": 0.9602385223276529,
+    "threshold": 0.7
+  },
+  "delta_vs_lightgbm": -0.0032917597195144532,
+  "error_comparison": {
+    "all": {
+      "pairs": 1342144,
+      "LIGHTGBM_CORRECT_NEW_MODEL_WRONG": 3303,
+      "NEW_MODEL_CORRECT_LIGHTGBM_WRONG": 1520,
+      "BOTH_CORRECT": 1329940,
+      "BOTH_WRONG": 7381
+    },
+    "India": {
+      "pairs": 553544,
+      "LIGHTGBM_CORRECT_NEW_MODEL_WRONG": 1675,
+      "NEW_MODEL_CORRECT_LIGHTGBM_WRONG": 832,
+      "BOTH_CORRECT": 547791,
+      "BOTH_WRONG": 3246
+    },
+    "US": {
+      "pairs": 788600,
+      "LIGHTGBM_CORRECT_NEW_MODEL_WRONG": 1628,
+      "NEW_MODEL_CORRECT_LIGHTGBM_WRONG": 688,
+      "BOTH_CORRECT": 782149,
+      "BOTH_WRONG": 4135
+    },
+    "indic_latin_mismatch": {
+      "pairs": 46848,
+      "LIGHTGBM_CORRECT_NEW_MODEL_WRONG": 610,
+      "NEW_MODEL_CORRECT_LIGHTGBM_WRONG": 258,
+      "BOTH_CORRECT": 44843,
+      "BOTH_WRONG": 1137
+    },
+    "us_missing_address": {
+      "pairs": 14673,
+      "LIGHTGBM_CORRECT_NEW_MODEL_WRONG": 415,
+      "NEW_MODEL_CORRECT_LIGHTGBM_WRONG": 190,
+      "BOTH_CORRECT": 12477,
+      "BOTH_WRONG": 1591
+    },
+    "true_pairs_below_lgb_threshold": {
+      "pairs": 6936,
+      "LIGHTGBM_CORRECT_NEW_MODEL_WRONG": 0,
+      "NEW_MODEL_CORRECT_LIGHTGBM_WRONG": 954,
+      "BOTH_CORRECT": 0,
+      "BOTH_WRONG": 5982
+    },
+    "collision_cases": {
+      "pairs": 70,
+      "LIGHTGBM_CORRECT_NEW_MODEL_WRONG": 12,
+      "NEW_MODEL_CORRECT_LIGHTGBM_WRONG": 15,
+      "BOTH_CORRECT": 21,
+      "BOTH_WRONG": 22
+    },
+    "score_correlation": {
+      "pearson": 0.9926555582313558,
+      "spearman": 0.9379755536071902
+    }
+  },
+  "runtime_seconds": {
+    "load": 80.8,
+    "train": 170.9,
+    "legacy_dev_inference": 0.6,
+    "legacy_dev_pairs": 1342144
+  },
+  "peak_ram_gb": 29.0,
+  "host": "gpu-server"
+}

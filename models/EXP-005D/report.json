@@ -1,0 +1,89 @@
+{
+  "experiment_id": "EXP-005D",
+  "evaluation_population": "LEGACY_DEV_V1",
+  "pair_signature": "0e2d73f71daa",
+  "manifest_v2_sha256": "972d5ca38deb904e6f3e871e42984cb65082baa42ec0a6b34833ceeacb869283",
+  "training": {
+    "train_s1_requested": 1000000,
+    "sample_s1": 1000000,
+    "booster_fit_s1": 899549,
+    "early_stopping_s1": 100451,
+    "rows": 26843937,
+    "positive_pairs": 3315391,
+    "negative_pairs": 23528546,
+    "early_stopping_rows": 2695809,
+    "best_iteration": 5994,
+    "round_cap": 6000,
+    "rounds_run": 6000,
+    "hit_round_cap": true,
+    "best_score": {
+      "early_stopping": {
+        "binary_logloss": 0.015731892920097214,
+        "auc": 0.9996353919666476
+      }
+    },
+    "load_seconds": 17.6,
+    "train_seconds": 2805.0,
+    "rss_after_load_gb": 13.92
+  },
+  "validation": {
+    "threshold": 0.7,
+    "at_tuned_threshold": {
+      "entities": 50000,
+      "macro_f0_5": 0.9602385223276529,
+      "macro_precision": 0.9791481190476191,
+      "macro_recall": 0.9196177301587302,
+      "pair_precision": 0.9877565516467905,
+      "pair_recall": 0.9176256077795786,
+      "singleton_entities": 2757,
+      "singleton_accuracy": 0.9455930359085963,
+      "non_singleton_f0_5": 0.961093201455933,
+      "empty_prediction_rate": 0.06032,
+      "predicted_pairs": 160494
+    },
+    "at_threshold_0_5": {
+      "entities": 50000,
+      "macro_f0_5": 0.9574577397403181,
+      "macro_precision": 0.9715254285714287,
+      "macro_recall": 0.9308231984126982,
+      "pair_precision": 0.978629257737473,
+      "pair_recall": 0.9319749942116231,
+      "singleton_entities": 2757,
+      "singleton_accuracy": 0.9060573086688429,
+      "non_singleton_f0_5": 0.9604573584873084,
+      "empty_prediction_rate": 0.05622,
+      "predicted_pairs": 164524
+    },
+    "cross_fitted": {
+      "macro_f0_5": 0.9600267727177991,
+      "halves": [
+        {
+          "threshold": 0.65,
+          "macro_f0_5": 0.9600064031032325,
+          "entities": 24942
+        },
+        {
+          "threshold": 0.72,
+          "macro_f0_5": 0.9600470480361214,
+          "entities": 25058
+        }
+      ]
+    },
+    "macro_f0_5_by_country": {
+      "India": 0.9410626733696499,
+      "US": 0.9729374223025004
+    }
+  },
+  "legacy_dev_candidate_pairs": 1342144,
+  "runtime_seconds": {
+    "load": 17.6,
+    "train": 2805.0,
+    "legacy_dev_score_and_eval": 16.2,
+    "total": 2861.1
+  },
+  "peak_ram_gb": 24.27,
+  "threads": {
+    "lightgbm": 32
+  },
+  "host": "gpu-server"
+}
