@@ -1,0 +1,123 @@
+{
+  "experiment": "R4a",
+  "groups": [
+    "base"
+  ],
+  "features": [
+    "is_source3",
+    "cos_name_char3",
+    "cos_name_word",
+    "ntok_q_name_word",
+    "ntok_d_name_word",
+    "overlap_name_word",
+    "containment_name_word",
+    "cos_addr_word",
+    "ntok_q_addr_word",
+    "ntok_d_addr_word",
+    "overlap_addr_word",
+    "containment_addr_word",
+    "rank_addr_word",
+    "rank_name_addr_word",
+    "rank_char3_addr",
+    "name_ratio",
+    "name_token_sort",
+    "name_token_set",
+    "name_partial",
+    "name_jaro_winkler",
+    "name_compact_ratio",
+    "addr_ratio",
+    "addr_token_set",
+    "addr_partial",
+    "name_len_q",
+    "name_len_d",
+    "name_len_ratio",
+    "addr_len_q",
+    "addr_len_d",
+    "addr_len_ratio",
+    "addr_missing_d",
+    "name_nonlatin_q",
+    "name_nonlatin_d",
+    "name_exact",
+    "addr_exact",
+    "first_number_equal",
+    "num_q",
+    "num_d",
+    "num_overlap",
+    "num_jaccard",
+    "num_q_coverage",
+    "group_size",
+    "cos_name_char3_gap",
+    "cos_name_char3_grank",
+    "cos_name_word_gap",
+    "cos_name_word_grank",
+    "cos_addr_word_gap",
+    "cos_addr_word_grank",
+    "name_token_set_gap",
+    "name_token_set_grank",
+    "addr_token_set_gap",
+    "addr_token_set_grank"
+  ],
+  "cache_signature": "bef744a47c83",
+  "manifest_v2_sha256": "972d5ca38deb904e6f3e871e42984cb65082baa42ec0a6b34833ceeacb869283",
+  "training": {
+    "train_s1": 250000,
+    "rows": 9976751,
+    "positive_pairs": 850474,
+    "best_iteration": 3764,
+    "rounds_run": 3814,
+    "train_seconds": 1148.9
+  },
+  "validation": {
+    "threshold": 0.7,
+    "at_tuned_threshold": {
+      "entities": 50000,
+      "macro_f0_5": 0.9617271112802463,
+      "macro_precision": 0.9791718809523808,
+      "macro_recall": 0.9242506190476191,
+      "pair_precision": 0.9858183235674465,
+      "pair_recall": 0.9222331558231072,
+      "singleton_entities": 2757,
+      "singleton_accuracy": 0.9343489299963729,
+      "non_singleton_f0_5": 0.9633248431304599,
+      "empty_prediction_rate": 0.0576,
+      "predicted_pairs": 161617
+    },
+    "at_threshold_0_5": {
+      "entities": 50000,
+      "macro_f0_5": 0.9580641299670614,
+      "macro_precision": 0.9694577539682538,
+      "macro_recall": 0.9379274761904761,
+      "pair_precision": 0.9747478991596639,
+      "pair_recall": 0.9399918962722853,
+      "singleton_entities": 2757,
+      "singleton_accuracy": 0.8864708015959376,
+      "non_singleton_f0_5": 0.9622421628252452,
+      "empty_prediction_rate": 0.05338,
+      "predicted_pairs": 166600
+    },
+    "cross_fitted": {
+      "macro_f0_5": 0.9614835400268229,
+      "halves": [
+        {
+          "threshold": 0.7,
+          "macro_f0_5": 0.9610560737864288,
+          "entities": 24942
+        },
+        {
+          "threshold": 0.73,
+          "macro_f0_5": 0.961909027414799,
+          "entities": 25058
+        }
+      ]
+    },
+    "macro_f0_5_by_country": {
+      "India": 0.9466154476766853,
+      "US": 0.9717345693581365
+    }
+  },
+  "legacy_candidate_pairs": 1994273,
+  "legacy_candidates_per_s1": 39.88546,
+  "legacy_candidate_recall": 0.9836246816392683,
+  "peak_ram_gb": 11.3,
+  "seconds": 1179.3
+}

@@ -88,6 +88,9 @@ now under git (baseline commit `d4f87ca` = migrated EXP-003 state).
 | EXP-007A/e5-small | 2026-09-26 | Pipeline | + 3 cosines (name, address, combined) from multilingual-e5-small (MIT, 118M) | pilot: 250k nested FIT S1 (= EXP-005B sample), LEGACY_DEV_V1; identical candidate pairs and early-stopping entities; LightGBM EXP-005F params, 10,000 cap, 32 threads; threshold per DEC-012 | 0.9578 | — | — | 0.96132 @ t=0.70; India 0.9448 / US 0.9722; best iter 4,392 | train 562 s | Δ vs baseline +0.00320 [95% CI +0.00265, +0.00375]; India +0.0061 / US +0.0013. LOCO: US→India +0.0040 [+0.0025, +0.0056]; India→US −0.0034 [−0.0046, −0.0022] at the transferred threshold (+0.0003, n.s., target-tuned) |
 | EXP-007A/bge-m3 | 2026-09-26 | Pipeline | + 3 cosines from BAAI/bge-m3 dense (MIT, 568M) | pilot: 250k nested FIT S1 (= EXP-005B sample), LEGACY_DEV_V1; identical candidate pairs and early-stopping entities; LightGBM EXP-005F params, 10,000 cap, 32 threads; threshold per DEC-012 | 0.9578 | — | — | 0.96229 @ t=0.74; India 0.9474 / US 0.9721; best iter 4,353 | train 730 s | Δ vs baseline **+0.00417** [+0.00357, +0.00478]; India +0.0087 / US +0.0012. **LOCO positive in both directions:** US→India +0.0069 [+0.0053, +0.0085]; India→US +0.0034 [+0.0023, +0.0045] (transferred threshold). Selected for C2 (DEC-027) |
 | EXP-007A/labse | 2026-09-26 | Pipeline | + 3 cosines from sentence-transformers/LaBSE (Apache-2.0, 471M) | pilot: 250k nested FIT S1 (= EXP-005B sample), LEGACY_DEV_V1; identical candidate pairs and early-stopping entities; LightGBM EXP-005F params, 10,000 cap, 32 threads; threshold per DEC-012 | 0.9578 | — | — | 0.96276 @ t=0.74; India 0.9492 / US 0.9717; best iter 5,051 | train 730 s | Δ vs baseline +0.00463 [+0.00404, +0.00522]; India +0.0104 / US +0.0008. vs bge-m3 +0.00047 [−0.00002, +0.00097] (n.s.). LOCO: US→India +0.0012 [−0.0002, +0.0025] (n.s.); India→US −0.0031 [−0.0042, −0.0020] |
+| HYB-R4a | 2026-09-26 | Pipeline | Model-level retrieval check: ret-v2 candidates, 52 feat-v1 features only | ablation scale: 250k nested FIT S1, LEGACY_DEV_V1 (threshold tuned there), EXP-005F LightGBM params, 10k cap, 32 threads; ret-v2 cache bef744a47c83 (88.0M pairs) | **0.98362** (39.9 cands/S1) | pair 0.9858 / macro 0.9792 | pair 0.9222 / macro 0.9243 | 0.96173 @ t=0.70; singleton 0.9343; India 0.9466 / US 0.9717 | train 1,149 s; 11.3 GB | Δ vs ret-v1 control (EXP-007A/baseline 0.95812) **+0.00360** [95% CI +0.00293, +0.00427]; India +0.0079 / US +0.0008; singleton −0.0058 |
+| HYB-R4b | 2026-09-26 | Pipeline | ret-v2 candidates + 15 retrieval features (reverse rank/score/margin/top-1/top-3, fallback and mapped rank/score, provenance) | ablation scale: 250k nested FIT S1, LEGACY_DEV_V1 (threshold tuned there), EXP-005F LightGBM params, 10k cap, 32 threads; ret-v2 cache bef744a47c83 (88.0M pairs) | 0.98362 | pair **0.9925** / macro 0.9862 | pair **0.9367** / macro 0.9378 | **0.97123** @ t=0.75 (cross-fitted 0.97076); singleton 0.9641; India 0.9613 / US 0.9778 | train 945 s; 13.8 GB | Δ vs ret-v1 control **+0.01310** [+0.01224, +0.01396]; India +0.0226 / US +0.0068; singleton +0.0239. Δ vs R4a +0.00950 [+0.00873, +0.01029]. ret-v2 KEEP |
+| HYB-C1B | 2026-09-26 | Pipeline | EXP-C1: R4b + 14 target-competition features (per target over ALL train S1 candidates: count, best/second similarity, margin, rank, gap, name/address best/margin/rank, high-similarity competitors, ambiguity; label-free) | ablation scale: 250k nested FIT S1, LEGACY_DEV_V1 (threshold tuned there), EXP-005F LightGBM params, 10k cap, 32 threads; ret-v2 cache bef744a47c83 (88.0M pairs); competition features transductive over all 2.2M train S1 | 0.98362 | pair 0.9921 / macro 0.9865 | pair 0.9437 / macro 0.9440 | **0.97332** @ t=0.70 (cross-fitted 0.97323); singleton 0.9587; India 0.9651 / US 0.9788 | train 843 s; 15.9 GB | Δ vs R4b **+0.00209** [+0.00161, +0.00259]; India +0.0037 / US +0.0010; singleton −0.0054 (lower threshold). Top gain feature: tgt_sim_rank. KEEP |
 
 ## Decision History
 
@@ -1821,6 +1824,7 @@ whenever a component version changes.
 |---|---|---|---|---|---|---|---|
 | 2026-09-26 (start) | ret-v1 = forward Config A, blk-v2 (26.8 cands/S1, recall 0.9578) | norm-v1 | feat-v1 (52) | LightGBM EXP-005F (full FIT, 10k rounds, t=0.71) | none | independent pair threshold (DEC-012) | bge-m3 cosines computed for all train pairs (DEC-027); not in the pipeline |
 | 2026-09-26 (R1–R3) | **ret-v2** = Config A ∪ reverse c3a/name⊕addr @1 (cap 10/S1) ∪ fallback name-char3 @5 ∪ mapped c3a @5 (recall 0.98353, 39.8 cands/S1) — retrieval-level KEEP, model-level check pending | norm-v1 + **tmap-v1** (1,282 FIT-learned Indic→Latin token maps; used for the mapped channel) | feat-v1 | EXP-005F | none | DEC-012 | as above |
+| 2026-09-26 (R4, C1) | ret-v2 **KEEP at model level** (R4b +0.0131) | norm-v1 + tmap-v1 | **feat-v2** = feat-v1 (52) + retrieval (15) + target competition (14) = 81 | LightGBM (ablation 250k: HYB-C1B 0.97332) | none | DEC-012 | as above |
 
 ### DEC-028 — Hybrid Ensemble Phase: Protocol, Ablation Scale and Idea Provenance
 
@@ -1952,3 +1956,48 @@ pairs are missed (recall 0.95777).
   test S1 vs 2.2M train S1).
 - The token map covers vocabulary seen in FIT. Unseen tokens stay unmapped. France has
   no Indic text.
+
+### DEC-030 — EXP-R4 (ret-v2 at model level) and EXP-C1 (Target-Competition Features): Both KEEP
+
+**Role:** Pipeline
+**Status:** accepted at ablation scale (250k FIT, LEGACY_DEV_V1). Full scale is
+pending.
+
+**Evidence (paired S1 bootstrap, 10,000 reps; `models/HYB/*/report.json`,
+`models/HYB/comparisons.jsonl`):**
+
+| Model | Candidates | Features | LEGACY macro F0.5 | Δ (95% CI) |
+|---|---|---|---:|---|
+| Control (EXP-007A/baseline) | ret-v1 | 52 | 0.95812 | — |
+| R4a | ret-v2 | 52 | 0.96173 | +0.00360 [+0.00293, +0.00427] vs control |
+| R4b | ret-v2 | 52 + 15 retrieval | 0.97123 | +0.01310 [+0.01224, +0.01396] vs control |
+| C1B | ret-v2 | + 14 competition | 0.97332 | +0.00209 [+0.00161, +0.00259] vs R4b |
+
+- For reference, full-FIT EXP-005F scores 0.96153 and EXP-005G 0.96193. At 250k
+  scale, C1B is +0.0118 above the full-FIT classical reference.
+- **Candidate recall on LEGACY true pairs:** 0.9578 → 0.9836.
+- **R4b vs control:**
+  - Pair precision 0.9869 → 0.9925 and pair recall 0.9134 → 0.9367. The retrieval
+    features raise both.
+  - The reverse rank (is this S1 the target's own best match?) carries a one-to-one
+    ownership signal the forward-only features lacked.
+- **C1B:** gains concentrate in India (+0.0037). The lower tuned threshold (0.75 →
+  0.70) trades singleton accuracy for recall.
+
+**Decision:**
+- ret-v2 + retrieval features: **KEEP**.
+- Target-competition features: **KEEP**.
+- The FEATURE_VERSION becomes feat-v2 = feat-v1 (52) + retrieval (15) + competition
+  (14) = 81 features.
+
+**Risks:**
+- Competition features are transductive over the S1 population. Test density (1.73M
+  test S1, ≈9.97M targets) is similar to train (2.2M / 10.3M), so they are computed
+  over all test S1 at inference.
+- Feature values depend on the S1 population size, so the test-time density shift is
+  small but real.
+- Gains measured at 250k may shrink at full scale.
+- Thresholds were tuned on LEGACY_DEV_V1, where model-selection bias applies.
+
+**Next validation step:** EXP-D1 (hard-negative density), then Stage-1 LightGBM +
+XGBoost and 3-fold OOF.
