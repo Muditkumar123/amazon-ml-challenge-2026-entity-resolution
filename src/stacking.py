@@ -34,15 +34,33 @@ import pyarrow.parquet as pq
 
 from .config import ROOT
 from .experiment import _entity_hash_fraction, evaluate_validation
-from .hybrid import COMPETITION_FEATURES, META, OUT, _config, _files, feature_set, load, side_dir
+from .hybrid import META, OUT, SIDE_FEATURES, _config, _files, feature_set, load, side_dir, sides_for
 from .ladder import _manifest_v2, _per_s1_f, _universe, _vm_gb
 from .split import ROLE_LEGACY_DEV, fit_sample_ids, role_ids
 from .train import save_model, train_model
 
 FOLDS = 3
 FOLD_SEED = 2026 + 99
-STACK = ROOT / OUT / "STACK"
-STAGE1_REFERENCE = ROOT / OUT / "C1B"  # LightGBM, feat-v2, full 250k sample
+VARIANTS = {
+    # classical stack-v1: feat-v2; Stage-1 LightGBM full-sample model = HYB/C1B
+    "v1": {"groups": ["base", "retrieval", "competition"], "dir": "STACK", "ref": "C1B", "suffix": ""},
+    # neural: feat-v2 + bge-m3 cosines; Stage-1 LightGBM full-sample model = HYB/N1
+    "n": {"groups": ["base", "retrieval", "competition", "neural"], "dir": "STACK_N", "ref": "N1", "suffix": "_n"},
+}
+VARIANT = VARIANTS["v1"]
+STACK = ROOT / OUT / VARIANT["dir"]
+STAGE1_REFERENCE = ROOT / OUT / VARIANT["ref"]
+
+
+def set_variant(name: str) -> None:
+    global VARIANT, STACK, STAGE1_REFERENCE
+    VARIANT = VARIANTS[name]
+    STACK = ROOT / OUT / VARIANT["dir"]
+    STAGE1_REFERENCE = ROOT / OUT / VARIANT["ref"]
+
+
+def _side(name: str) -> str:
+    return name + VARIANT["suffix"]
 STAGE2_EXTRA = [
     "p_lgb", "p_xgb", "p_diff", "p_mean", "p_min", "p_max",
     "t_best_lgb", "t_second_lgb", "t_margin_lgb", "t_rank_lgb",
@@ -82,9 +100,9 @@ def stage1_train(device: str = "cuda") -> dict:
 
     config = _config()
     manifest, sample = _sample(config)
-    features = feature_set(config, ["base", "retrieval", "competition"])
-    stored = [f for f in features if f not in COMPETITION_FEATURES]
-    rows = load(config, sample, ["source1_entity_id", "label", *stored], ["competition"])
+    features = feature_set(config, VARIANT["groups"])
+    stored = [f for f in features if f not in SIDE_FEATURES]
+    rows = load(config, sample, ["source1_entity_id", "label", *stored], sides_for(VARIANT["groups"]))
     x = rows[features].to_numpy(np.float32)
     y = rows["label"].to_numpy(np.int8)
     fold = fold_of(rows["source1_entity_id"])
@@ -134,18 +152,18 @@ def stage1_predict(device: str = "cuda") -> dict:
 
     config = _config()
     _, sample = _sample(config)
-    features = feature_set(config, ["base", "retrieval", "competition"])
+    features = feature_set(config, VARIANT["groups"])
     lgb_full = lgb.Booster(model_file=str(STAGE1_REFERENCE / "model.txt"))
     lgb_folds = [lgb.Booster(model_file=str(STACK / f"lgb_fold{f}.txt")) for f in range(FOLDS)]
     xgb_full = xgb.Booster(); xgb_full.load_model(str(STACK / "xgb_full.json")); xgb_full.set_param({"device": device})
     xgb_folds = []
     for f in range(FOLDS):
         b = xgb.Booster(); b.load_model(str(STACK / f"xgb_fold{f}.json")); b.set_param({"device": device}); xgb_folds.append(b)
-    out = side_dir(config, "stage1")
+    out = side_dir(config, _side("stage1"))
     out.mkdir(parents=True, exist_ok=True)
     started = time.perf_counter()
     for part in _files(config):
-        frame = _read_all(part, config, features, ["competition"])
+        frame = _read_all(part, config, features, sides_for(VARIANT["groups"]))
         x = frame[features].to_numpy(np.float32)
         in_sample = frame["source1_entity_id"].isin(sample).to_numpy()
         fold = np.full(len(frame), -1)
@@ -187,7 +205,7 @@ def stage2_features() -> dict:
     config = _config()
     parts = _files(config)
     keys = pa.concat_tables([pq.read_table(p, columns=["source1_entity_id", "target_id", "source"]) for p in parts]).to_pandas()
-    s1 = pa.concat_tables([pq.read_table(side_dir(config, "stage1") / p.name) for p in parts]).to_pandas()
+    s1 = pa.concat_tables([pq.read_table(side_dir(config, _side("stage1")) / p.name) for p in parts]).to_pandas()
     sizes = [pq.read_metadata(p).num_rows for p in parts]
     pl, px = s1["p_lgb"].to_numpy(np.float32), s1["p_xgb"].to_numpy(np.float32)
     pm = 0.5 * (pl + px)
@@ -212,7 +230,7 @@ def stage2_features() -> dict:
     has3 = np.bincount(s_codes, weights=conf & (src == 3))[s_codes] > 0
     feat["s_sources_confident"] = (has2.astype(np.int8) + has3.astype(np.int8)).astype(np.float32)
     table = pd.DataFrame({k: feat[k].astype(np.float32) for k in STAGE2_EXTRA})
-    out = side_dir(config, "stage2feat")
+    out = side_dir(config, _side("stage2feat"))
     out.mkdir(parents=True, exist_ok=True)
     offset = 0
     for part, n in zip(parts, sizes):
@@ -229,9 +247,10 @@ def stage2_train() -> dict:
 
     config = _config()
     manifest, sample = _sample(config)
-    features = [*feature_set(config, ["base", "retrieval", "competition"]), *STAGE2_EXTRA]
-    stored = [f for f in features if f not in COMPETITION_FEATURES and f not in STAGE2_EXTRA]
-    rows = load(config, sample, ["source1_entity_id", "label", *stored], ["competition", "stage2feat"])
+    features = [*feature_set(config, VARIANT["groups"]), *STAGE2_EXTRA]
+    stored = [f for f in features if f not in SIDE_FEATURES and f not in STAGE2_EXTRA]
+    s2_sides = [*sides_for(VARIANT["groups"]), _side("stage2feat")]
+    rows = load(config, sample, ["source1_entity_id", "label", *stored], s2_sides)
     x = rows[features].to_numpy(np.float32)
     y = rows["label"].to_numpy(np.int8)
     fold = fold_of(rows["source1_entity_id"])
@@ -256,10 +275,10 @@ def stage2_train() -> dict:
     # score every pair (OOF for the sample, full model otherwise)
     models = [lgb.Booster(model_file=str(STACK / f"stage2_fold{f}.txt")) for f in range(FOLDS)]
     full = lgb.Booster(model_file=str(STACK / "stage2_full.txt"))
-    out = side_dir(config, "stage2")
+    out = side_dir(config, _side("stage2"))
     out.mkdir(parents=True, exist_ok=True)
     for part in _files(config):
-        frame = _read_all(part, config, features, ["competition", "stage2feat"])
+        frame = _read_all(part, config, features, s2_sides)
         xx = frame[features].to_numpy(np.float32)
         in_sample = frame["source1_entity_id"].isin(sample).to_numpy()
         p = np.empty(len(frame), np.float32)
@@ -291,7 +310,7 @@ def evaluate() -> dict:
     from .conflict_study import paired_bootstrap
 
     config = _config()
-    frame, universe = _legacy_frame(config, ["stage1", "stage2"])
+    frame, universe = _legacy_frame(config, [_side("stage1"), _side("stage2")])
     frame["p_mean"] = 0.5 * (frame["p_lgb"] + frame["p_xgb"])
     country = universe["country"].to_numpy()
     results, per_s1 = {}, {}
@@ -332,7 +351,9 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=["stage1-train", "stage1-predict", "stage2-features", "stage2-train", "evaluate"])
     parser.add_argument("--device", default="cuda")
+    parser.add_argument("--variant", default="v1", choices=sorted(VARIANTS))
     args = parser.parse_args()
+    set_variant(args.variant)
     {"stage1-train": lambda: stage1_train(args.device), "stage1-predict": lambda: stage1_predict(args.device),
      "stage2-features": stage2_features, "stage2-train": stage2_train, "evaluate": evaluate}[args.command]()
     return 0
