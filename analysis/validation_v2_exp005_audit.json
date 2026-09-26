@@ -1,0 +1,987 @@
+{
+  "split_manifest": {
+    "v1_sha256": "71bbcc5c4d1f26eafdb5202a1846278cb547401aecf055d09e89df72fcba464e",
+    "v2_sha256": "972d5ca38deb904e6f3e871e42984cb65082baa42ec0a6b34833ceeacb869283",
+    "v2_checksum_file_matches": true,
+    "independent_rebuild_equals_saved": true,
+    "unique_s1": 2206821,
+    "rows": 2206821,
+    "role_counts": {
+      "AUDIT_V2": 100000,
+      "FINAL_GATE_V2": 291363,
+      "FIT_POOL": 1765458,
+      "LEGACY_DEV_V1": 50000
+    },
+    "pairwise_overlaps": {
+      "AUDIT_V2|FINAL_GATE_V2": 0,
+      "AUDIT_V2|FIT_POOL": 0,
+      "AUDIT_V2|LEGACY_DEV_V1": 0,
+      "FINAL_GATE_V2|FIT_POOL": 0,
+      "FINAL_GATE_V2|LEGACY_DEV_V1": 0,
+      "FIT_POOL|LEGACY_DEV_V1": 0
+    },
+    "union_s1": 2206821,
+    "legacy_exactly_historical_val_dev": true,
+    "audit_plus_gate_exactly_previous_untouched_val": true,
+    "fit_rank_unique_contiguous": true,
+    "first_100k_exactly_historical_fit_dev": true,
+    "ladder_nested": true,
+    "roles": {
+      "AUDIT_V2": {
+        "s1": 100000,
+        "country_counts": {
+          "India": 40045,
+          "US": 59955
+        },
+        "country_share": {
+          "India": 0.40045,
+          "US": 0.59955
+        },
+        "singleton_count": 5594,
+        "singleton_rate": 0.05594,
+        "mean_match_count": 3.46328,
+        "match_count_distribution": {
+          "0": 5594,
+          "1": 5368,
+          "2": 17000,
+          "3": 24007,
+          "4": 21988,
+          "5": 14535,
+          "6": 7550,
+          "7": 2885,
+          "8": 866,
+          "9": 183,
+          "10": 22,
+          "11": 2
+        },
+        "source_pattern_distribution": {
+          "both": 80516,
+          "none": 5594,
+          "s2": 6454,
+          "s3": 7436
+        },
+        "stratum_distribution": {
+          "India|0|none": 2240,
+          "India|1-2|both": 4880,
+          "India|1-2|s2": 1945,
+          "India|1-2|s3": 2118,
+          "India|3-4|both": 16970,
+          "India|3-4|s2": 610,
+          "India|3-4|s3": 789,
+          "India|5-6|both": 8803,
+          "India|5-6|s2": 35,
+          "India|5-6|s3": 61,
+          "India|7+|both": 1594,
+          "US|0|none": 3354,
+          "US|1-2|both": 7333,
+          "US|1-2|s2": 2898,
+          "US|1-2|s3": 3194,
+          "US|3-4|both": 25523,
+          "US|3-4|s2": 916,
+          "US|3-4|s3": 1187,
+          "US|5-6|both": 13049,
+          "US|5-6|s2": 50,
+          "US|5-6|s3": 87,
+          "US|7+|both": 2364
+        }
+      },
+      "FINAL_GATE_V2": {
+        "s1": 291363,
+        "country_counts": {
+          "India": 116672,
+          "US": 174691
+        },
+        "country_share": {
+          "India": 0.4004351959583063,
+          "US": 0.5995648040416937
+        },
+        "singleton_count": 16298,
+        "singleton_rate": 0.05593709565044292,
+        "mean_match_count": 3.4620971091044503,
+        "match_count_distribution": {
+          "0": 16298,
+          "1": 15717,
+          "2": 49457,
+          "3": 70049,
+          "4": 63963,
+          "5": 42594,
+          "6": 21753,
+          "7": 8391,
+          "8": 2487,
+          "9": 571,
+          "10": 76,
+          "11": 7
+        },
+        "source_pattern_distribution": {
+          "both": 234596,
+          "none": 16298,
+          "s2": 18805,
+          "s3": 21664
+        },
+        "stratum_distribution": {
+          "India|0|none": 6525,
+          "India|1-2|both": 14220,
+          "India|1-2|s2": 5665,
+          "India|1-2|s3": 6170,
+          "India|3-4|both": 49442,
+          "India|3-4|s2": 1778,
+          "India|3-4|s3": 2297,
+          "India|5-6|both": 25649,
+          "India|5-6|s2": 103,
+          "India|5-6|s3": 178,
+          "India|7+|both": 4645,
+          "US|0|none": 9773,
+          "US|1-2|both": 21367,
+          "US|1-2|s2": 8445,
+          "US|1-2|s3": 9307,
+          "US|3-4|both": 74366,
+          "US|3-4|s2": 2669,
+          "US|3-4|s3": 3460,
+          "US|5-6|both": 38020,
+          "US|5-6|s2": 145,
+          "US|5-6|s3": 252,
+          "US|7+|both": 6887
+        }
+      },
+      "FIT_POOL": {
+        "s1": 1765458,
+        "country_counts": {
+          "India": 706551,
+          "US": 1058907
+        },
+        "country_share": {
+          "India": 0.4002083312092386,
+          "US": 0.5997916687907614
+        },
+        "singleton_count": 98598,
+        "singleton_rate": 0.05584839741302257,
+        "mean_match_count": 3.4611698494101812,
+        "match_count_distribution": {
+          "0": 98598,
+          "1": 95311,
+          "2": 300184,
+          "3": 424730,
+          "4": 387235,
+          "5": 257582,
+          "6": 131878,
+          "7": 51239,
+          "8": 14903,
+          "9": 3342,
+          "10": 428,
+          "11": 28
+        },
+        "source_pattern_distribution": {
+          "both": 1420839,
+          "none": 98598,
+          "s2": 114423,
+          "s3": 131598
+        },
+        "stratum_distribution": {
+          "India|0|none": 39481,
+          "India|1-2|both": 86182,
+          "India|1-2|s2": 34302,
+          "India|1-2|s3": 37432,
+          "India|3-4|both": 299624,
+          "India|3-4|s2": 10874,
+          "India|3-4|s3": 14009,
+          "India|5-6|both": 154977,
+          "India|5-6|s2": 585,
+          "India|5-6|s3": 1079,
+          "India|7+|both": 28006,
+          "US|0|none": 59117,
+          "US|1-2|both": 129563,
+          "US|1-2|s2": 51490,
+          "US|1-2|s3": 56526,
+          "US|3-4|both": 450164,
+          "US|3-4|s2": 16274,
+          "US|3-4|s3": 21020,
+          "US|5-6|both": 230389,
+          "US|5-6|s2": 898,
+          "US|5-6|s3": 1532,
+          "US|7+|both": 41934
+        }
+      },
+      "LEGACY_DEV_V1": {
+        "s1": 50000,
+        "country_counts": {
+          "India": 19920,
+          "US": 30080
+        },
+        "country_share": {
+          "India": 0.3984,
+          "US": 0.6016
+        },
+        "singleton_count": 2757,
+        "singleton_rate": 0.05514,
+        "mean_match_count": 3.4552,
+        "match_count_distribution": {
+          "0": 2757,
+          "1": 2761,
+          "2": 8571,
+          "3": 12055,
+          "4": 10929,
+          "5": 7246,
+          "6": 3687,
+          "7": 1453,
+          "8": 424,
+          "9": 109,
+          "10": 8
+        },
+        "source_pattern_distribution": {
+          "both": 40096,
+          "none": 2757,
+          "s2": 3347,
+          "s3": 3800
+        },
+        "stratum_distribution": {
+          "India|0|none": 1105,
+          "India|1-2|both": 2445,
+          "India|1-2|s2": 966,
+          "India|1-2|s3": 1070,
+          "India|3-4|both": 8494,
+          "India|3-4|s2": 331,
+          "India|3-4|s3": 416,
+          "India|5-6|both": 4292,
+          "India|5-6|s2": 8,
+          "India|5-6|s3": 31,
+          "India|7+|both": 762,
+          "US|0|none": 1652,
+          "US|1-2|both": 3691,
+          "US|1-2|s2": 1529,
+          "US|1-2|s3": 1631,
+          "US|3-4|both": 12652,
+          "US|3-4|s2": 483,
+          "US|3-4|s3": 608,
+          "US|5-6|both": 6528,
+          "US|5-6|s2": 30,
+          "US|5-6|s3": 44,
+          "US|7+|both": 1232
+        }
+      }
+    },
+    "fit_ladder": {
+      "EXP-005A": {
+        "s1": 100000,
+        "country_counts": {
+          "India": 40085,
+          "US": 59915
+        },
+        "country_share": {
+          "India": 0.40085,
+          "US": 0.59915
+        },
+        "singleton_count": 5562,
+        "singleton_rate": 0.05562,
+        "mean_match_count": 3.4632,
+        "match_count_distribution": {
+          "0": 5562,
+          "1": 5365,
+          "2": 17083,
+          "3": 24202,
+          "4": 21801,
+          "5": 14497,
+          "6": 7338,
+          "7": 3016,
+          "8": 897,
+          "9": 216,
+          "10": 19,
+          "11": 4
+        },
+        "source_pattern_distribution": {
+          "both": 80425,
+          "none": 5562,
+          "s2": 6484,
+          "s3": 7529
+        },
+        "stratum_distribution": {
+          "India|0|none": 2171,
+          "India|1-2|both": 4965,
+          "India|1-2|s2": 1927,
+          "India|1-2|s3": 2167,
+          "India|3-4|both": 17049,
+          "India|3-4|s2": 584,
+          "India|3-4|s3": 797,
+          "India|5-6|both": 8694,
+          "India|5-6|s2": 29,
+          "India|5-6|s3": 57,
+          "India|7+|both": 1645,
+          "US|0|none": 3391,
+          "US|1-2|both": 7272,
+          "US|1-2|s2": 2942,
+          "US|1-2|s3": 3175,
+          "US|3-4|both": 25368,
+          "US|3-4|s2": 959,
+          "US|3-4|s3": 1246,
+          "US|5-6|both": 12925,
+          "US|5-6|s2": 43,
+          "US|5-6|s3": 87,
+          "US|7+|both": 2507
+        }
+      },
+      "EXP-005B": {
+        "s1": 250000,
+        "country_counts": {
+          "India": 100126,
+          "US": 149874
+        },
+        "country_share": {
+          "India": 0.400504,
+          "US": 0.599496
+        },
+        "singleton_count": 13944,
+        "singleton_rate": 0.055776,
+        "mean_match_count": 3.460508,
+        "match_count_distribution": {
+          "0": 13944,
+          "1": 13474,
+          "2": 42662,
+          "3": 60227,
+          "4": 54737,
+          "5": 36424,
+          "6": 18472,
+          "7": 7358,
+          "8": 2147,
+          "9": 489,
+          "10": 61,
+          "11": 5
+        },
+        "source_pattern_distribution": {
+          "both": 201114,
+          "none": 13944,
+          "s2": 16216,
+          "s3": 18726
+        },
+        "stratum_distribution": {
+          "India|0|none": 5534,
+          "India|1-2|both": 12288,
+          "India|1-2|s2": 4875,
+          "India|1-2|s3": 5353,
+          "India|3-4|both": 42513,
+          "India|3-4|s2": 1501,
+          "India|3-4|s3": 1980,
+          "India|5-6|both": 21832,
+          "India|5-6|s2": 80,
+          "India|5-6|s3": 149,
+          "India|7+|both": 4021,
+          "US|0|none": 8410,
+          "US|1-2|both": 18315,
+          "US|1-2|s2": 7304,
+          "US|1-2|s3": 8001,
+          "US|3-4|both": 63613,
+          "US|3-4|s2": 2336,
+          "US|3-4|s3": 3021,
+          "US|5-6|both": 32493,
+          "US|5-6|s2": 120,
+          "US|5-6|s3": 222,
+          "US|7+|both": 6039
+        }
+      },
+      "EXP-005C": {
+        "s1": 500000,
+        "country_counts": {
+          "India": 200092,
+          "US": 299908
+        },
+        "country_share": {
+          "India": 0.400184,
+          "US": 0.599816
+        },
+        "singleton_count": 27917,
+        "singleton_rate": 0.055834,
+        "mean_match_count": 3.461114,
+        "match_count_distribution": {
+          "0": 27917,
+          "1": 26816,
+          "2": 85284,
+          "3": 120400,
+          "4": 109564,
+          "5": 72907,
+          "6": 37139,
+          "7": 14686,
+          "8": 4182,
+          "9": 972,
+          "10": 121,
+          "11": 12
+        },
+        "source_pattern_distribution": {
+          "both": 402298,
+          "none": 27917,
+          "s2": 32454,
+          "s3": 37331
+        },
+        "stratum_distribution": {
+          "India|0|none": 11141,
+          "India|1-2|both": 24455,
+          "India|1-2|s2": 9722,
+          "India|1-2|s3": 10638,
+          "India|3-4|both": 84929,
+          "India|3-4|s2": 3053,
+          "India|3-4|s3": 3958,
+          "India|5-6|both": 43749,
+          "India|5-6|s2": 163,
+          "India|5-6|s3": 305,
+          "India|7+|both": 7979,
+          "US|0|none": 16776,
+          "US|1-2|both": 36679,
+          "US|1-2|s2": 14622,
+          "US|1-2|s3": 15984,
+          "US|3-4|both": 127371,
+          "US|3-4|s2": 4644,
+          "US|3-4|s3": 6009,
+          "US|5-6|both": 65142,
+          "US|5-6|s2": 250,
+          "US|5-6|s3": 437,
+          "US|7+|both": 11994
+        }
+      },
+      "EXP-005D": {
+        "s1": 1000000,
+        "country_counts": {
+          "India": 400181,
+          "US": 599819
+        },
+        "country_share": {
+          "India": 0.400181,
+          "US": 0.599819
+        },
+        "singleton_count": 55862,
+        "singleton_rate": 0.055862,
+        "mean_match_count": 3.461285,
+        "match_count_distribution": {
+          "0": 55862,
+          "1": 53931,
+          "2": 170125,
+          "3": 240734,
+          "4": 219150,
+          "5": 145732,
+          "6": 74719,
+          "7": 29129,
+          "8": 8433,
+          "9": 1909,
+          "10": 256,
+          "11": 20
+        },
+        "source_pattern_distribution": {
+          "both": 804773,
+          "none": 55862,
+          "s2": 64853,
+          "s3": 74512
+        },
+        "stratum_distribution": {
+          "India|0|none": 22334,
+          "India|1-2|both": 48834,
+          "India|1-2|s2": 19447,
+          "India|1-2|s3": 21176,
+          "India|3-4|both": 169813,
+          "India|3-4|s2": 6128,
+          "India|3-4|s3": 7910,
+          "India|5-6|both": 87686,
+          "India|5-6|s2": 328,
+          "India|5-6|s3": 615,
+          "India|7+|both": 15910,
+          "US|0|none": 33528,
+          "US|1-2|both": 73396,
+          "US|1-2|s2": 29208,
+          "US|1-2|s3": 31995,
+          "US|3-4|both": 254853,
+          "US|3-4|s2": 9233,
+          "US|3-4|s3": 11947,
+          "US|5-6|both": 130444,
+          "US|5-6|s2": 509,
+          "US|5-6|s3": 869,
+          "US|7+|both": 23837
+        }
+      },
+      "EXP-005E": {
+        "s1": 1765458,
+        "country_counts": {
+          "India": 706551,
+          "US": 1058907
+        },
+        "country_share": {
+          "India": 0.4002083312092386,
+          "US": 0.5997916687907614
+        },
+        "singleton_count": 98598,
+        "singleton_rate": 0.05584839741302257,
+        "mean_match_count": 3.4611698494101812,
+        "match_count_distribution": {
+          "0": 98598,
+          "1": 95311,
+          "2": 300184,
+          "3": 424730,
+          "4": 387235,
+          "5": 257582,
+          "6": 131878,
+          "7": 51239,
+          "8": 14903,
+          "9": 3342,
+          "10": 428,
+          "11": 28
+        },
+        "source_pattern_distribution": {
+          "both": 1420839,
+          "none": 98598,
+          "s2": 114423,
+          "s3": 131598
+        },
+        "stratum_distribution": {
+          "India|0|none": 39481,
+          "India|1-2|both": 86182,
+          "India|1-2|s2": 34302,
+          "India|1-2|s3": 37432,
+          "India|3-4|both": 299624,
+          "India|3-4|s2": 10874,
+          "India|3-4|s3": 14009,
+          "India|5-6|both": 154977,
+          "India|5-6|s2": 585,
+          "India|5-6|s3": 1079,
+          "India|7+|both": 28006,
+          "US|0|none": 59117,
+          "US|1-2|both": 129563,
+          "US|1-2|s2": 51490,
+          "US|1-2|s3": 56526,
+          "US|3-4|both": 450164,
+          "US|3-4|s2": 16274,
+          "US|3-4|s3": 21020,
+          "US|5-6|both": 230389,
+          "US|5-6|s2": 898,
+          "US|5-6|s3": 1532,
+          "US|7+|both": 41934
+        }
+      }
+    },
+    "max_distribution_imbalances": {
+      "audit_vs_final_country_max_abs_share": 1.4804041693683434e-05,
+      "audit_vs_final_match_count_max_abs_share": 0.000840554565953805,
+      "audit_vs_final_source_pattern_max_abs_share": 7.437183170200257e-06,
+      "audit_vs_final_stratum_max_abs_share": 7.897708356907618e-06,
+      "legacy_vs_all_country_max_abs_share": 0.0018082633797666947,
+      "legacy_vs_all_match_count_max_abs_share": 0.0013962418429043222,
+      "legacy_vs_all_source_pattern_max_abs_share": 0.002878848660584632,
+      "legacy_vs_all_stratum_max_abs_share": 0.0019444323576764955
+    },
+    "material_imbalance_found": false
+  },
+  "metrics": {
+    "legacy_dev": {
+      "EXP-005A": {
+        "independent": {
+          "threshold": 0.68,
+          "entities": 50000,
+          "candidate_pairs": 1342144,
+          "true_pairs": 172760,
+          "predicted_pairs": 160320,
+          "true_positives": 157695,
+          "macro_f0_5": 0.9553955927640849,
+          "macro_precision": 0.9750507698412699,
+          "macro_recall": 0.9145187857142858,
+          "pair_precision": 0.983626497005988,
+          "pair_recall": 0.912798101412364,
+          "singleton_accuracy": 0.930721799056946,
+          "India_f0_5": 0.9349869536421684,
+          "US_f0_5": 0.9689108883528008,
+          "blocking_recall": 0.9577737902292197,
+          "label_mismatches": 0,
+          "duplicate_candidate_pairs": 0,
+          "candidate_key_hash": "488adbc47fb8182f0105896010062b1cfe7a31e822940f5858577ae11fb73395"
+        },
+        "independent_minus_pipeline": {
+          "macro_f0_5": 0.0,
+          "macro_precision": 0.0,
+          "macro_recall": 0.0,
+          "pair_precision": 0.0,
+          "pair_recall": 0.0,
+          "singleton_accuracy": 0.0,
+          "India_f0_5": 0.0,
+          "US_f0_5": 0.0
+        }
+      },
+      "EXP-005B": {
+        "independent": {
+          "threshold": 0.71,
+          "entities": 50000,
+          "candidate_pairs": 1342144,
+          "true_pairs": 172760,
+          "predicted_pairs": 159880,
+          "true_positives": 157792,
+          "macro_f0_5": 0.9581235008760495,
+          "macro_precision": 0.9780922142857141,
+          "macro_recall": 0.9154306349206349,
+          "pair_precision": 0.9869402051538654,
+          "pair_recall": 0.9133595739754573,
+          "singleton_accuracy": 0.940152339499456,
+          "India_f0_5": 0.9387424658780292,
+          "US_f0_5": 0.9709582820316534,
+          "blocking_recall": 0.9577737902292197,
+          "label_mismatches": 0,
+          "duplicate_candidate_pairs": 0,
+          "candidate_key_hash": "488adbc47fb8182f0105896010062b1cfe7a31e822940f5858577ae11fb73395"
+        },
+        "independent_minus_pipeline": {
+          "macro_f0_5": 0.0,
+          "macro_precision": 0.0,
+          "macro_recall": 0.0,
+          "pair_precision": 0.0,
+          "pair_recall": 0.0,
+          "singleton_accuracy": 0.0,
+          "India_f0_5": 0.0,
+          "US_f0_5": 0.0
+        }
+      },
+      "EXP-005C": {
+        "independent": {
+          "threshold": 0.7,
+          "entities": 50000,
+          "candidate_pairs": 1342144,
+          "true_pairs": 172760,
+          "predicted_pairs": 160347,
+          "true_positives": 158285,
+          "macro_f0_5": 0.959267794671992,
+          "macro_precision": 0.9784625793650793,
+          "macro_recall": 0.9182330952380953,
+          "pair_precision": 0.9871403892807474,
+          "pair_recall": 0.9162132438064367,
+          "singleton_accuracy": 0.9437794704388829,
+          "India_f0_5": 0.940050146876513,
+          "US_f0_5": 0.9719943752599556,
+          "blocking_recall": 0.9577737902292197,
+          "label_mismatches": 0,
+          "duplicate_candidate_pairs": 0,
+          "candidate_key_hash": "488adbc47fb8182f0105896010062b1cfe7a31e822940f5858577ae11fb73395"
+        },
+        "independent_minus_pipeline": {
+          "macro_f0_5": 0.0,
+          "macro_precision": 0.0,
+          "macro_recall": 0.0,
+          "pair_precision": 0.0,
+          "pair_recall": 0.0,
+          "singleton_accuracy": 0.0,
+          "India_f0_5": 0.0,
+          "US_f0_5": 0.0
+        }
+      },
+      "EXP-005D": {
+        "independent": {
+          "threshold": 0.7,
+          "entities": 50000,
+          "candidate_pairs": 1342144,
+          "true_pairs": 172760,
+          "predicted_pairs": 160494,
+          "true_positives": 158529,
+          "macro_f0_5": 0.9602385223276529,
+          "macro_precision": 0.9791481190476191,
+          "macro_recall": 0.9196177301587302,
+          "pair_precision": 0.9877565516467905,
+          "pair_recall": 0.9176256077795786,
+          "singleton_accuracy": 0.9455930359085963,
+          "India_f0_5": 0.9410626733696499,
+          "US_f0_5": 0.9729374223025004,
+          "blocking_recall": 0.9577737902292197,
+          "label_mismatches": 0,
+          "duplicate_candidate_pairs": 0,
+          "candidate_key_hash": "488adbc47fb8182f0105896010062b1cfe7a31e822940f5858577ae11fb73395"
+        },
+        "independent_minus_pipeline": {
+          "macro_f0_5": 0.0,
+          "macro_precision": 0.0,
+          "macro_recall": 0.0,
+          "pair_precision": 0.0,
+          "pair_recall": 0.0,
+          "singleton_accuracy": 0.0,
+          "India_f0_5": 0.0,
+          "US_f0_5": 0.0
+        }
+      },
+      "EXP-005E": {
+        "independent": {
+          "threshold": 0.66,
+          "entities": 50000,
+          "candidate_pairs": 1342144,
+          "true_pairs": 172760,
+          "predicted_pairs": 161457,
+          "true_positives": 159291,
+          "macro_f0_5": 0.9608077540616384,
+          "macro_precision": 0.9784461190476191,
+          "macro_recall": 0.9234596746031747,
+          "pair_precision": 0.9865846634088333,
+          "pair_recall": 0.9220363510071776,
+          "singleton_accuracy": 0.9394269133115706,
+          "India_f0_5": 0.9424370318559155,
+          "US_f0_5": 0.9729734716925558,
+          "blocking_recall": 0.9577737902292197,
+          "label_mismatches": 0,
+          "duplicate_candidate_pairs": 0,
+          "candidate_key_hash": "488adbc47fb8182f0105896010062b1cfe7a31e822940f5858577ae11fb73395"
+        },
+        "independent_minus_pipeline": {
+          "macro_f0_5": 0.0,
+          "macro_precision": 0.0,
+          "macro_recall": 0.0,
+          "pair_precision": 0.0,
+          "pair_recall": 0.0,
+          "singleton_accuracy": 0.0,
+          "India_f0_5": 0.0,
+          "US_f0_5": 0.0
+        }
+      }
+    },
+    "audit_v2": {
+      "EXP-005A": {
+        "independent": {
+          "threshold": 0.68,
+          "entities": 100000,
+          "candidate_pairs": 2684024,
+          "true_pairs": 346328,
+          "predicted_pairs": 320743,
+          "true_positives": 315648,
+          "macro_f0_5": 0.9548686842827623,
+          "macro_precision": 0.9747366702741703,
+          "macro_recall": 0.9133407651515152,
+          "pair_precision": 0.9841150079658793,
+          "pair_recall": 0.9114134577625834,
+          "singleton_accuracy": 0.9208080085806221,
+          "India_f0_5": 0.934206381571308,
+          "US_f0_5": 0.9686694000209023,
+          "blocking_recall": 0.9574998267538287,
+          "label_mismatches": 0,
+          "duplicate_candidate_pairs": 0,
+          "candidate_key_hash": "9862f91a033ce6f6ab65568b9d5fed3d02a3a865e48b6635b74929dffce74391"
+        },
+        "independent_minus_pipeline": {
+          "macro_f0_5": 0.0,
+          "macro_precision": 0.0,
+          "macro_recall": 0.0,
+          "pair_precision": 0.0,
+          "pair_recall": 0.0,
+          "singleton_accuracy": 0.0,
+          "India_f0_5": 0.0,
+          "US_f0_5": 0.0
+        }
+      },
+      "EXP-005E": {
+        "independent": {
+          "threshold": 0.66,
+          "entities": 100000,
+          "candidate_pairs": 2684024,
+          "true_pairs": 346328,
+          "predicted_pairs": 323129,
+          "true_positives": 318922,
+          "macro_f0_5": 0.9607356139098,
+          "macro_precision": 0.9787019361471863,
+          "macro_recall": 0.922744658008658,
+          "pair_precision": 0.9869804319637049,
+          "pair_recall": 0.9208669238409831,
+          "singleton_accuracy": 0.9340364676439041,
+          "India_f0_5": 0.941865648668895,
+          "US_f0_5": 0.9733391958974908,
+          "blocking_recall": 0.9574998267538287,
+          "label_mismatches": 0,
+          "duplicate_candidate_pairs": 0,
+          "candidate_key_hash": "9862f91a033ce6f6ab65568b9d5fed3d02a3a865e48b6635b74929dffce74391"
+        },
+        "independent_minus_pipeline": {
+          "macro_f0_5": 0.0,
+          "macro_precision": 0.0,
+          "macro_recall": 0.0,
+          "pair_precision": 0.0,
+          "pair_recall": 0.0,
+          "singleton_accuracy": 0.0,
+          "India_f0_5": 0.0,
+          "US_f0_5": 0.0
+        }
+      }
+    },
+    "all_discrepancies_exact_zero": true,
+    "legacy_candidate_sets_identical": true,
+    "marginal_macro_f0_5": {
+      "EXP-005A_to_EXP-005B": 0.00272790811196455,
+      "EXP-005B_to_EXP-005C": 0.001144293795942497,
+      "EXP-005C_to_EXP-005D": 0.0009707276556609745,
+      "EXP-005D_to_EXP-005E": 0.0005692317339854869
+    },
+    "audit_full_minus_100k": {
+      "macro_f0_5": 0.00586692962703772,
+      "India_f0_5": 0.007659267097587019,
+      "US_f0_5": 0.004669795876588556
+    },
+    "learning_curve_status": "showing clear diminishing returns, but not saturated",
+    "learning_curve_caveat": "EXP-005C/D/E hit the 6000-round cap, so this is not a clean estimate of the asymptotic data-only curve. No unmeasured full-data score is extrapolated."
+  },
+  "cache": {
+    "historical_reproduction": {
+      "units": {
+        "India_s2_000.parquet": {
+          "historical_rows": 831471,
+          "all_s1_cache_rows": 831471,
+          "columns_compared": 56,
+          "differing_columns": []
+        },
+        "India_s3_000.parquet": {
+          "historical_rows": 836940,
+          "all_s1_cache_rows": 836940,
+          "columns_compared": 56,
+          "differing_columns": []
+        },
+        "US_s2_000.parquet": {
+          "historical_rows": 1182996,
+          "all_s1_cache_rows": 1182996,
+          "columns_compared": 56,
+          "differing_columns": []
+        },
+        "US_s3_000.parquet": {
+          "historical_rows": 1176644,
+          "all_s1_cache_rows": 1176644,
+          "columns_compared": 56,
+          "differing_columns": []
+        }
+      },
+      "rows_compared": 4028051,
+      "identical": true
+    },
+    "signature": {
+      "signatures": {
+        "base": "0e2d73f71daa",
+        "blocking_top_k": "847d66f64d20",
+        "hash_features": "bc8a775bca40",
+        "query_block": "0e2d73f71daa",
+        "shard_docs": "0e2d73f71daa",
+        "CACHE_LAYOUT_VERSION": "9856fdb87c47",
+        "NORMALIZATION_VERSION": "fbc936906625",
+        "BLOCKING_CODE_VERSION": "36b19cda44c2",
+        "FEATURE_VERSION": "1fa59937853c"
+      },
+      "semantic_dependencies_change_signature": true,
+      "performance_only_knobs_excluded": true,
+      "caveat": "Code behavior is represented by manually maintained version constants, not a source-code fingerprint; an incompatible code edit without a version bump could reuse stale rows."
+    },
+    "source_review": {
+      "query_features_independent_of_other_sampled_s1": true,
+      "subset_filter_after_pair_feature_construction": true,
+      "labels_not_used_for_candidates_or_features": true,
+      "labels_attached_after_pair_feature_construction": true
+    }
+  },
+  "experiment_controls": {
+    "samples_nested": true,
+    "same_pair_signature": true,
+    "same_blocking_config": true,
+    "same_feature_names": true,
+    "same_model_family_and_structural_config": true,
+    "same_threshold_procedure": true,
+    "same_manifest": true,
+    "early_stopping_partitions": {
+      "EXP-005A": {
+        "independent": {
+          "sample_s1": 100000,
+          "booster_fit_s1": 89990,
+          "early_stopping_s1": 10010
+        },
+        "reported": {
+          "sample_s1": 100000,
+          "booster_fit_s1": 89990,
+          "early_stopping_s1": 10010
+        },
+        "matches": true
+      },
+      "EXP-005B": {
+        "independent": {
+          "sample_s1": 250000,
+          "booster_fit_s1": 225042,
+          "early_stopping_s1": 24958
+        },
+        "reported": {
+          "sample_s1": 250000,
+          "booster_fit_s1": 225042,
+          "early_stopping_s1": 24958
+        },
+        "matches": true
+      },
+      "EXP-005C": {
+        "independent": {
+          "sample_s1": 500000,
+          "booster_fit_s1": 449651,
+          "early_stopping_s1": 50349
+        },
+        "reported": {
+          "sample_s1": 500000,
+          "booster_fit_s1": 449651,
+          "early_stopping_s1": 50349
+        },
+        "matches": true
+      },
+      "EXP-005D": {
+        "independent": {
+          "sample_s1": 1000000,
+          "booster_fit_s1": 899549,
+          "early_stopping_s1": 100451
+        },
+        "reported": {
+          "sample_s1": 1000000,
+          "booster_fit_s1": 899549,
+          "early_stopping_s1": 100451
+        },
+        "matches": true
+      },
+      "EXP-005E": {
+        "independent": {
+          "sample_s1": 1765458,
+          "booster_fit_s1": 1588551,
+          "early_stopping_s1": 176907
+        },
+        "reported": {
+          "sample_s1": 1765458,
+          "booster_fit_s1": 1588551,
+          "early_stopping_s1": 176907
+        },
+        "matches": true
+      }
+    },
+    "all_early_stopping_counts_match": true,
+    "round_cap": {
+      "EXP-005A": 6000,
+      "EXP-005B": 6000,
+      "EXP-005C": 6000,
+      "EXP-005D": 6000,
+      "EXP-005E": 6000
+    },
+    "hit_round_cap": {
+      "EXP-005A": false,
+      "EXP-005B": false,
+      "EXP-005C": true,
+      "EXP-005D": true,
+      "EXP-005E": true
+    },
+    "confounds_found": [],
+    "timing_caveat": "EXP-005E wall time overlapped GPU jobs; do not use it for clean runtime scaling."
+  },
+  "audit_v2_discipline": {
+    "predeclared_finalists": [
+      "EXP-005A",
+      "EXP-005E"
+    ],
+    "models_with_audit_predictions": [
+      "EXP-005A",
+      "EXP-005E"
+    ],
+    "only_predeclared_finalists_scored": true,
+    "frozen_model_hashes_match": {
+      "EXP-005A": true,
+      "EXP-005E": true
+    },
+    "frozen_thresholds_match": {
+      "EXP-005A": true,
+      "EXP-005E": true
+    },
+    "freeze_commit": "8a319c2",
+    "freeze_commit_precedes_prediction_files": true,
+    "pair_signature": "0e2d73f71daa",
+    "final_gate_reported_touched": false,
+    "finding": "No evidence that FINAL_GATE_V2 was scored or evaluated. Its rows exist in the common all-S1 cache by design; the seal is an API/procedural guard, not an access-control boundary."
+  },
+  "tests": {
+    "command": "python -m unittest discover -s tests -v",
+    "passed": 29,
+    "failed": 0
+  }
+}
