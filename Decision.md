@@ -2257,3 +2257,43 @@ be of the order of +0.002–0.003, not +0.005. It must be measured, not assumed.
 - A `pkill -f` also stopped the XGBoost process.
 - No completed artifact was lost. The neural search was rerun with row-wise memory-
   mapped gathers. At most two full-scale Stage-1 processes run concurrently from now on.
+
+### DEC-036 — Phase-2 Step 4: Address-Poor Specialist Features — REJECT
+
+**Role:** Pipeline
+**Status:** rejected. The code is kept in `src/address_features.py`; the side file is
+`addrq`.
+
+**Audit:** most requested signals already exist in feat-v2 or the neural features:
+- target address missing (`addr_missing_d`);
+- address token counts and lengths for both sides;
+- name-similarity gaps within the S1 group;
+- target-level name margin (`tgt_name_margin`, `tgt_best_name`);
+- the name-only fallback rank/score for short-address targets;
+- the bge-m3 name cosine.
+
+**New features:**
+- **Genuinely new:** name-only REVERSE evidence (reverse name char-3 / name word rank
+  and score from the stored ret-v2a lists).
+- **Explicit additions:** a generic address-poor flag (target address empty or ≤ 2
+  tokens, or S1 address ≤ 2 tokens) and three name-reliance interactions active only
+  when addresses are poor.
+- 8 features in total, no country rule.
+
+**Evidence (250k, LEGACY_DEV_V1, N1 vs N1 + addrq):**
+
+| Segment | S1s | Δ (95% CI) |
+|---|---:|---|
+| Overall | 50,000 | −0.00009 [−0.00046, +0.00027] |
+| Missing-address true matches | 6,351 | +0.00105 [+0.00019, +0.00191] |
+| Short-address (1–2 token) true matches | 9 | 0 |
+| India | 19,920 | −0.00041 [−0.00105, +0.00020] |
+| US | 30,080 | +0.00012 [−0.00028, +0.00053] |
+| Singletons | 2,757 | −0.0058 [−0.0102, −0.0018] |
+
+- The tuned threshold fell to 0.67.
+- The "empty/short target address" error bucket is essentially a missing-address
+  bucket: addresses are either present in full or empty.
+
+**Decision:** REJECT. There is no credible overall gain, and the singleton loss offsets
+the small missing-address gain.

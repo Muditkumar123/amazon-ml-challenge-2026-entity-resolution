@@ -33,7 +33,12 @@ from .conflict_study import paired_bootstrap
 from .experiment import _entity_hash_fraction, evaluate_validation
 from .inference import score_candidates
 from .ladder import _manifest_v2, _per_s1_f, _universe, _vm_gb
-from .pair_cache_v2 import RETRIEVAL_FEATURES, cache_dir
+import os
+
+if os.environ.get("HYB_CACHE", "v2") == "v3":  # ret-v3 cache (DEC-035); results under models/HYB3
+    from .pair_cache_v3 import RETRIEVAL_FEATURES, cache_dir
+else:
+    from .pair_cache_v2 import RETRIEVAL_FEATURES, cache_dir
 from .split import ROLE_LEGACY_DEV, fit_sample_ids, role_ids
 from .train import save_model, train_model
 
@@ -41,7 +46,7 @@ ABLATION_S1 = 250_000
 ROUNDS = 10_000
 THREADS = 32
 META = ["source1_entity_id", "target_id", "source", "label"]
-OUT = "models/HYB"
+OUT = "models/HYB3" if os.environ.get("HYB_CACHE", "v2") == "v3" else "models/HYB"
 COMPETITION_FEATURES = [
     "tgt_cand_count", "tgt_best_sim", "tgt_second_sim", "tgt_sim_margin", "tgt_sim_rank", "tgt_sim_gap",
     "tgt_best_name", "tgt_name_margin", "tgt_name_rank", "tgt_best_addr", "tgt_addr_margin", "tgt_addr_rank",
