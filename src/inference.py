@@ -45,8 +45,30 @@ def select_matches(
     return matches
 
 
-def predict_test(config: PipelineConfig, model_dir: str | Path) -> dict:
+def _distribution(values: np.ndarray) -> dict:
+    if values.size == 0:
+        return {}
+    q = np.percentile(values, [5, 25, 50, 75, 95])
+    return {"mean": float(values.mean()), "p05": float(q[0]), "p25": float(q[1]), "median": float(q[2]),
+            "p75": float(q[3]), "p95": float(q[4]), "max": float(values.max())}
+
+
+def predict_test(
+    config: PipelineConfig,
+    model_dir: str | Path,
+    output_dir: str | Path | None = None,
+    check_ids: bool = False,
+) -> dict:
+    """Full test inference: candidates -> features -> scores -> threshold -> TSVs + validator.
+
+    ``output_dir`` defaults to ``config.paths.output`` (the historical location); pass a
+    versioned directory to keep earlier submissions intact. Models trained on the
+    split-independent all-S1 cache carry ``pair_signature``; older models carry the
+    split-dependent ``candidate_signature``. Either must match the current code/config.
+    """
+
     from .experiment import TEXT_COLUMNS, candidate_signature
+    from .pair_cache import pair_signature
     from .pairs import iter_unit_pairs
     from .preprocessing import load_normalized, preprocess_split
     from .submission import run_validator
@@ -55,10 +77,14 @@ def predict_test(config: PipelineConfig, model_dir: str | Path) -> dict:
     started = time.perf_counter()
     model_dir = Path(model_dir)
     booster, metadata = load_model(model_dir)
-    if metadata["candidate_signature"] != candidate_signature(config):
+    if "pair_signature" in metadata:
+        expected, current = metadata["pair_signature"], pair_signature(config)
+    else:
+        expected, current = metadata["candidate_signature"], candidate_signature(config)
+    if expected != current:
         raise ValueError(
-            "blocking/normalization config differs from the one the model was trained with; "
-            f"model={metadata['candidate_signature']} current={candidate_signature(config)}"
+            "blocking/normalization/feature config differs from the one the model was trained with; "
+            f"model={expected} current={current}"
         )
     features = metadata["feature_names"]
     threshold = metadata["threshold"]
@@ -66,12 +92,15 @@ def predict_test(config: PipelineConfig, model_dir: str | Path) -> dict:
     preprocess_split("test", config.paths, n_jobs=config.n_jobs)
     s1_all = load_normalized("test", 1, config.paths, columns=["entity_id", "country"])
     countries = sorted(s1_all["country"].unique())
-    config.paths.output.mkdir(parents=True, exist_ok=True)
-    matching_path = config.paths.output / "matching_results.tsv"
-    candidate_path = config.paths.output / "candidate_pairs.tsv"
+    output_dir = Path(output_dir) if output_dir is not None else config.paths.output
+    output_dir.mkdir(parents=True, exist_ok=True)
+    matching_path = output_dir / "matching_results.tsv"
+    candidate_path = output_dir / "candidate_pairs.tsv"
 
-    stats = {"countries": {}, "threshold": threshold, "model_dir": str(model_dir)}
+    stats = {"countries": {}, "threshold": threshold, "model_dir": str(model_dir),
+             "model_signature": expected, "output_dir": str(output_dir)}
     written = 0
+    all_counts, all_top = [], []
     with open(matching_path, "w", encoding="utf-8", newline="\n") as match_out, open(
         candidate_path, "w", encoding="utf-8", newline="\n"
     ) as cand_out:
@@ -110,12 +139,26 @@ def predict_test(config: PipelineConfig, model_dir: str | Path) -> dict:
                 cand_out.write(f"{s1_id}\t{','.join(candidates.get(s1_id, ()))}\n")
                 match_out.write(f"{s1_id}\t{','.join(matches.get(s1_id, ()))}\n")
                 written += 1
+
+            order = pd.Index(queries["entity_id"])
+            counts = np.array([len(matches.get(s1_id, ())) for s1_id in queries["entity_id"]], dtype=np.int64)
+            top = pd.Series(scores).groupby(pd.Series(s1_ids)).max().reindex(order).to_numpy(np.float64)
+            has_candidates = ~np.isnan(top)
+            all_counts.append(counts)
+            all_top.append(top[has_candidates])
             stats["countries"][country] = {
                 "s1": n_queries,
                 "candidate_pairs": int(len(targets)),
                 "candidates_per_s1": float(len(targets) / max(n_queries, 1)),
-                "predicted_pairs": int(sum(len(v) for v in matches.values())),
-                "empty_prediction_rate": float(1 - len(matches) / max(n_queries, 1)),
+                "s1_without_candidates": int((~has_candidates).sum()),
+                "predicted_pairs": int(counts.sum()),
+                "empty_predictions": int((counts == 0).sum()),
+                "empty_prediction_rate": float((counts == 0).mean()) if n_queries else 0.0,
+                "matches_per_s1": {"mean": float(counts.mean()), "median": float(np.median(counts)),
+                                   "p95": float(np.percentile(counts, 95)), "max": int(counts.max())},
+                "top_score_per_s1": _distribution(top[has_candidates]),
+                "candidate_score": _distribution(scores.astype(np.float64)),
+                "predicted_pair_score": _distribution(scores[scores >= threshold].astype(np.float64)),
                 "seconds": round(time.perf_counter() - country_started, 1),
             }
             print(f"[predict] {country}: {json.dumps(stats['countries'][country])}", flush=True)
@@ -124,8 +167,19 @@ def predict_test(config: PipelineConfig, model_dir: str | Path) -> dict:
 
     if written != len(s1_all):
         raise ValueError(f"wrote {written} rows but test Source 1 has {len(s1_all)} entities")
+    counts = np.concatenate(all_counts)
     stats["rows"] = written
+    stats["overall"] = {
+        "s1": int(len(counts)),
+        "empty_predictions": int((counts == 0).sum()),
+        "non_empty_predictions": int((counts > 0).sum()),
+        "predicted_pairs": int(counts.sum()),
+        "matches_per_s1": {"mean": float(counts.mean()), "median": float(np.median(counts)),
+                           "p95": float(np.percentile(counts, 95)), "max": int(counts.max())},
+        "top_score_per_s1": _distribution(np.concatenate(all_top)),
+    }
     stats["seconds"] = round(time.perf_counter() - started, 1)
-    stats["validator_exit_code"] = run_validator(config.paths, matching_path, candidate_path)
-    (config.paths.output / "inference_report.json").write_text(json.dumps(stats, indent=2))
+    stats["validator_check_ids"] = check_ids
+    stats["validator_exit_code"] = run_validator(config.paths, matching_path, candidate_path, check_ids=check_ids)
+    (output_dir / "inference_report.json").write_text(json.dumps(stats, indent=2))
     return stats

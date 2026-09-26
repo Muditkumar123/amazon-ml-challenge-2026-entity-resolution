@@ -1379,3 +1379,215 @@ t = 0.66). It is the promotion candidate for the next test submission.
 3. Continue the shootout Tracks C–F per DEC-020.
 4. As a separate one-change experiment, raise the round cap or learning rate at full
    scale.
+
+### AUDIT-004 — Validation V2, All-S1 Cache, and EXP-005 Scale-Ladder Verification
+
+**Role:** Independent validation/audit
+**Status:** complete; protocol and saved metrics verified
+
+**Scope:**
+Independent rebuild of the V2 manifest, all-S1 cache review and historical-row
+comparison, EXP-005A–E experiment-control audit, independent scoring of every saved
+LEGACY_DEV_V1 prediction matrix, and independent scoring of the two frozen AUDIT_V2
+finalists. No production code or model artifact was changed. The future uniqueness
+experiment was not run.
+
+**Validation V2 result:**
+- The saved manifest sha256 is
+  `972d5ca38deb904e6f3e871e42984cb65082baa42ec0a6b34833ceeacb869283` and
+  exactly equals a standalone deterministic rebuild from the checksum-verified V1
+  manifest.
+- Exact role counts: FIT_POOL 1,765,458; LEGACY_DEV_V1 50,000; AUDIT_V2
+  100,000; FINAL_GATE_V2 291,363. All six pairwise overlaps are zero and their
+  union is all 2,206,821 training S1 entities.
+- LEGACY_DEV_V1 is exactly the historical `val_dev`. AUDIT_V2 plus FINAL_GATE_V2
+  is exactly the 391,363 previously untouched validation S1s.
+- `fit_rank` is unique and contiguous. Its first 100,000 S1s are exactly the
+  historical `fit_dev`; 100k, 250k, 500k, 1M, and full FIT samples are truly nested.
+- Country / singleton / mean-match counts:
+
+| Role | India | US | Singletons | Mean true matches |
+|---|---:|---:|---:|---:|
+| FIT_POOL | 706,551 | 1,058,907 | 98,598 | 3.461170 |
+| LEGACY_DEV_V1 | 19,920 | 30,080 | 2,757 | 3.455200 |
+| AUDIT_V2 | 40,045 | 59,955 | 5,594 | 3.463280 |
+| FINAL_GATE_V2 | 116,672 | 174,691 | 16,298 | 3.462097 |
+
+- Source-pattern counts (both / none / S2-only / S3-only): FIT_POOL
+  1,420,839 / 98,598 / 114,423 / 131,598; LEGACY_DEV_V1 40,096 / 2,757 /
+  3,347 / 3,800; AUDIT_V2 80,516 / 5,594 / 6,454 / 7,436;
+  FINAL_GATE_V2 234,596 / 16,298 / 18,805 / 21,664.
+- Exact match-count and stratum distributions are retained in
+  `analysis/validation_v2_exp005_audit.json`. The maximum AUDIT_V2 vs
+  FINAL_GATE_V2 share difference is 0.0841 percentage points (the six-match
+  category); country differs by only 0.00148 pp and source pattern by 0.000744 pp.
+  No imbalance is large enough to affect comparison.
+
+**All-S1 cache result:**
+- Candidate and feature construction for one S1 is independent of which other S1s
+  are selected: TF-IDF is fitted on the fixed target corpus, retrieval is per query,
+  and context features are grouped within that S1's candidates.
+- The cache is constructed for all S1s first; role/sample filtering occurs only in
+  `load_pairs`. Ground-truth ownership is used only to append `label` after
+  `iter_unit_pairs` has returned candidate IDs and feature values.
+- All 4,028,051 historical EXP-003 rows reproduce exactly in the all-S1 cache:
+  pair keys and all 56 compared non-fold columns have zero differences in each of
+  India-S2, India-S3, US-S2, and US-S3.
+- Signature `0e2d73f71daa` changes when blocking semantics, hash dimension,
+  normalization version, cache layout, blocking-code version, or feature version
+  changes. Query-block and corpus-shard sizes correctly do not change it because
+  unit tests establish identical retrieval including ties.
+- Residual control risk: code behavior is represented by manually maintained
+  version constants rather than a source-code fingerprint. Config-level
+  incompatibilities cannot silently mix, but an incompatible source edit without a
+  version bump could reuse stale rows. Enforce version bumps or add a code checksum.
+
+**EXP-005 control result:**
+- Same pair signature, Config A blocking, 52 feat-v1 columns, LightGBM structural
+  hyperparameters, 6,000-round cap, 50-round early stopping, threshold grid, and
+  LEGACY_DEV_V1 population at every rung. No scientific confound was found; only
+  training S1 scale changes meaningfully.
+- Independently reconstructed booster-fit / early-stop S1 counts match every report:
+  A 89,990 / 10,010; B 225,042 / 24,958; C 449,651 / 50,349;
+  D 899,549 / 100,451; E 1,588,551 / 176,907.
+- Saved LEGACY_DEV_V1 metrics independently recomputed from raw ground truth:
+
+| Exp | Train S1 | Macro F0.5 | Macro P | Macro R | Pair P | Pair R | Singleton | India F0.5 | US F0.5 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 005A | 100,000 | 0.955395593 | 0.975050770 | 0.914518786 | 0.983626497 | 0.912798101 | 0.930721799 | 0.934986954 | 0.968910888 |
+| 005B | 250,000 | 0.958123501 | 0.978092214 | 0.915430635 | 0.986940205 | 0.913359574 | 0.940152339 | 0.938742466 | 0.970958282 |
+| 005C | 500,000 | 0.959267795 | 0.978462579 | 0.918233095 | 0.987140389 | 0.916213244 | 0.943779470 | 0.940050147 | 0.971994375 |
+| 005D | 1,000,000 | 0.960238522 | 0.979148119 | 0.919617730 | 0.987756552 | 0.917625608 | 0.945593036 | 0.941062673 | 0.972937422 |
+| 005E | 1,765,458 | 0.960807754 | 0.978446119 | 0.923459675 | 0.986584663 | 0.922036351 | 0.939426913 | 0.942437032 | 0.972973472 |
+
+- Every independent-minus-pipeline discrepancy in the table is exactly 0.0.
+  Candidate labels have zero mismatches and candidate pair keys are identical across
+  all five models.
+
+**Learning curve:**
+- Macro F0.5 gains are +0.002727908 (100k to 250k), +0.001144294 (250k to
+  500k), +0.000970728 (500k to 1M), and +0.000569232 (1M to full).
+- Classification: clear diminishing returns, but not saturated. Every measured step
+  remains positive. EXP-005C/D/E hit the 6,000-round cap, so this is not a pure
+  asymptotic data-only curve and no unmeasured score is extrapolated.
+- EXP-005E timing overlapped GPU work; its score comparison is valid, but its wall
+  time must not be used as a clean scaling benchmark.
+
+**AUDIT_V2 discipline and result:**
+- Commit `8a319c2` froze exactly EXP-005A and EXP-005E, their thresholds, model
+  hashes, pair signature, blocking, and features before either AUDIT prediction file
+  was written. Only those two experiments have AUDIT_V2 predictions.
+- Model hashes remain unchanged and frozen thresholds 0.68 / 0.66 equal metadata.
+  The audit path does not tune thresholds or model parameters.
+- Independent AUDIT_V2 macro F0.5: EXP-005A 0.954868684283; EXP-005E
+  0.960735613910. Full-minus-100k gain is +0.005866929627 overall,
+  +0.007659267098 India, and +0.004669795877 US. Every independently recomputed
+  AUDIT metric differs from the pipeline by exactly 0.0.
+- No retained artifact or inspected code path shows FINAL_GATE_V2 scoring or metric
+  evaluation. Its rows necessarily exist in the common all-S1 feature cache by
+  design. The gate is an API/procedural seal, not an OS access-control boundary.
+
+**Verdict:**
+Validation V2 is correct; the EXP-005 ladder is controlled; EXP-005A-E and frozen
+AUDIT_V2 metrics are independently verified. The measured best scale is full
+FIT_POOL. The best AUDIT_V2 evidence is 0.960735613910 macro F0.5, with the largest
+gain in India. Preserve FINAL_GATE_V2 and do not spend it on model-family screening.
+
+**Evidence:**
+- `analysis/validation_v2_exp005_audit.py`
+- `analysis/validation_v2_exp005_audit.json`
+- `analysis/validation_v2_exp005_audit.md`
+- `models/AUDIT_V2-001/report.json`
+- `artifacts/benchmarks/exp005_ladder.json`
+
+**Recommended next control:**
+Apply the same population/candidate/threshold controls to the ongoing model shootout
+and perform LightGBM-vs-neural disagreement analysis before considering an ensemble.
+Separately, because full-scale LightGBM hit the cap, a one-change capacity experiment
+may raise the round cap; it must not consume FINAL_GATE_V2.
+
+### DEC-022 — EXP-005E Is the Verified Reference; Versioned Test Submissions
+
+**Role:** Pipeline (recording the reviewer decision after AUDIT-004)
+**Status:** accepted
+
+**Context:**
+AUDIT-004 independently reproduced EXP-005E (LEGACY_DEV_V1 0.960807754062,
+AUDIT_V2 0.960735613910; 100k → full AUDIT gain +0.005866929627) with zero metric
+discrepancies. FINAL_GATE_V2 remains untouched.
+
+**Decision:**
+- EXP-005E (full FIT_POOL, LightGBM feat-v1, t = 0.66) is the reference model.
+- Test submissions are written to versioned directories (`output/<EXP-ID>/`) and
+  never overwrite `output/matching_results.tsv` (EXP-003) unless explicitly asked.
+- The EXP-005E submission uses the frozen norm-v1, Config A, feat-v1 and t = 0.66,
+  with no exclusivity, neural features or other changes.
+- Test-output distributions per country, including France, are diagnostics only. The
+  threshold is not changed because France looks different.
+- `inference.predict_test` gained `output_dir`, `check_ids` (validator `--check-ids`)
+  and per-country count/score distributions. It accepts the all-S1 `pair_signature`
+  (EXP-005 family) or the legacy `candidate_signature` (EXP-002/003). Scoring logic is
+  unchanged.
+
+**Next validation step:**
+Validator PASS with `--check-ids`; comparison of test distributions with EXP-003.
+
+### DEC-023 — EXP-005F Capacity-Only Experiment (pre-registered before results)
+
+**Role:** Pipeline
+**Status:** running
+
+**Context:**
+EXP-005C/D/E stopped at the 6,000-round cap (lr 0.05).
+
+**Decision:**
+EXP-005F is identical to EXP-005E (same FIT_POOL entities, candidates, 52 features,
+LightGBM parameters, early-stopping population and patience, threshold protocol and
+evaluation populations). The only change is the round cap, 6,000 → 10,000. A
+logging-only callback now records the last completed round, so STOP_REASON
+(early_stopping / round_cap) is measured rather than inferred. It was verified not to
+change the model string.
+
+**Pre-declared operational rules (written before any EXP-005F result):**
+- **Improvement "positive and credible":** LEGACY_DEV_V1 Δ(005F − 005E) > 0 with the
+  paired S1 bootstrap 95% CI lower bound > 0.
+- **"Materially beyond 6,000":** best_iteration ≥ 7,000.
+- **AUDIT_V2 is read only if:**
+  - (1) the improvement is positive and credible; or
+  - (2) best_iteration ≥ 7,000 and Δ ≥ 0 with pair recall higher and pair precision
+    not lower.
+- **Before an AUDIT_V2 read:** model hash, threshold and config are committed here.
+  AUDIT_V2 is scored for EXP-005F only; the EXP-005E AUDIT_V2 predictions from
+  AUDIT_V2-001 are reused for the paired comparison.
+- **Interpretation:**
+  - **A:** best_iteration < 6,500 and no credible Δ.
+  - **B:** best_iteration ≥ 7,000 and Δ < +0.0003 or CI includes 0.
+  - **C:** best_iteration ≥ 7,000 and Δ ≥ +0.0003 with CI lower bound > 0.
+  - Best iteration in 6,500–6,999 is reported as marginal.
+
+### DEC-024 — TODO / Risk: Code-Version Constants in Cache Signatures
+
+**Role:** Pipeline (from AUDIT-004 and the reviewer instruction)
+**Status:** open TODO; no cache redesign in EXP-005F
+
+**Context:**
+The pair-cache signatures (`pair_cache.pair_signature`, `experiment.candidate_signature`)
+invalidate correctly on configuration changes. However, code behaviour is represented
+only by manually maintained constants: `NORMALIZATION_VERSION` (config.py),
+`BLOCKING_CODE_VERSION` and `FEATURE_VERSION` (experiment.py), and
+`CACHE_LAYOUT_VERSION` (pair_cache.py). A source edit that changes normalization,
+retrieval or feature values without bumping them would silently reuse stale cached
+rows.
+
+**Decision / TODO:**
+1. Any change to `preprocessing.py`, `text_vectors.py`, `blocking.py`, `features.py`
+   or `pairs.py` that can change a value must bump the matching constant in the same
+   commit.
+2. Before the next feature or blocking change (neural features, new channels), add a
+   guard. Options: a source checksum of those modules stored in DONE.json and checked
+   on reuse, or a unit test that recomputes a fixed sample and compares it with the
+   cache.
+3. audit review should check for this on every change touching those files.
+
+**Risks:**
+Until the guard exists, stale-cache reuse is prevented only by review discipline.

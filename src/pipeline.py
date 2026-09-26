@@ -29,6 +29,9 @@ def main() -> int:
 
     pred = sub.add_parser("predict")
     pred.add_argument("--model-dir", required=True)
+    pred.add_argument("--output-dir", default=None, help="versioned output directory (default: output/)")
+    pred.add_argument("--check-ids", action="store_true", help="validator also checks every ID exists")
+    pred.add_argument("--n-jobs", type=int, default=None)
 
     args = parser.parse_args()
     config = PipelineConfig()
@@ -50,7 +53,9 @@ def main() -> int:
     elif args.command == "predict":
         from .inference import predict_test
 
-        predict_test(config, args.model_dir)
+        if args.n_jobs:
+            config.n_jobs = args.n_jobs
+        predict_test(config, args.model_dir, args.output_dir, args.check_ids)
     return 0
 
 

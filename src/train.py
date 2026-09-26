@@ -25,6 +25,7 @@ def train_model(
     valid_y: np.ndarray,
     config: ModelConfig,
     feature_names: list[str] | None = None,
+    record: dict | None = None,
 ) -> lgb.Booster:
     """Gradient-boosted pair classifier with early stopping on an entity-disjoint split.
 
@@ -47,8 +48,19 @@ def train_model(
         callbacks=[
             lgb.early_stopping(config.early_stopping_rounds, verbose=False),
             lgb.log_evaluation(100),
+            *([_recorder(record)] if record is not None else []),
         ],
     )
+
+
+def _recorder(record: dict):
+    """Instrumentation only: remembers the last completed boosting round."""
+
+    def _callback(env) -> None:
+        record["last_iteration"] = env.iteration + 1
+
+    _callback.order = 5  # runs before early stopping (order 30) raises
+    return _callback
 
 
 def save_model(booster: lgb.Booster, model_dir: Path, metadata: dict) -> None:

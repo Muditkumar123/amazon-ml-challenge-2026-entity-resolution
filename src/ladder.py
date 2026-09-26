@@ -99,8 +99,11 @@ def train_point(exp_id: str, train_s1: int | None, rounds: int, threads: int) ->
     rss_loaded = _vm_gb("VmRSS")
 
     train_started = time.perf_counter()
-    booster = train_model(x[~es], y[~es], x[es], y[es], config.model, feature_names=features)
+    record: dict = {}
+    booster = train_model(x[~es], y[~es], x[es], y[es], config.model, feature_names=features, record=record)
     train_seconds = time.perf_counter() - train_started
+    last_iteration = int(record.get("last_iteration", 0))
+    stop_reason = "early_stopping" if last_iteration < rounds else "round_cap"
     training = {
         "train_s1_requested": train_s1,
         "sample_s1": len(fit_ids),
@@ -116,8 +119,9 @@ def train_point(exp_id: str, train_s1: int | None, rounds: int, threads: int) ->
         # rounds run is inferred: early stopping needs `early_stopping_rounds` rounds
         # without improvement, so a best iteration within that window of the cap means
         # training ran to the cap without stopping.
-        "rounds_run": int(min(rounds, booster.best_iteration + config.model.early_stopping_rounds)),
-        "hit_round_cap": bool(booster.best_iteration > rounds - config.model.early_stopping_rounds),
+        "rounds_run": last_iteration,
+        "stop_reason": stop_reason,
+        "hit_round_cap": stop_reason == "round_cap",
         "best_score": {k: dict(v) for k, v in booster.best_score.items()},
         "load_seconds": round(load_seconds, 1),
         "train_seconds": round(train_seconds, 1),
