@@ -226,6 +226,61 @@ def cmd_train(exp_id: str) -> dict:
     return report
 
 
+def cmd_loco(variant: str, source: str) -> dict:
+    """Full-scale LOCO: train + early-stop on FIT_POOL S1s of ``source`` only, tune the threshold
+    on LEGACY_DEV_V1 ``source`` S1s, score LEGACY_DEV_V1 S1s of the other country."""
+
+    from .metrics import evaluate_entity_level
+
+    config = _config()
+    out_dir = config.paths.models / "EXP-007B-FULL-LOCO" / f"{variant}__{source}"
+    if (out_dir / "report.json").exists():
+        raise SystemExit(f"{out_dir} exists; refusing to overwrite")
+    manifest_v2, _ = _manifest_v2(config)
+    country = dict(zip(manifest_v2["source1_entity_id"], manifest_v2["country"]))
+    target = "India" if source == "US" else "US"
+    base = _feature_names(config)
+    features = base if variant == "classical" else [*base, *EMB_COLUMNS.values()]
+    train_ids = {s for s in fit_sample_ids(manifest_v2, None) if country[s] == source}
+    rows = load_pairs_with_embeddings(config, train_ids, ["source1_entity_id", "label", *base])
+    es = _entity_hash_fraction(rows["source1_entity_id"], config.split.seed) < config.model.early_stopping_fraction
+    y = rows["label"].to_numpy(np.int8)
+    x = rows[features].to_numpy(np.float32)
+    del rows
+    gc.collect()
+    record: dict = {}
+    t0 = time.perf_counter()
+    booster = train_model(x[~es], y[~es], x[es], y[es], config.model, feature_names=features, record=record)
+    training = {"train_s1": len(train_ids), "rows": int(len(y)), "best_iteration": int(booster.best_iteration),
+                "rounds_run": int(record.get("last_iteration", 0)), "train_seconds": round(time.perf_counter() - t0, 1)}
+    del x, y
+    gc.collect()
+    legacy_ids = role_ids(manifest_v2, ROLE_LEGACY_DEV)
+    val = load_pairs_with_embeddings(config, legacy_ids, [*META, *base])
+    val["score"] = score_candidates(booster, val, features)
+    universe = _universe(config, legacy_ids)
+    result = {"variant": variant, "source": source, "target": target, "training": training}
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for role, ctry in (("source", source), ("target", target)):
+        u = universe[universe["country"] == ctry].reset_index(drop=True)
+        v = val[val["source1_entity_id"].isin(set(u["source1_entity_id"]))]
+        tuned, _ = evaluate_validation(v, u, config)
+        result[f"{role}_tuned"] = {"threshold": tuned["threshold"], "macro_f0_5": tuned["at_tuned_threshold"]["macro_f0_5"]}
+        if role == "source":
+            threshold = tuned["threshold"]
+        else:
+            s1_index = pd.Index(u["source1_entity_id"]).get_indexer(v["source1_entity_id"])
+            keep = v["score"].to_numpy() >= threshold
+            result["target_at_source_threshold"] = {"threshold": threshold, **evaluate_entity_level(
+                u["n_true"].to_numpy(), s1_index[keep], v["label"].to_numpy().astype(bool)[keep])}
+            v[[*META, "score"]].to_parquet(out_dir / "target_predictions.parquet", index=False)
+    (out_dir / "report.json").write_text(json.dumps(result, indent=2))
+    print(json.dumps({"variant": variant, "source": source,
+                      "target_f0_5_at_source_threshold": result["target_at_source_threshold"]["macro_f0_5"],
+                      "target_f0_5_target_tuned": result["target_tuned"]["macro_f0_5"], **training}), flush=True)
+    return result
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="command", required=True)
@@ -235,11 +290,16 @@ def main() -> int:
     sub.add_parser("features")
     t = sub.add_parser("train")
     t.add_argument("--exp", default="EXP-007B-FULL")
+    lo = sub.add_parser("loco")
+    lo.add_argument("--variant", required=True, choices=["classical", "bge-m3"])
+    lo.add_argument("--source", required=True, choices=["US", "India"])
     args = parser.parse_args()
     if args.command == "embed":
         cmd_embed(args.fields, args.device)
     elif args.command == "features":
         cmd_features()
+    elif args.command == "loco":
+        cmd_loco(args.variant, args.source)
     else:
         cmd_train(args.exp)
     return 0
