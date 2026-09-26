@@ -177,8 +177,11 @@ def unit_candidates(config, unit, queries, corpus, forward):
     return union, fwd_ranks, columns
 
 
-def build(config: PipelineConfig) -> Path:
-    directory = cache_dir(config)
+def build(config: PipelineConfig, unit_fn=None, directory: Path | None = None, retrieval_features=None,
+          signature_value: str | None = None, layout: str = LAYOUT, retrieval_name: str = RETRIEVAL) -> Path:
+    unit_fn = unit_fn or unit_candidates
+    retrieval_features = retrieval_features or RETRIEVAL_FEATURES
+    directory = directory or cache_dir(config)
     done = directory / "DONE.json"
     if done.is_file():
         print(f"[pair_cache_v2] reusing {directory}", flush=True)
@@ -202,7 +205,7 @@ def build(config: PipelineConfig) -> Path:
             unit_started = time.perf_counter()
             corpus = load_normalized("train", source, config.paths, columns=TEXT_COLUMNS, country=country)
             forward = generate_candidates(queries, corpus, config.blocking, config.n_jobs)
-            union, fwd_ranks, retrieval = unit_candidates(config, unit, queries, corpus, forward)
+            union, fwd_ranks, retrieval = unit_fn(config, unit, queries, corpus, forward)
             n_docs = np.int64(len(corpus))
             query_rows = (union // n_docs).astype(np.int64)
             doc_rows = (union % n_docs).astype(np.int64)
@@ -218,7 +221,7 @@ def build(config: PipelineConfig) -> Path:
                 qi, di = query_rows[a:b], doc_rows[a:b]
                 frame = build_pair_features(q_side, d_side, codes, qi, di, forward.vectors,
                                             {n: r[a:b] for n, r in fwd_ranks.items()}, source, config.n_jobs)
-                for name in RETRIEVAL_FEATURES:
+                for name in retrieval_features:
                     frame[name] = retrieval[name][a:b]
                 frame.insert(0, "source1_entity_id", q_ids[qi])
                 frame.insert(1, "target_id", d_ids[di])
@@ -232,17 +235,17 @@ def build(config: PipelineConfig) -> Path:
                 del frame
             units[unit] = {"queries": int(len(queries)), "corpus": int(len(corpus)), "rows": int(unit_rows),
                            "forward_pairs": int(len(forward.query_rows)), "seconds": round(time.perf_counter() - unit_started, 1),
-                           "source_counts": {k: int(retrieval[k].sum()) for k in ("src_forward", "src_reverse", "src_fallback", "src_mapped")}}
+                           "source_counts": {k: int(retrieval[k].astype(np.float64).sum()) for k in retrieval_features if k.startswith("src_")}}
             rows_total += unit_rows
             print(f"[pair_cache_v2] {unit}: {json.dumps(units[unit])}", flush=True)
             del forward, corpus, d_side, codes, retrieval, fwd_ranks
             gc.collect()
         del queries, q_side
         gc.collect()
-    summary = {"signature": signature(config), "layout": LAYOUT, "retrieval": RETRIEVAL, "rows": int(rows_total),
+    summary = {"signature": signature_value or signature(config), "layout": layout, "retrieval": retrieval_name, "rows": int(rows_total),
                "files": files, "disk_bytes": int(sum((directory / f).stat().st_size for f in files)),
                "seconds": round(time.perf_counter() - started, 1), "n_jobs": config.n_jobs, "peak_rss": _peak_rss_gb(),
-               "retrieval_features": RETRIEVAL_FEATURES, "units": units}
+               "retrieval_features": retrieval_features, "units": units}
     done.write_text(json.dumps(summary, indent=2))
     print(json.dumps({k: v for k, v in summary.items() if k not in ("files", "units")}), flush=True)
     return directory
