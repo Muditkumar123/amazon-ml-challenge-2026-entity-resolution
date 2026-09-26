@@ -1,0 +1,77 @@
+{
+  "A": {
+    "t": 0.71,
+    "m": 0.0,
+    "macro_f0_5": 0.9752745746577611,
+    "cross_fitted": 0.9752194871997714,
+    "predicted_pairs": 164986,
+    "tp": 163834,
+    "pair_precision": 0.9930175893712194,
+    "pair_recall": 0.9483329474415374,
+    "singleton_accuracy": 0.9756982227058397,
+    "collision_targets_all_train": 82
+  },
+  "B": {
+    "t": 0.71,
+    "m": 0.0,
+    "macro_f0_5": 0.9752768905200033,
+    "cross_fitted": 0.9750530619922031,
+    "predicted_pairs": 164981,
+    "tp": 163831,
+    "pair_precision": 0.9930295003667089,
+    "pair_recall": 0.9483155823107201,
+    "singleton_accuracy": 0.9756982227058397,
+    "vs_A_delta": 2.315862242332836e-06,
+    "vs_A_ci95": [
+      -1.1997863247863243e-05,
+      1.924657042304102e-05
+    ],
+    "removed_vs_A": 5,
+    "removed_true": 3,
+    "removed_false": 2,
+    "added_vs_A": 0,
+    "collision_targets_all_train": 0
+  },
+  "C": {
+    "t": 0.71,
+    "m": 0.05,
+    "macro_f0_5": 0.9752872945604073,
+    "cross_fitted": 0.975063705267057,
+    "predicted_pairs": 164978,
+    "tp": 163830,
+    "pair_precision": 0.9930414964419498,
+    "pair_recall": 0.948309793933781,
+    "singleton_accuracy": 0.9756982227058397,
+    "vs_A_delta": 1.2719902646373238e-05,
+    "vs_A_ci95": [
+      -1.098400496562261e-05,
+      4.687782805429865e-05
+    ],
+    "removed_vs_A": 8,
+    "removed_true": 4,
+    "removed_false": 4,
+    "added_vs_A": 0,
+    "collision_targets_all_train": 0
+  },
+  "D": {
+    "t": 0.63,
+    "m": 0.5,
+    "macro_f0_5": 0.9753480039034995,
+    "cross_fitted": 0.9751924805489215,
+    "predicted_pairs": 165732,
+    "tp": 164353,
+    "pair_precision": 0.9916793377259672,
+    "pair_recall": 0.9513371150729335,
+    "singleton_accuracy": 0.9735219441421835,
+    "vs_A_delta": 7.34292457383773e-05,
+    "vs_A_ci95": [
+      -0.00018746014653454613,
+      0.00033437843802446894
+    ],
+    "removed_vs_A": 63,
+    "removed_true": 42,
+    "removed_false": 21,
+    "added_vs_A": 809,
+    "collision_targets_all_train": 0
+  }
+}

@@ -65,12 +65,27 @@ def base_features(config: PipelineConfig) -> list[str]:
     return [c for c in names if c not in META and c not in RETRIEVAL_FEATURES]
 
 
+NEURAL_SIDES = {"bge_name": "emb_name_cos", "bge_addr": "emb_addr_cos", "bge_comb": "emb_comb_cos"}
+
+
 def feature_set(config: PipelineConfig, groups: list[str]) -> list[str]:
     features = []
     for group in groups:
         features += {"base": base_features(config), "retrieval": RETRIEVAL_FEATURES,
-                     "competition": COMPETITION_FEATURES}[group]
+                     "competition": COMPETITION_FEATURES, "neural": list(NEURAL_SIDES.values())}[group]
     return features
+
+
+def sides_for(groups: list[str]) -> list[str]:
+    sides = []
+    if "competition" in groups:
+        sides.append("competition")
+    if "neural" in groups:
+        sides += list(NEURAL_SIDES)
+    return sides
+
+
+SIDE_FEATURES = set(COMPETITION_FEATURES) | set(NEURAL_SIDES.values())
 
 
 def side_dir(config: PipelineConfig, name: str) -> Path:
@@ -179,8 +194,8 @@ def train_eval(exp: str, groups: list[str], train_s1: int = ABLATION_S1, hard_ne
         raise SystemExit(f"{out_dir} exists; refusing to overwrite")
     manifest, manifest_sha = _manifest_v2(config)
     features = feature_set(config, groups)
-    sides = ["competition"] if "competition" in groups else []
-    stored = [f for f in features if f not in COMPETITION_FEATURES]
+    sides = sides_for(groups)
+    stored = [f for f in features if f not in SIDE_FEATURES]
     fit_ids = fit_sample_ids(manifest, train_s1)
     started = time.perf_counter()
     rows = load(config, fit_ids, ["source1_entity_id", "label", *stored], sides)
@@ -227,6 +242,57 @@ def train_eval(exp: str, groups: list[str], train_s1: int = ABLATION_S1, hard_ne
     return report
 
 
+def loco(exp: str, groups: list[str], source: str, train_s1: int = ABLATION_S1) -> dict:
+    """Train + early-stop on the ``source`` country's S1s of the ablation sample, tune the
+    threshold on LEGACY_DEV_V1 ``source`` S1s, score LEGACY_DEV_V1 S1s of the other country."""
+
+    from .metrics import evaluate_entity_level
+
+    config = _config()
+    out_dir = ROOT / OUT / "LOCO" / f"{exp}__{source}"
+    if (out_dir / "report.json").exists():
+        raise SystemExit(f"{out_dir} exists; refusing to overwrite")
+    manifest, _ = _manifest_v2(config)
+    country = dict(zip(manifest["source1_entity_id"], manifest["country"]))
+    target = "India" if source == "US" else "US"
+    features = feature_set(config, groups)
+    sides = sides_for(groups)
+    stored = [f for f in features if f not in SIDE_FEATURES]
+    train_ids = {s for s in fit_sample_ids(manifest, train_s1) if country[s] == source}
+    rows = load(config, train_ids, ["source1_entity_id", "label", *stored], sides)
+    es = _entity_hash_fraction(rows["source1_entity_id"], config.split.seed) < config.model.early_stopping_fraction
+    x = rows[features].to_numpy(np.float32)
+    y = rows["label"].to_numpy(np.int8)
+    del rows
+    gc.collect()
+    booster = train_model(x[~es], y[~es], x[es], y[es], config.model, feature_names=features, record={})
+    del x, y
+    legacy = role_ids(manifest, ROLE_LEGACY_DEV)
+    val = load(config, legacy, [*META, *stored], sides)
+    val["score"] = score_candidates(booster, val, features)
+    universe = _universe(config, legacy)
+    result = {"exp": exp, "groups": groups, "source": source, "target": target,
+              "train_s1": len(train_ids), "best_iteration": int(booster.best_iteration)}
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for role, ctry in (("source", source), ("target", target)):
+        u = universe[universe["country"] == ctry].reset_index(drop=True)
+        v = val[val["source1_entity_id"].isin(set(u["source1_entity_id"]))]
+        tuned, _ = evaluate_validation(v, u, config)
+        result[f"{role}_tuned"] = {"threshold": tuned["threshold"], "macro_f0_5": tuned["at_tuned_threshold"]["macro_f0_5"]}
+        if role == "source":
+            threshold = tuned["threshold"]
+        else:
+            s1_index = pd.Index(u["source1_entity_id"]).get_indexer(v["source1_entity_id"])
+            keep = v["score"].to_numpy() >= threshold
+            result["target_at_source_threshold"] = {"threshold": threshold, **evaluate_entity_level(
+                u["n_true"].to_numpy(), s1_index[keep], v["label"].to_numpy().astype(bool)[keep])}
+            v[[*META, "score"]].to_parquet(out_dir / "target_predictions.parquet", index=False)
+    (out_dir / "report.json").write_text(json.dumps(result, indent=2))
+    print(json.dumps({"exp": exp, "source": source, "transfer_f0_5": result["target_at_source_threshold"]["macro_f0_5"],
+                      "target_tuned_f0_5": result["target_tuned"]["macro_f0_5"]}), flush=True)
+    return result
+
+
 def _load_pred(path_dir: Path) -> tuple[pd.DataFrame, float]:
     report = json.loads((path_dir / "report.json").read_text())
     return pd.read_parquet(path_dir / "legacy_dev_predictions.parquet"), report["validation"]["threshold"]
@@ -266,15 +332,21 @@ def main() -> int:
     sub.add_parser("competition")
     t = sub.add_parser("train")
     t.add_argument("--exp", required=True)
-    t.add_argument("--features", nargs="+", required=True, choices=["base", "retrieval", "competition"])
+    t.add_argument("--features", nargs="+", required=True, choices=["base", "retrieval", "competition", "neural"])
     t.add_argument("--train-s1", type=int, default=ABLATION_S1)
     t.add_argument("--hard-neg-weight", type=float, default=1.0)
+    lo = sub.add_parser("loco")
+    lo.add_argument("--exp", required=True)
+    lo.add_argument("--features", nargs="+", required=True, choices=["base", "retrieval", "competition", "neural"])
+    lo.add_argument("--source", required=True, choices=["US", "India"])
     c = sub.add_parser("compare")
     c.add_argument("--control", required=True)
     c.add_argument("--treatment", required=True)
     args = parser.parse_args()
     if args.command == "competition":
         build_competition(_config())
+    elif args.command == "loco":
+        loco(args.exp, args.features, args.source)
     elif args.command == "train":
         train_eval(args.exp, args.features, args.train_s1, args.hard_neg_weight)
     else:

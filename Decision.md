@@ -93,6 +93,9 @@ now under git (baseline commit `d4f87ca` = migrated EXP-003 state).
 | HYB-C1B | 2026-09-26 | Pipeline | EXP-C1: R4b + 14 target-competition features (per target over ALL train S1 candidates: count, best/second similarity, margin, rank, gap, name/address best/margin/rank, high-similarity competitors, ambiguity; label-free) | ablation scale: 250k nested FIT S1, LEGACY_DEV_V1 (threshold tuned there), EXP-005F LightGBM params, 10k cap, 32 threads; ret-v2 cache bef744a47c83 (88.0M pairs); competition features transductive over all 2.2M train S1 | 0.98362 | pair 0.9921 / macro 0.9865 | pair 0.9437 / macro 0.9440 | **0.97332** @ t=0.70 (cross-fitted 0.97323); singleton 0.9587; India 0.9651 / US 0.9788 | train 843 s; 15.9 GB | Δ vs R4b **+0.00209** [+0.00161, +0.00259]; India +0.0037 / US +0.0010; singleton −0.0054 (lower threshold). Top gain feature: tgt_sim_rank. KEEP |
 | HYB-D1w2 | 2026-09-26 | Pipeline | EXP-D1: hard negatives (label-0 pairs where the S1 is the target's most similar or reverse top-1, name token-set ≥ 90, or address cosine ≥ 0.9; label-free definition) weighted ×2 in training | ablation scale (250k FIT, LEGACY_DEV_V1), feat-v2 (81), ret-v2; identical to C1B except training weights | 0.98362 | pair 0.9924 / — | pair 0.9433 / — | 0.97357 @ t=0.61; singleton 0.9605; India 0.9654 / US 0.9790 | train ≈15 min | Δ vs C1B +0.00025 [95% CI −0.00007, +0.00057] (n.s.). FP rate on predicted ambiguous-target pairs 6.44% vs 6.55%. REJECT |
 | HYB-D1w4 | 2026-09-26 | Pipeline | EXP-D1 with hard negatives weighted ×4 | ablation scale (250k FIT, LEGACY_DEV_V1), feat-v2 (81), ret-v2; identical to C1B except training weights | 0.98362 | pair 0.9922 / — | pair 0.9434 / — | 0.97347 @ t=0.50; singleton 0.9608; India 0.9654 / US 0.9788 | train ≈15 min | Δ vs C1B +0.00015 [−0.00020, +0.00051] (n.s.). FP rate on ambiguous-target pairs 7.47%. REJECT |
+| HYB-S1-XGB | 2026-09-26 | Pipeline | Stage-1 GPU XGBoost on feat-v2 (EXP-006B params, 10k cap) trained on the 250k sample | ablation scale (250k FIT, 3 S1 folds), LEGACY_DEV_V1; ret-v2, feat-v2 (81); every pair out-of-sample scored (OOF for the sample, full-sample model otherwise) | 0.98362 | pair 0.9921 / macro 0.9866 | pair 0.9442 / macro 0.9446 | 0.97353 @ t=0.70; singleton 0.9576; India 0.9657 / US 0.9787 | fit ≈100 s/fold on 1 A100 | vs Stage-1 LightGBM (C1B) +0.00021 [95% CI −0.00012, +0.00053] (n.s.); score correlation 0.9994; LGB-only-correct 529 / XGB-only-correct 617 pairs. Stage-1 mean: +0.00029 [+0.00007, +0.00052] |
+| HYB-STACK2 | 2026-09-26 | Pipeline | Stage-2 LightGBM: feat-v2 + 29 Stage-2 features (p_lgb/p_xgb and their agreement; target best/second/margin/rank; S1 best/second/margin/counts; sibling max/mean; confident-source diversity), trained only on OOF rows, cross-fitted | ablation scale (250k FIT, 3 S1 folds), LEGACY_DEV_V1; ret-v2, feat-v2 (81); every pair out-of-sample scored (OOF for the sample, full-sample model otherwise) | 0.98362 | pair **0.9930** / macro 0.9868 | pair **0.9483** / macro 0.9492 | **0.97527** @ t=0.71 (cross-fitted 0.97522); singleton **0.9757**; India 0.9683 / US 0.9799 | 4 Stage-2 fits ≈110 s each (best iteration ≈400–530) | vs Stage-1 LGB **+0.00195** [+0.00148, +0.00244]; India +0.0033 / US +0.0011; singleton +0.0171. vs Stage-1 mean +0.00166 [+0.00119, +0.00214]. Stage-2-only-correct 1,545 pairs (353 FP + 1,192 FN fixed) vs Stage-1-only-correct 597. KEEP |
+| HYB-ASSIGN | 2026-09-26 | Pipeline | Global target assignment on Stage-2 scores, full-population competition: A independent, B winner-takes-all, C margin-gated, D confidence + margin | ablation scale (250k FIT, 3 S1 folds), LEGACY_DEV_V1; ret-v2, feat-v2 (81); every pair out-of-sample scored (OOF for the sample, full-sample model otherwise); t and m tuned on LEGACY_DEV_V1 (cross-fitted reported) | — | A pair 0.99302 | A pair 0.94833 | A 0.97527 (cross-fitted 0.97522); B 0.97528 (0.97505); C 0.97529 @ m=0.05 (0.97506); D 0.97535 @ t=0.63, m=0.5 (0.97519) | 3.5 min | vs A: B +0.00000, C +0.00001, D +0.00007 [−0.00019, +0.00033] (all n.s.). Under A only **82 targets** across all 88M train pairs are claimed by >1 S1, so Stage-2 already resolves ownership. REJECT as a separate component |
 
 ## Decision History
 
@@ -1827,6 +1830,7 @@ whenever a component version changes.
 | 2026-09-26 (start) | ret-v1 = forward Config A, blk-v2 (26.8 cands/S1, recall 0.9578) | norm-v1 | feat-v1 (52) | LightGBM EXP-005F (full FIT, 10k rounds, t=0.71) | none | independent pair threshold (DEC-012) | bge-m3 cosines computed for all train pairs (DEC-027); not in the pipeline |
 | 2026-09-26 (R1–R3) | **ret-v2** = Config A ∪ reverse c3a/name⊕addr @1 (cap 10/S1) ∪ fallback name-char3 @5 ∪ mapped c3a @5 (recall 0.98353, 39.8 cands/S1) — retrieval-level KEEP, model-level check pending | norm-v1 + **tmap-v1** (1,282 FIT-learned Indic→Latin token maps; used for the mapped channel) | feat-v1 | EXP-005F | none | DEC-012 | as above |
 | 2026-09-26 (R4, C1) | ret-v2 **KEEP at model level** (R4b +0.0131) | norm-v1 + tmap-v1 | **feat-v2** = feat-v1 (52) + retrieval (15) + target competition (14) = 81 | LightGBM (ablation 250k: HYB-C1B 0.97332) | none | DEC-012 | as above |
+| 2026-09-26 (D1, stacking, assignment) | ret-v2 | norm-v1 + tmap-v1 | feat-v2 (81); D1 hard-negative weighting REJECT | LightGBM + GPU XGBoost (3-fold OOF) | **stack-v1** = Stage-2 LightGBM on feat-v2 + 29 OOF collective features (ablation 0.97527) | independent threshold (global assignment rules B/C/D REJECT: no gain) | bge-m3 side features being built for ret-v2 |
 
 ### DEC-028 — Hybrid Ensemble Phase: Protocol, Ablation Scale and Idea Provenance
 
@@ -2051,3 +2055,49 @@ XGBoost and 3-fold OOF.
     pair has an out-of-sample Stage-2 score for Phase 8.
 - **Evaluation:** Stage-1 LightGBM (C1B), Stage-1 XGBoost, the Stage-1 mean and Stage-2
   on LEGACY_DEV_V1, with a paired bootstrap and pair-level disagreement.
+
+### DEC-032 — Phases 4–8 Results: Stage-1 Ensemble, OOF Stacking KEEP; Global Assignment REJECT
+
+**Role:** Pipeline
+**Status:** accepted at ablation scale.
+
+**Evidence (LEGACY_DEV_V1, 250k ablation scale; `models/HYB/STACK/evaluation.json`,
+`assignment_p_stage2.json`):**
+
+| Stage | Model | Macro F0.5 |
+|---|---|---:|
+| Stage-1 | LightGBM (C1B) | 0.97332 |
+| Stage-1 | XGBoost | 0.97353 |
+| Stage-1 | Mean of LightGBM and XGBoost | 0.97361 |
+| Stage-2 | Stacked LightGBM | **0.97527** |
+
+- **Stage-2 vs Stage-1 LightGBM:** +0.00195 [+0.00148, +0.00244].
+- **XGBoost vs LightGBM:** almost no complementarity. Score correlation is 0.9994, and
+  the gain is +0.0002, not significant.
+- **What Stage-2 fixes:** mostly singletons (+0.0171) and missed true matches (1,192
+  false negatives recovered vs 353 false positives removed). The OOF target- and
+  S1-level probability features let it trust a candidate that is clearly its
+  target's best owner.
+- **Global assignment:**
+  - With the Stage-2 score, collisions all but vanish without any post-processing: 82
+    colliding targets across 88M train pairs at t = 0.71. The earlier EXP-003 test
+    predictions had 37,654 colliding targets.
+  - Winner-takes-all, margin-gated and confidence+margin rules change macro F0.5 by
+    ≤ +0.00007, CI including 0.
+
+**Decision:**
+- Stage-1 LightGBM + XGBoost with 3-fold OOF → Stage-2 LightGBM: **KEEP**
+  (STACKING_VERSION stack-v1).
+- Global assignment as a separate decoder: **REJECT**. GLOBAL_DECODER_VERSION stays
+  the independent threshold; the one-to-one structure is captured inside Stage-2.
+- The planned 3-fold OOF exclusivity study (DEC-019 step 5) is superseded. Rules B, C
+  and D were evaluated with fully out-of-sample scores for every competing S1 and
+  showed no benefit.
+
+**Risks / assumptions:**
+- Stage-2 is trained on OOF Stage-1 scores from models that saw 2/3 of the sample, but
+  applied (for non-sample S1s, as at test) to full-sample Stage-1 scores, which are
+  slightly sharper. This is standard stacking practice; the LEGACY evaluation already
+  reflects it.
+- Full-FIT scale is not yet run. The test-time pipeline needs ret-v2 searches, the
+  pair cache, competition features and both stages on test data.

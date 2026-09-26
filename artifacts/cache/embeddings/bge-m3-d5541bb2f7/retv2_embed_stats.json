@@ -1,0 +1,20 @@
+{
+  "name": {
+    "requested": 10266139,
+    "cached_before": 12114656,
+    "encoded": 358304,
+    "seconds": 57.4
+  },
+  "addr": {
+    "requested": 10266139,
+    "cached_before": 12114656,
+    "encoded": 358304,
+    "seconds": 68.5
+  },
+  "combined": {
+    "requested": 10266139,
+    "cached_before": 12114656,
+    "encoded": 358304,
+    "seconds": 93.0
+  }
+}
