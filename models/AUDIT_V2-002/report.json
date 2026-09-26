@@ -1,0 +1,57 @@
+{
+  "population": "AUDIT_V2",
+  "audit_s1": 100000,
+  "candidate_pairs": 2684024,
+  "manifest_v2_sha256": "972d5ca38deb904e6f3e871e42984cb65082baa42ec0a6b34833ceeacb869283",
+  "pair_signature": "0e2d73f71daa",
+  "models": {
+    "EXP-005F": {
+      "model_dir": "models/EXP-005F",
+      "frozen_threshold": 0.71,
+      "model_sha256": "103e8f924fe1494386bb5740538af4a9f586e3ae3797114acc42824be67c5fc2",
+      "model_unchanged_during_audit": true,
+      "metrics": {
+        "entities": 100000,
+        "macro_f0_5": 0.961464668889155,
+        "macro_precision": 0.9805464047619047,
+        "macro_recall": 0.9202606381673881,
+        "pair_precision": 0.9891498877950244,
+        "pair_recall": 0.917630107874616,
+        "singleton_entities": 5594,
+        "singleton_accuracy": 0.9433321415802646,
+        "non_singleton_f0_5": 0.9625391065071659,
+        "empty_prediction_rate": 0.06059,
+        "predicted_pairs": 321287
+      },
+      "macro_f0_5_by_country": {
+        "India": 0.9431019849952544,
+        "US": 0.9737294287345599
+      },
+      "score_seconds": 46.4
+    }
+  },
+  "paired_comparisons": {},
+  "final_gate_touched": false,
+  "paired_vs_EXP-005E": {
+    "delta": 0.0007290549793553479,
+    "bootstrap": {
+      "reps": 10000,
+      "seed": 2063,
+      "mean": 0.000729062005533697,
+      "std": 0.00011445632981762761,
+      "ci95": [
+        0.0005055388358727819,
+        0.0009499542459424122
+      ],
+      "p_delta_le_0": 0.0
+    },
+    "by_country": {
+      "India": 0.0012363363263594234,
+      "US": 0.0003902328370689966
+    },
+    "improved": 887,
+    "worsened": 1281,
+    "EXP-005E_audit_f0_5": 0.9607356139098,
+    "EXP-005F_audit_f0_5": 0.961464668889155
+  }
+}
