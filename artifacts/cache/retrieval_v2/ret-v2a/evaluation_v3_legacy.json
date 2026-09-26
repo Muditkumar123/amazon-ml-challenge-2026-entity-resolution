@@ -1,0 +1,408 @@
+{
+  "legacy_true_pairs": 172760,
+  "retv2_misses": 2829,
+  "segment_true_pairs": {
+    "India": 68736,
+    "US": 104024,
+    "indic_latin": 12405,
+    "addr_missing": 7585,
+    "addr_short_1_2": 10
+  },
+  "rows": {
+    "ret-v2 (cache)": {
+      "recall": 0.9836246816392683,
+      "candidates_per_s1": 39.88546,
+      "added_per_s1": 0.0,
+      "p95": 51.0,
+      "max": 67,
+      "missed": 2829,
+      "recovered_of_retv2_misses": 0,
+      "recall_India": 0.9710922951582868,
+      "recall_US": 0.9919057140659848,
+      "recall_indic_latin": 0.9300282144296654,
+      "recall_addr_missing": 0.8950560316413975,
+      "recall_addr_short_1_2": 0.9
+    },
+    "+name@1": {
+      "recall": 0.9854480203750868,
+      "candidates_per_s1": 41.7375,
+      "added_per_s1": 1.85204,
+      "p95": 54.0,
+      "max": 1476,
+      "missed": 2514,
+      "recovered_of_retv2_misses": 315,
+      "recall_India": 0.9744384310986964,
+      "recall_US": 0.9927228331923402,
+      "recall_indic_latin": 0.9351874244256349,
+      "recall_addr_missing": 0.9103493737640079,
+      "recall_addr_short_1_2": 0.9
+    },
+    "+comb@1": {
+      "recall": 0.9892509840240796,
+      "candidates_per_s1": 40.26014,
+      "added_per_s1": 0.37468,
+      "p95": 52.0,
+      "max": 99,
+      "missed": 1857,
+      "recovered_of_retv2_misses": 972,
+      "recall_India": 0.9827746741154563,
+      "recall_US": 0.9935303391525032,
+      "recall_indic_latin": 0.9651753325272068,
+      "recall_addr_missing": 0.9012524719841793,
+      "recall_addr_short_1_2": 0.9
+    },
+    "+name@1+comb@1": {
+      "recall": 0.9899571660106506,
+      "candidates_per_s1": 42.09706,
+      "added_per_s1": 2.2116,
+      "p95": 54.0,
+      "max": 1476,
+      "missed": 1735,
+      "recovered_of_retv2_misses": 1094,
+      "recall_India": 0.9837785148975792,
+      "recall_US": 0.9940398369607014,
+      "recall_indic_latin": 0.9662232970576381,
+      "recall_addr_missing": 0.9124588002636783,
+      "recall_addr_short_1_2": 0.9
+    },
+    "+name@3": {
+      "recall": 0.9867214633016902,
+      "candidates_per_s1": 49.1276,
+      "added_per_s1": 9.24214,
+      "p95": 73.0,
+      "max": 3553,
+      "missed": 2294,
+      "recovered_of_retv2_misses": 535,
+      "recall_India": 0.9767952746741154,
+      "recall_US": 0.9932803968315004,
+      "recall_indic_latin": 0.9405884723901653,
+      "recall_addr_missing": 0.9202373104812129,
+      "recall_addr_short_1_2": 0.9
+    },
+    "+comb@3": {
+      "recall": 0.9909759203519333,
+      "candidates_per_s1": 48.26486,
+      "added_per_s1": 8.3794,
+      "p95": 72.0,
+      "max": 386,
+      "missed": 1559,
+      "recovered_of_retv2_misses": 1270,
+      "recall_India": 0.9863244878957169,
+      "recall_US": 0.9940494501268938,
+      "recall_indic_latin": 0.9764611043933897,
+      "recall_addr_missing": 0.9073170731707317,
+      "recall_addr_short_1_2": 1.0
+    },
+    "+name@3+comb@3": {
+      "recall": 0.9919830979393378,
+      "candidates_per_s1": 57.11044,
+      "added_per_s1": 17.22498,
+      "p95": 95.0,
+      "max": 3553,
+      "missed": 1385,
+      "recovered_of_retv2_misses": 1444,
+      "recall_India": 0.9876629422718808,
+      "recall_US": 0.994837729754672,
+      "recall_indic_latin": 0.9787988714228134,
+      "recall_addr_missing": 0.922874093605801,
+      "recall_addr_short_1_2": 1.0
+    },
+    "+name@5": {
+      "recall": 0.9877054873813382,
+      "candidates_per_s1": 57.61974,
+      "added_per_s1": 17.73428,
+      "p95": 100.0,
+      "max": 5111,
+      "missed": 2124,
+      "recovered_of_retv2_misses": 705,
+      "recall_India": 0.9786574720670391,
+      "recall_US": 0.9936841498115819,
+      "recall_indic_latin": 0.9463119709794438,
+      "recall_addr_missing": 0.9264337508239947,
+      "recall_addr_short_1_2": 0.9
+    },
+    "+comb@5": {
+      "recall": 0.9918036582542256,
+      "candidates_per_s1": 56.83798,
+      "added_per_s1": 16.95252,
+      "p95": 100.0,
+      "max": 705,
+      "missed": 1416,
+      "recovered_of_retv2_misses": 1413,
+      "recall_India": 0.9879102653631285,
+      "recall_US": 0.994376297777436,
+      "recall_indic_latin": 0.9802498992341797,
+      "recall_addr_missing": 0.9108767303889255,
+      "recall_addr_short_1_2": 1.0
+    },
+    "+name@5+comb@5": {
+      "recall": 0.9929497568881686,
+      "candidates_per_s1": 73.5512,
+      "added_per_s1": 33.66574,
+      "p95": 142.0,
+      "max": 5112,
+      "missed": 1218,
+      "recovered_of_retv2_misses": 1611,
+      "recall_India": 0.9893942039106145,
+      "recall_US": 0.995299161731908,
+      "recall_indic_latin": 0.9828295042321644,
+      "recall_addr_missing": 0.9293342122610415,
+      "recall_addr_short_1_2": 1.0
+    },
+    "+name@8": {
+      "recall": 0.9885737439222042,
+      "candidates_per_s1": 70.97024,
+      "added_per_s1": 31.08478,
+      "p95": 144.0,
+      "max": 7025,
+      "missed": 1974,
+      "recovered_of_retv2_misses": 855,
+      "recall_India": 0.9804469273743017,
+      "recall_US": 0.9939437052987772,
+      "recall_indic_latin": 0.951229343006852,
+      "recall_addr_missing": 0.9313117996044825,
+      "recall_addr_short_1_2": 0.9
+    },
+    "+comb@8": {
+      "recall": 0.9925503588793703,
+      "candidates_per_s1": 69.99994,
+      "added_per_s1": 30.11448,
+      "p95": 142.0,
+      "max": 1223,
+      "missed": 1287,
+      "recovered_of_retv2_misses": 1542,
+      "recall_India": 0.9893651070763501,
+      "recall_US": 0.994655079597016,
+      "recall_indic_latin": 0.9846835953244659,
+      "recall_addr_missing": 0.9145682267633487,
+      "recall_addr_short_1_2": 1.0
+    },
+    "+name@8+comb@8": {
+      "recall": 0.9937485529057652,
+      "candidates_per_s1": 98.93196,
+      "added_per_s1": 59.0465,
+      "p95": 215.0,
+      "max": 7029,
+      "missed": 1080,
+      "recovered_of_retv2_misses": 1749,
+      "recall_India": 0.9909217877094972,
+      "recall_US": 0.9956163962162577,
+      "recall_indic_latin": 0.9872632003224506,
+      "recall_addr_missing": 0.9348714568226764,
+      "recall_addr_short_1_2": 1.0
+    },
+    "+comb@2": {
+      "recall": 0.9903681407733271,
+      "candidates_per_s1": 44.12614,
+      "added_per_s1": 4.24068,
+      "p95": 60.0,
+      "max": 241,
+      "missed": 1664,
+      "recovered_of_retv2_misses": 1165,
+      "recall_India": 0.9851024208566108,
+      "recall_US": 0.993847573636853,
+      "recall_indic_latin": 0.9721886336154776,
+      "recall_addr_missing": 0.9054713249835201,
+      "recall_addr_short_1_2": 0.9
+    },
+    "+comb@3 cap30": {
+      "recall": 0.9908369993053948,
+      "candidates_per_s1": 46.86242,
+      "added_per_s1": 6.97696,
+      "p95": 66.0,
+      "max": 90,
+      "missed": 1583,
+      "recovered_of_retv2_misses": 1246,
+      "recall_India": 0.9860480679702048,
+      "recall_US": 0.9940013842959317,
+      "recall_indic_latin": 0.9758968158000806,
+      "recall_addr_missing": 0.9062623599208965,
+      "recall_addr_short_1_2": 1.0
+    },
+    "+comb@3 cap50": {
+      "recall": 0.9909238249594814,
+      "candidates_per_s1": 47.6957,
+      "added_per_s1": 7.81024,
+      "p95": 72.0,
+      "max": 110,
+      "missed": 1568,
+      "recovered_of_retv2_misses": 1261,
+      "recall_India": 0.9862371973929237,
+      "recall_US": 0.9940206106283166,
+      "recall_indic_latin": 0.9763804917372028,
+      "recall_addr_missing": 0.9069215557020435,
+      "recall_addr_short_1_2": 1.0
+    },
+    "+comb@2+name@1cap3": {
+      "recall": 0.9905591572123177,
+      "candidates_per_s1": 44.38256,
+      "added_per_s1": 4.4971,
+      "p95": 60.0,
+      "max": 242,
+      "missed": 1631,
+      "recovered_of_retv2_misses": 1198,
+      "recall_India": 0.9854079376163873,
+      "recall_US": 0.993962931631162,
+      "recall_indic_latin": 0.9725916968964128,
+      "recall_addr_missing": 0.9085036255767963,
+      "recall_addr_short_1_2": 0.9
+    },
+    "+comb@3+name@1cap3": {
+      "recall": 0.9911379949062283,
+      "candidates_per_s1": 48.51134,
+      "added_per_s1": 8.62588,
+      "p95": 72.0,
+      "max": 387,
+      "missed": 1531,
+      "recovered_of_retv2_misses": 1298,
+      "recall_India": 0.9865863594040968,
+      "recall_US": 0.994145581788818,
+      "recall_indic_latin": 0.9767029423619509,
+      "recall_addr_missing": 0.9099538562953197,
+      "recall_addr_short_1_2": 1.0
+    },
+    "+comb@3+name@1cap5": {
+      "recall": 0.9913000694605233,
+      "candidates_per_s1": 48.7391,
+      "added_per_s1": 8.85364,
+      "p95": 73.0,
+      "max": 387,
+      "missed": 1503,
+      "recovered_of_retv2_misses": 1326,
+      "recall_India": 0.9867609404096834,
+      "recall_US": 0.9942993924478967,
+      "recall_indic_latin": 0.9769447803305119,
+      "recall_addr_missing": 0.9125906394199077,
+      "recall_addr_short_1_2": 1.0
+    },
+    "+comb@3cap50+name@1cap3": {
+      "recall": 0.9910916878907154,
+      "candidates_per_s1": 47.94244,
+      "added_per_s1": 8.05698,
+      "p95": 72.0,
+      "max": 112,
+      "missed": 1539,
+      "recovered_of_retv2_misses": 1290,
+      "recall_India": 0.9865136173184358,
+      "recall_US": 0.9941167422902407,
+      "recall_indic_latin": 0.9766223297057638,
+      "recall_addr_missing": 0.9095583388266315,
+      "recall_addr_short_1_2": 1.0
+    },
+    "+comb@5cap50+name@1cap3": {
+      "recall": 0.9917573512387127,
+      "candidates_per_s1": 54.08024,
+      "added_per_s1": 14.19478,
+      "p95": 85.0,
+      "max": 112,
+      "missed": 1424,
+      "recovered_of_retv2_misses": 1405,
+      "recall_India": 0.9877938780260708,
+      "recall_US": 0.994376297777436,
+      "recall_indic_latin": 0.9796856106408706,
+      "recall_addr_missing": 0.9115359261700725,
+      "recall_addr_short_1_2": 1.0
+    }
+  },
+  "specs": {
+    "ret-v2 (cache)": null,
+    "+name@1": {
+      "emb_name": 1
+    },
+    "+comb@1": {
+      "emb_comb": 1
+    },
+    "+name@1+comb@1": {
+      "emb_name": 1,
+      "emb_comb": 1
+    },
+    "+name@3": {
+      "emb_name": 3
+    },
+    "+comb@3": {
+      "emb_comb": 3
+    },
+    "+name@3+comb@3": {
+      "emb_name": 3,
+      "emb_comb": 3
+    },
+    "+name@5": {
+      "emb_name": 5
+    },
+    "+comb@5": {
+      "emb_comb": 5
+    },
+    "+name@5+comb@5": {
+      "emb_name": 5,
+      "emb_comb": 5
+    },
+    "+name@8": {
+      "emb_name": 8
+    },
+    "+comb@8": {
+      "emb_comb": 8
+    },
+    "+name@8+comb@8": {
+      "emb_name": 8,
+      "emb_comb": 8
+    },
+    "+comb@2": {
+      "emb_comb": 2
+    },
+    "+comb@3 cap30": {
+      "emb_comb": 3,
+      "_cap": 30
+    },
+    "+comb@3 cap50": {
+      "emb_comb": 3,
+      "_cap": 50
+    },
+    "+comb@2+name@1cap3": [
+      {
+        "emb_comb": 2
+      },
+      {
+        "emb_name": 1,
+        "_cap": 3
+      }
+    ],
+    "+comb@3+name@1cap3": [
+      {
+        "emb_comb": 3
+      },
+      {
+        "emb_name": 1,
+        "_cap": 3
+      }
+    ],
+    "+comb@3+name@1cap5": [
+      {
+        "emb_comb": 3
+      },
+      {
+        "emb_name": 1,
+        "_cap": 5
+      }
+    ],
+    "+comb@3cap50+name@1cap3": [
+      {
+        "emb_comb": 3,
+        "_cap": 50
+      },
+      {
+        "emb_name": 1,
+        "_cap": 3
+      }
+    ],
+    "+comb@5cap50+name@1cap3": [
+      {
+        "emb_comb": 5,
+        "_cap": 50
+      },
+      {
+        "emb_name": 1,
+        "_cap": 3
+      }
+    ]
+  }
+}

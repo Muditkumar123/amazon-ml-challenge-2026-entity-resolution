@@ -259,7 +259,7 @@ def _family_pairs(config: PipelineConfig, family: str, s1_ids: set[str]) -> pd.D
         q_ids = pd.read_parquet(directory / f"{unit}.queries.parquet")["id"].to_numpy(object)
         d_ids = pd.read_parquet(directory / f"{unit}.docs.parquet")["id"].to_numpy(object)
         channels = [k.split("__", 1)[1] for k in arrays.files if k.startswith("docs__")]
-        if family == "reverse":  # queries are targets, docs are S1
+        if family in ("reverse", "nreverse"):  # queries are targets, docs are S1
             wanted = pd.Index(d_ids).isin(s1_ids)
             for ch in channels:
                 docs, scores = arrays[f"docs__{ch}"], arrays[f"scores__{ch}"]

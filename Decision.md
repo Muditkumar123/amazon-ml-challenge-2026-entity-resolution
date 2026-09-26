@@ -2193,3 +2193,67 @@ from 250k to full scale. **That is wrong.**
 
 **Expectation for HYB-FULL-1:** the 250k → full gain of the hybrid stack is expected to
 be of the order of +0.002–0.003, not +0.005. It must be measured, not assumed.
+
+### DEC-035 — Phase-2 Step 1 (XGBoost Stacking Ablation) and Step 3 (ret-v3 Neural Retrieval)
+
+**Role:** Pipeline
+**Status:**
+- XGBoost is **RETAINED** (borderline; see rationale).
+- **ret-v3 is ADOPTED at retrieval level**; the model-level check is pending.
+
+**Step 1 — XGBoost contribution to the neural stack:**
+- Setup: 250k scale, LEGACY_DEV_V1, the existing OOF artifacts; no Stage-1 retraining.
+- A: Stage-2 with only LightGBM-derived collective features (all 11 XGBoost-derived
+  columns removed; S1/target aggregates computed on p_lgb) = **0.97662** (t = 0.69).
+- B: the existing stack (LightGBM + XGBoost) = **0.97687**.
+- **B − A = +0.00025**, 95% CI [−0.00005, +0.00056], P(Δ ≤ 0) = 0.05.
+  - India +0.00012, US +0.00033, singleton −0.0029.
+  - After Stage-2, B is uniquely correct on 478 pairs and A on 402 (net +76).
+- The rule's DROP condition (Δ < +0.0002 and CI overlapping 0) is not met, and the
+  RETAIN condition (credible ≥ +0.0002) is only borderline.
+- **Retained** because the full-scale cost is small (GPU XGBoost folds ≈10 min each,
+  running in parallel with the CPU-bound LightGBM folds) and the point estimate clears
+  the bar. Flagged for re-check at full scale.
+- `models/HYB/STACK_NL/xgb_ablation.json`.
+
+**Step 3 — ret-v3 neural reverse retrieval:**
+- **Method:** every train S2/S3 record searches all train S1s of its country by exact
+  bge-m3 cosine (GPU matrix product + top-k; no ANN, no external service), with name
+  and combined embeddings, keeping the top 8.
+  - 54,080 not-yet-embedded records were embedded first.
+  - Evaluated against the ACTUAL ret-v2 cache candidate set on LEGACY_DEV_V1
+    (172,760 true pairs; ret-v2 recall 0.98362, 2,829 misses).
+  - `src/retrieval_v3.py`, `artifacts/cache/retrieval_v2/ret-v2a/evaluation_v3_legacy.json`.
+- **Results:**
+
+| Addition to ret-v2 | Recall | Candidates/S1 (+added) | Max | Misses recovered (of 2,829) | India | Indic↔Latin | Addr missing |
+|---|---:|---|---:|---:|---:|---:|---:|
+| none | 0.98362 | 39.89 | 67 | 0 | 0.97109 | 0.93003 | 0.89506 |
+| name @1 | 0.98545 | 41.74 (+1.85) | 1,476 | 315 | 0.97444 | 0.93519 | 0.91035 |
+| name @3 | 0.98672 | 49.13 (+9.24) | 3,553 | 535 | 0.97680 | 0.94059 | 0.92024 |
+| combined @1 | 0.98925 | 40.26 (+0.37) | 99 | 972 | 0.98277 | 0.96518 | 0.90125 |
+| combined @3 | 0.99098 | 48.26 (+8.38) | 386 | 1,270 | 0.98632 | 0.97646 | 0.90732 |
+| name @3 + combined @3 | 0.99198 | 57.11 (+17.22) | 3,553 | 1,444 | 0.98766 | 0.97880 | 0.92287 |
+| name @8 + combined @8 | 0.99375 | 98.93 (+59.05) | 7,029 | 1,749 | 0.99092 | 0.98726 | 0.93487 |
+| **ret-v3: combined @3 (cap 50/S1) + name @1 (cap 3/S1)** | **0.99109** | **47.94 (+8.06)** | **112** | **1,290** | **0.98651** | **0.97662** | **0.90956** |
+
+- **Findings:**
+  - Combined (name+address) embeddings are the efficient channel.
+  - Name-only neural retrieval creates hub S1s (thousands of inbound candidates).
+  - A tight per-S1 cap of 10 hurts recall, because it keeps the higher-scoring wrong
+    candidates. A loose cap of 50 only trims hubs (max 386 → 112) for −0.00006 recall.
+  - US recall reaches 0.99412. 1,539 true pairs remain unretrieved.
+- **Decision:** RETRIEVAL_VERSION **ret-v3** = ret-v2 ∪ neural combined reverse top-3
+  (≤50 per S1) ∪ neural name reverse top-1 (≤3 per S1).
+  - This passes the ≥ 0.990 recall goal at +20% candidates.
+  - New retrieval features: neural reverse rank and score (name and combined), the
+    target's combined top-1 − top-2 margin, and a provenance flag.
+- **Next:** build the ret-v3 all-S1 pair cache, then a model-level check at the 250k
+  scale (as R4 did for ret-v2).
+
+**Operational note:**
+- The first full-scale Stage-1 launch ran four ≈85 GB processes plus a 51 GB embedding
+  load, and the kernel OOM killer stopped LightGBM fold 1 and the neural search.
+- A `pkill -f` also stopped the XGBoost process.
+- No completed artifact was lost. The neural search was rerun with row-wise memory-
+  mapped gathers. At most two full-scale Stage-1 processes run concurrently from now on.

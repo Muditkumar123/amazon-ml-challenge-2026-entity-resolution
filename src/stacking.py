@@ -46,7 +46,27 @@ VARIANTS = {
     "v1": {"groups": ["base", "retrieval", "competition"], "dir": "STACK", "ref": "C1B", "suffix": ""},
     # neural: feat-v2 + bge-m3 cosines; Stage-1 LightGBM full-sample model = HYB/N1
     "n": {"groups": ["base", "retrieval", "competition", "neural"], "dir": "STACK_N", "ref": "N1", "suffix": "_n"},
+    # XGBoost ablation (Phase-2 Step 1): reuse the neural Stage-1 OOF scores (side stage1_n),
+    # Stage-2 collective features built from LightGBM only, all XGBoost-derived columns removed.
+    "nl": {"groups": ["base", "retrieval", "competition", "neural"], "dir": "STACK_NL", "ref": "N1", "suffix": "_nl",
+           "stage1_suffix": "_n", "use_xgb": False},
 }
+# Full-scale hybrid (HYB-FULL-1): FIT_POOL sample, fold-average for non-FIT S1s, Stage-2 fit once on
+# all FIT OOF-derived rows. use_xgb is set from the Step-1 ablation (DEC-035).
+VARIANTS["full"] = {"groups": ["base", "retrieval", "competition", "neural"], "dir": "STACK_FULL", "ref": None,
+                    "suffix": "_full", "sample": None, "external": "fold_avg", "use_xgb": True}
+XGB_COLUMNS = {"p_xgb", "p_diff", "p_mean", "p_min", "p_max", "t_best_xgb", "t_second_xgb", "t_margin_xgb",
+               "t_best_mean", "t_second_mean", "t_margin_mean"}
+
+
+def stage2_columns() -> list[str]:
+    if VARIANT.get("use_xgb", True):
+        return STAGE2_EXTRA
+    return [c for c in STAGE2_EXTRA if c not in XGB_COLUMNS]
+
+
+def _stage1_side() -> str:
+    return "stage1" + VARIANT.get("stage1_suffix", VARIANT["suffix"])
 VARIANT = VARIANTS["v1"]
 STACK = ROOT / OUT / VARIANT["dir"]
 STAGE1_REFERENCE = ROOT / OUT / VARIANT["ref"]
@@ -56,7 +76,7 @@ def set_variant(name: str) -> None:
     global VARIANT, STACK, STAGE1_REFERENCE
     VARIANT = VARIANTS[name]
     STACK = ROOT / OUT / VARIANT["dir"]
-    STAGE1_REFERENCE = ROOT / OUT / VARIANT["ref"]
+    STAGE1_REFERENCE = (ROOT / OUT / VARIANT["ref"]) if VARIANT["ref"] else None
 
 
 def _side(name: str) -> str:
@@ -74,7 +94,7 @@ STAGE2_EXTRA = [
 
 def _sample(config):
     manifest, _ = _manifest_v2(config)
-    sample = fit_sample_ids(manifest, 250_000)
+    sample = fit_sample_ids(manifest, VARIANT.get("sample", 250_000))
     return manifest, sample
 
 
@@ -95,7 +115,7 @@ def _xgb_fit(x, y, es, features, device="cuda"):
     return booster
 
 
-def stage1_train(device: str = "cuda") -> dict:
+def stage1_train(device: str = "cuda", folds: list[int] | None = None, lgb_threads: int | None = None) -> dict:
     import xgboost as xgb
 
     config = _config()
@@ -111,27 +131,40 @@ def stage1_train(device: str = "cuda") -> dict:
     gc.collect()
     STACK.mkdir(parents=True, exist_ok=True)
     info = {"features": features, "folds": {}}
+    use_xgb = VARIANT.get("use_xgb", True)
+    if lgb_threads:
+        config.model.params["num_threads"] = lgb_threads
     started = time.perf_counter()
-    booster = _xgb_fit(x, y, es_all, features, device)
-    booster.save_model(str(STACK / "xgb_full.json"))
-    info["xgb_full"] = {"best_iteration": int(booster.best_iteration) + 1, "seconds": round(time.perf_counter() - started, 1)}
-    for f in range(FOLDS):
+    if use_xgb and VARIANT.get("external") != "fold_avg" and folds is None:
+        booster = _xgb_fit(x, y, es_all, features, device)
+        booster.save_model(str(STACK / "xgb_full.json"))
+        info["xgb_full"] = {"best_iteration": int(booster.best_iteration) + 1, "seconds": round(time.perf_counter() - started, 1)}
+    for f in (folds if folds is not None else range(FOLDS)):
         train = fold != f
         es = es_all[train]
         t0 = time.perf_counter()
-        xb = _xgb_fit(x[train], y[train], es, features, device)
-        xb.save_model(str(STACK / f"xgb_fold{f}.json"))
+        xb = None
+        if use_xgb:
+            xb = _xgb_fit(x[train], y[train], es, features, device)
+            xb.save_model(str(STACK / f"xgb_fold{f}.json"))
         t1 = time.perf_counter()
         record: dict = {}
+        if not VARIANT.get("use_lgb", True):
+            info["folds"][f] = {"rows": int(train.sum()), "xgb_best_iteration": int(xb.best_iteration) + 1 if xb else None,
+                                "xgb_seconds": round(t1 - t0, 1)}
+            print(json.dumps({f: info["folds"][f]}), flush=True)
+            continue
         lb = train_model(x[train][~es], y[train][~es], x[train][es], y[train][es], config.model,
                          feature_names=features, record=record)
         lb.save_model(str(STACK / f"lgb_fold{f}.txt"), num_iteration=lb.best_iteration)
-        info["folds"][f] = {"rows": int(train.sum()), "xgb_best_iteration": int(xb.best_iteration) + 1,
+        info["folds"][f] = {"rows": int(train.sum()), "xgb_best_iteration": int(xb.best_iteration) + 1 if xb else None,
                             "xgb_seconds": round(t1 - t0, 1), "lgb_best_iteration": int(lb.best_iteration),
+                            "lgb_rounds_run": int(record.get("last_iteration", 0)),
                             "lgb_seconds": round(time.perf_counter() - t1, 1)}
         print(json.dumps({f: info["folds"][f]}), flush=True)
     info["peak_ram_gb"] = _vm_gb("VmHWM")
-    (STACK / "stage1_train.json").write_text(json.dumps(info, indent=2))
+    tag = ("" if folds is None else "_folds" + "".join(map(str, folds))) + ("" if VARIANT.get("use_lgb", True) else "_xgb") + ("" if VARIANT.get("use_xgb", True) else "_lgb")
+    (STACK / f"stage1_train{tag}.json").write_text(json.dumps(info, indent=2))
     return info
 
 
@@ -153,12 +186,16 @@ def stage1_predict(device: str = "cuda") -> dict:
     config = _config()
     _, sample = _sample(config)
     features = feature_set(config, VARIANT["groups"])
-    lgb_full = lgb.Booster(model_file=str(STAGE1_REFERENCE / "model.txt"))
+    use_xgb = VARIANT.get("use_xgb", True)
+    fold_avg = VARIANT.get("external") == "fold_avg"
     lgb_folds = [lgb.Booster(model_file=str(STACK / f"lgb_fold{f}.txt")) for f in range(FOLDS)]
-    xgb_full = xgb.Booster(); xgb_full.load_model(str(STACK / "xgb_full.json")); xgb_full.set_param({"device": device})
-    xgb_folds = []
-    for f in range(FOLDS):
-        b = xgb.Booster(); b.load_model(str(STACK / f"xgb_fold{f}.json")); b.set_param({"device": device}); xgb_folds.append(b)
+    lgb_full = None if fold_avg else lgb.Booster(model_file=str(STAGE1_REFERENCE / "model.txt"))
+    xgb_full, xgb_folds = None, []
+    if use_xgb:
+        if not fold_avg:
+            xgb_full = xgb.Booster(); xgb_full.load_model(str(STACK / "xgb_full.json")); xgb_full.set_param({"device": device})
+        for f in range(FOLDS):
+            b = xgb.Booster(); b.load_model(str(STACK / f"xgb_fold{f}.json")); b.set_param({"device": device}); xgb_folds.append(b)
     out = side_dir(config, _side("stage1"))
     out.mkdir(parents=True, exist_ok=True)
     started = time.perf_counter()
@@ -171,13 +208,18 @@ def stage1_predict(device: str = "cuda") -> dict:
         p_lgb = np.empty(len(frame), np.float32)
         p_xgb = np.empty(len(frame), np.float32)
         ext = ~in_sample
-        p_lgb[ext] = lgb_full.predict(x[ext], num_threads=48)
-        p_xgb[ext] = xgb_full.inplace_predict(x[ext])
+        if ext.any():
+            if fold_avg:  # non-sample S1s: average of the fold models (none trained on them)
+                p_lgb[ext] = np.mean([b.predict(x[ext], num_threads=48) for b in lgb_folds], axis=0)
+                p_xgb[ext] = np.mean([b.inplace_predict(x[ext]) for b in xgb_folds], axis=0) if use_xgb else np.nan
+            else:
+                p_lgb[ext] = lgb_full.predict(x[ext], num_threads=48)
+                p_xgb[ext] = xgb_full.inplace_predict(x[ext]) if use_xgb else np.nan
         for f in range(FOLDS):
             m = fold == f
             if m.any():
                 p_lgb[m] = lgb_folds[f].predict(x[m], num_threads=48)
-                p_xgb[m] = xgb_folds[f].inplace_predict(x[m])
+                p_xgb[m] = xgb_folds[f].inplace_predict(x[m]) if use_xgb else np.nan
         pq.write_table(pa.table({"p_lgb": p_lgb, "p_xgb": p_xgb, "oof": in_sample}), out / part.name, compression="zstd")
         print(f"[stage1] {part.name}: {len(frame):,} rows ({in_sample.sum():,} OOF) {time.perf_counter() - started:.0f}s", flush=True)
         del frame, x
@@ -205,10 +247,10 @@ def stage2_features() -> dict:
     config = _config()
     parts = _files(config)
     keys = pa.concat_tables([pq.read_table(p, columns=["source1_entity_id", "target_id", "source"]) for p in parts]).to_pandas()
-    s1 = pa.concat_tables([pq.read_table(side_dir(config, _side("stage1")) / p.name) for p in parts]).to_pandas()
+    s1 = pa.concat_tables([pq.read_table(side_dir(config, _stage1_side()) / p.name) for p in parts]).to_pandas()
     sizes = [pq.read_metadata(p).num_rows for p in parts]
     pl, px = s1["p_lgb"].to_numpy(np.float32), s1["p_xgb"].to_numpy(np.float32)
-    pm = 0.5 * (pl + px)
+    pm = 0.5 * (pl + px) if VARIANT.get("use_xgb", True) else pl  # LightGBM-only variant: "mean" = LightGBM
     t_codes = pd.factorize(keys["target_id"])[0]
     s_codes = pd.factorize(keys["source1_entity_id"])[0]
     feat = {"p_lgb": pl, "p_xgb": px, "p_diff": pl - px, "p_mean": pm, "p_min": np.minimum(pl, px), "p_max": np.maximum(pl, px)}
@@ -229,7 +271,7 @@ def stage2_features() -> dict:
     has2 = np.bincount(s_codes, weights=conf & (src == 2))[s_codes] > 0
     has3 = np.bincount(s_codes, weights=conf & (src == 3))[s_codes] > 0
     feat["s_sources_confident"] = (has2.astype(np.int8) + has3.astype(np.int8)).astype(np.float32)
-    table = pd.DataFrame({k: feat[k].astype(np.float32) for k in STAGE2_EXTRA})
+    table = pd.DataFrame({k: feat[k].astype(np.float32) for k in stage2_columns()})
     out = side_dir(config, _side("stage2feat"))
     out.mkdir(parents=True, exist_ok=True)
     offset = 0
@@ -247,7 +289,7 @@ def stage2_train() -> dict:
 
     config = _config()
     manifest, sample = _sample(config)
-    features = [*feature_set(config, VARIANT["groups"]), *STAGE2_EXTRA]
+    features = [*feature_set(config, VARIANT["groups"]), *stage2_columns()]
     stored = [f for f in features if f not in SIDE_FEATURES and f not in STAGE2_EXTRA]
     s2_sides = [*sides_for(VARIANT["groups"]), _side("stage2feat")]
     rows = load(config, sample, ["source1_entity_id", "label", *stored], s2_sides)
@@ -259,10 +301,13 @@ def stage2_train() -> dict:
     gc.collect()
     info = {"features": features, "folds": {}}
     t0 = time.perf_counter()
-    full = train_model(x[~es_all], y[~es_all], x[es_all], y[es_all], config.model, feature_names=features, record={})
+    record: dict = {}
+    full = train_model(x[~es_all], y[~es_all], x[es_all], y[es_all], config.model, feature_names=features, record=record)
     full.save_model(str(STACK / "stage2_full.txt"), num_iteration=full.best_iteration)
-    info["full"] = {"best_iteration": int(full.best_iteration), "seconds": round(time.perf_counter() - t0, 1)}
-    for f in range(FOLDS):
+    info["full"] = {"best_iteration": int(full.best_iteration), "rounds_run": int(record.get("last_iteration", 0)),
+                    "rows": int(len(y)), "seconds": round(time.perf_counter() - t0, 1)}
+    single = VARIANT.get("external") == "fold_avg"  # full scale: no Stage-2 folds (assignment rejected, DEC-032)
+    for f in ([] if single else range(FOLDS)):
         train = fold != f
         es = es_all[train]
         t0 = time.perf_counter()
@@ -273,7 +318,7 @@ def stage2_train() -> dict:
     del x, y
     gc.collect()
     # score every pair (OOF for the sample, full model otherwise)
-    models = [lgb.Booster(model_file=str(STACK / f"stage2_fold{f}.txt")) for f in range(FOLDS)]
+    models = [] if single else [lgb.Booster(model_file=str(STACK / f"stage2_fold{f}.txt")) for f in range(FOLDS)]
     full = lgb.Booster(model_file=str(STACK / "stage2_full.txt"))
     out = side_dir(config, _side("stage2"))
     out.mkdir(parents=True, exist_ok=True)
@@ -281,14 +326,15 @@ def stage2_train() -> dict:
         frame = _read_all(part, config, features, s2_sides)
         xx = frame[features].to_numpy(np.float32)
         in_sample = frame["source1_entity_id"].isin(sample).to_numpy()
-        p = np.empty(len(frame), np.float32)
-        p[~in_sample] = full.predict(xx[~in_sample], num_threads=48)
+        p = np.full(len(frame), np.nan, np.float32)  # sample rows stay NaN when Stage-2 has no folds
+        if (~in_sample).any():
+            p[~in_sample] = full.predict(xx[~in_sample], num_threads=48)
         fold_rows = np.full(len(frame), -1)
         fold_rows[in_sample] = fold_of(frame.loc[in_sample, "source1_entity_id"])
-        for f in range(FOLDS):
+        for f, model in enumerate(models):
             m = fold_rows == f
             if m.any():
-                p[m] = models[f].predict(xx[m], num_threads=48)
+                p[m] = model.predict(xx[m], num_threads=48)
         pq.write_table(pa.table({"p_stage2": p, "oof": in_sample}), out / part.name, compression="zstd")
         del frame, xx
         gc.collect()
@@ -310,7 +356,7 @@ def evaluate() -> dict:
     from .conflict_study import paired_bootstrap
 
     config = _config()
-    frame, universe = _legacy_frame(config, [_side("stage1"), _side("stage2")])
+    frame, universe = _legacy_frame(config, [_stage1_side(), _side("stage2")])
     frame["p_mean"] = 0.5 * (frame["p_lgb"] + frame["p_xgb"])
     country = universe["country"].to_numpy()
     results, per_s1 = {}, {}
@@ -352,9 +398,17 @@ def main() -> int:
     parser.add_argument("command", choices=["stage1-train", "stage1-predict", "stage2-features", "stage2-train", "evaluate"])
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--variant", default="v1", choices=sorted(VARIANTS))
+    parser.add_argument("--folds", type=int, nargs="*", default=None)
+    parser.add_argument("--lgb-threads", type=int, default=None)
+    parser.add_argument("--no-xgb", action="store_true")
+    parser.add_argument("--no-lgb", action="store_true", help="stage1-train: XGBoost folds only")
     args = parser.parse_args()
     set_variant(args.variant)
-    {"stage1-train": lambda: stage1_train(args.device), "stage1-predict": lambda: stage1_predict(args.device),
+    if args.no_xgb:
+        VARIANT["use_xgb"] = False
+    if args.no_lgb:
+        VARIANT["use_lgb"] = False
+    {"stage1-train": lambda: stage1_train(args.device, args.folds, args.lgb_threads), "stage1-predict": lambda: stage1_predict(args.device),
      "stage2-features": stage2_features, "stage2-train": stage2_train, "evaluate": evaluate}[args.command]()
     return 0
 
