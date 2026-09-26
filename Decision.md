@@ -2177,3 +2177,19 @@ kind):**
   at test.
 - XGBoost adds nothing detectable in Stage-1. It is kept for stacking only because the
   stack is the unit that was measured.
+
+### DEC-034 — Correction: Classical Training-Scale Gain 250k → Full
+
+**Role:** Pipeline (correction requested by user/reviewer)
+**Status:** accepted
+
+DEC-033 and the Phase-1 handoff said the classical scale ladder gained about +0.005
+from 250k to full scale. **That is wrong.**
+- **250k → full:** EXP-005B 0.95812 → EXP-005E 0.96081 = **+0.00269**, both at the
+  6,000 cap. EXP-005F (full, 10,000 cap) reaches 0.96153, but that also includes the
+  capacity change.
+- **100k → full:** EXP-005A 0.95540 → EXP-005E 0.96081 = +0.00541. That is where the
+  "~0.005" figure came from.
+
+**Expectation for HYB-FULL-1:** the 250k → full gain of the hybrid stack is expected to
+be of the order of +0.002–0.003, not +0.005. It must be measured, not assumed.
