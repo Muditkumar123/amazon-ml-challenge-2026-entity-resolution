@@ -2372,3 +2372,42 @@ target competitor margin < 0.1, OR a cross-script name / target address ≤ 2 to
   scores.
 - Compute cost at test: about 0.5–0.6M hard pairs per 250k S1 → ≈3.5–4M test hard
   pairs, ≈45 min of inference on 2 GPUs.
+
+### DEC-038 — XGBoost DROPPED (Updated Rule); Cross-Encoder Passes the LOCO Robustness Gate
+
+**Role:** Pipeline (applying the queued HYB-FULL-V3 rules)
+**Status:** accepted
+
+**XGBoost:**
+- The updated rule reads: "retain only with credible evidence ≥ +0.0002; do not keep
+  it merely because it is fast".
+- Step 1 measured +0.00025 [−0.00005, +0.00056] (DEC-035), which is not credible, so
+  **XGBoost is DROPPED**.
+- HYB-FULL-1, launched under DEC-035, trained LightGBM folds only (the XGBoost folds
+  had not started) and is completed as a LightGBM-only stack.
+- HYB-FULL-V3 uses LightGBM only.
+
+**Cross-encoder LOCO gate (Step 7):**
+- Country-specific cross-encoders are fine-tuned only on source-country sample hard
+  pairs: 3 folds each, OOF for source rows, fold mean for LEGACY.
+- They are added as `ce_score` to the Stage-1 LOCO LightGBM (base + retrieval +
+  competition + neural), with the same protocol as the DEC-033 LOCO.
+- Delta CIs are over target-country S1s.
+
+| Direction | Classical | Neural | Neural + CE | CE vs neural | CE vs classical |
+|---|---:|---:|---:|---|---|
+| US→India, transferred threshold | 0.85199 | 0.90675 | **0.93244** | **+0.02569** [+0.02309, +0.02833] | +0.08045 [+0.07704, +0.08383] |
+| US→India, target-tuned | 0.86024 | 0.90818 | 0.93448 | +0.02630 [+0.02374, +0.02881] | +0.07424 |
+| India→US, transferred threshold | 0.94126 | 0.93736 | **0.94111** | **+0.00374** [+0.00198, +0.00553] | −0.00016 [−0.00190, +0.00162] |
+| India→US, target-tuned | 0.95235 | 0.95183 | 0.95562 | +0.00380 [+0.00219, +0.00536] | +0.00327 [+0.00168, +0.00484] |
+
+- The cross-encoder improves robustness in both directions over the neural hybrid, and
+  removes the neural calibration loss on India→US.
+- **KEEP the cross-encoder**; it is included in HYB-FULL-V3.
+
+**Also recorded:**
+- The ret-v3 neural sides were rebuilt after 54,080 records were found missing address
+  embeddings. The earlier embed-missing step covered name and combined only, and is now
+  fixed.
+- The full-scale LightGBM fold 1 relaunch used 24 threads (folds 0 and 2 used 21);
+  this affects float rounding only.

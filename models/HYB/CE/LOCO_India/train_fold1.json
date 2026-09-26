@@ -1,0 +1,18 @@
+{
+  "fold": 1,
+  "train_pairs": 158913,
+  "train_positives": 69822,
+  "steps": 4967,
+  "epochs": 1,
+  "batch": 32,
+  "lr": 2e-05,
+  "max_len": 128,
+  "train_seconds": 634.4,
+  "predict_seconds": 152.5,
+  "held_pairs": 79195,
+  "legacy_pairs": 111477,
+  "gpu_peak_gb": 11.01,
+  "model": "BAAI/bge-reranker-v2-m3",
+  "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+  "source": "India"
+}
