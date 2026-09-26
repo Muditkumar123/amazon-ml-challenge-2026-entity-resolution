@@ -1,0 +1,11 @@
+{
+  "records": 12114656,
+  "fields": {
+    "combined": {
+      "requested": 12114656,
+      "cached_before": 4547763,
+      "encoded": 7566893,
+      "seconds": 2222.6
+    }
+  }
+}

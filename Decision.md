@@ -1797,3 +1797,17 @@ The reviewer authorises it.
 - Pilot gains at 250k may shrink at full scale, because classical scale gains overlap
   partly with what the embeddings fix.
 - EXP-005G is running concurrently on CPU, so its runtime is contended (noted).
+
+**Checkpoint (pipeline, 2026-09-26 18:40): paused on user instruction before any C2 training started.**
+- **Complete and preserved:**
+  - bge-m3 embeddings for all 12,114,656 train records × 3 fields (70 GB,
+    `artifacts/cache/embeddings/bge-m3-d5541bb2f7`).
+  - bge-m3 cosine features for all 59,235,896 all-S1-cache pairs, in 24 row-aligned
+    files with a key-hash MANIFEST (865 MB).
+  - The pilot embeddings for e5-small and LaBSE.
+  - Every pilot and LOCO model.
+  - EXP-005G.
+  - The EXP-005F test submission.
+- **Not started:** EXP-007B-FULL training, full-scale LOCO (the command exists), and
+  test-record embeddings.
+- **Running:** nothing.

@@ -1,0 +1,17 @@
+{
+  "records": 12114656,
+  "fields": {
+    "name": {
+      "requested": 12114656,
+      "cached_before": 4547763,
+      "encoded": 7566893,
+      "seconds": 1031.8
+    },
+    "addr": {
+      "requested": 12114656,
+      "cached_before": 4547763,
+      "encoded": 7566893,
+      "seconds": 1372.7
+    }
+  }
+}
