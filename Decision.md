@@ -1592,3 +1592,13 @@ rows.
 
 **Risks:**
 Until the guard exists, stale-cache reuse is prevented only by review discipline.
+
+**AUDIT_V2 freeze record for EXP-005F (pipeline, 2026-09-26 10:03, written before AUDIT_V2 was read):**
+- **Why AUDIT_V2 is read:** DEC-023 condition (1) holds. LEGACY_DEV_V1 Δ(005F − 005E)
+  is +0.00072 with the 95% CI lower bound +0.00037 > 0.
+- **Frozen:** EXP-005F model.txt sha256 103e8f924fe1494386bb5740538af4a9f586e3ae3797114acc42824be67c5fc2, threshold=0.71. The pair cache
+  (0e2d73f71daa), Config A, feat-v1 and all LightGBM parameters except the cap
+  (10,000) are identical to EXP-005E.
+- **Procedure:** only EXP-005F is scored on AUDIT_V2. The paired comparison reuses the
+  EXP-005E AUDIT_V2 predictions saved by AUDIT_V2-001. Nothing is retuned, and
+  FINAL_GATE_V2 stays sealed.
