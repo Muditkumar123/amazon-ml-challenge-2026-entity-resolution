@@ -19,7 +19,7 @@ output/*
 output/*/*.tsv
 
 # Model binaries and per-pair validation predictions (large); metadata/reports tracked
-models/*/model.txt
+models/**/model.txt
 models/**/*.parquet
 
 # Local / generated
