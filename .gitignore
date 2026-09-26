@@ -15,6 +15,8 @@ artifacts/**
 # Submission outputs (large); the small inference report is tracked
 output/*
 !output/inference_report.json
+!output/*/
+output/*/*.tsv
 
 # Model binaries and per-pair validation predictions (large); metadata/reports tracked
 models/*/model.txt
