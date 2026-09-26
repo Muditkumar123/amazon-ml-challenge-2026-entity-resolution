@@ -94,12 +94,27 @@ def _batches(frame: pd.DataFrame, tokenizer, batch: int, shuffle: bool, seed: in
         yield enc, rows
 
 
-def train_fold(fold: int, device: str, epochs: int = 1, batch: int = 32, lr: float = 2e-5) -> dict:
+def _country_map() -> dict:
+    manifest, _ = _manifest_v2(_config())
+    return dict(zip(manifest["source1_entity_id"], manifest["country"]))
+
+
+def train_fold(fold: int, device: str, epochs: int = 1, batch: int = 32, lr: float = 2e-5,
+               source: str | None = None) -> dict:
+    """``source`` (LOCO): fine-tune only on that country's sample hard pairs; held-out = that
+    country's fold; LEGACY scores for all countries. Outputs under CE/LOCO_<source>/."""
+
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
     torch.manual_seed(2026 + fold)
     data = pd.read_parquet(CE_DIR / "hardset_sample.parquet")
+    out_dir = CE_DIR
+    if source is not None:
+        country = _country_map()
+        data = data[data["source1_entity_id"].map(country) == source].reset_index(drop=True)
+        out_dir = CE_DIR / f"LOCO_{source}"
+        out_dir.mkdir(parents=True, exist_ok=True)
     train = data[data["fold"] != fold].reset_index(drop=True)
     held = data[data["fold"] == fold].reset_index(drop=True)
     legacy = pd.read_parquet(CE_DIR / "hardset_legacy.parquet")
@@ -141,15 +156,36 @@ def train_fold(fold: int, device: str, epochs: int = 1, batch: int = 32, lr: flo
     t0 = time.perf_counter()
     held["ce"] = predict(held)
     legacy["ce"] = predict(legacy)
-    held[["source1_entity_id", "target_id", "ce"]].to_parquet(CE_DIR / f"oof_fold{fold}.parquet", index=False)
-    legacy[["source1_entity_id", "target_id", "ce"]].to_parquet(CE_DIR / f"legacy_fold{fold}.parquet", index=False)
+    held[["source1_entity_id", "target_id", "ce"]].to_parquet(out_dir / f"oof_fold{fold}.parquet", index=False)
+    legacy[["source1_entity_id", "target_id", "ce"]].to_parquet(out_dir / f"legacy_fold{fold}.parquet", index=False)
     info = {"fold": fold, "train_pairs": int(len(train)), "train_positives": int(train["label"].sum()), "steps": steps,
             "epochs": epochs, "batch": batch, "lr": lr, "max_len": MAX_LEN, "train_seconds": round(train_seconds, 1),
             "predict_seconds": round(time.perf_counter() - t0, 1), "held_pairs": int(len(held)), "legacy_pairs": int(len(legacy)),
             "gpu_peak_gb": round(torch.cuda.max_memory_allocated(device) / 1024**3, 2), "model": MODEL_ID, "revision": REVISION}
-    (CE_DIR / f"train_fold{fold}.json").write_text(json.dumps(info, indent=2))
+    info["source"] = source
+    (out_dir / f"train_fold{fold}.json").write_text(json.dumps(info, indent=2))
     print(json.dumps(info), flush=True)
     return info
+
+
+def build_loco_side(source: str) -> dict:
+    """Side 'ce_loco_<source>': ce_score from source-only CE models (OOF for source sample rows,
+    fold mean for LEGACY rows); NaN elsewhere."""
+
+    config = _config()
+    d = CE_DIR / f"LOCO_{source}"
+    oof = pd.concat([pd.read_parquet(d / f"oof_fold{f}.parquet") for f in range(FOLDS)])
+    leg = [pd.read_parquet(d / f"legacy_fold{f}.parquet") for f in range(FOLDS)]
+    legacy = leg[0][["source1_entity_id", "target_id"]].copy()
+    legacy["ce"] = np.mean([x["ce"].to_numpy() for x in leg], axis=0)
+    scores = pd.concat([oof, legacy]).set_index(["source1_entity_id", "target_id"])["ce"]
+    out = side_dir(config, f"ce_loco_{source}")
+    out.mkdir(parents=True, exist_ok=True)
+    for part in _files(config):
+        keys = pq.read_table(part, columns=["source1_entity_id", "target_id"]).to_pandas()
+        ce = scores.reindex(pd.MultiIndex.from_frame(keys)).to_numpy(np.float32)
+        pq.write_table(pa.table({"ce_score": ce}), out / part.name, compression="zstd")
+    return {"source": source}
 
 
 def build_side() -> dict:
@@ -181,7 +217,8 @@ def build_side() -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["hardset", "train", "side"])
+    parser.add_argument("command", choices=["hardset", "train", "side", "loco-side"])
+    parser.add_argument("--source", default=None, choices=[None, "US", "India"])
     parser.add_argument("--fold", type=int, default=0)
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--epochs", type=int, default=1)
@@ -189,7 +226,9 @@ def main() -> int:
     if args.command == "hardset":
         build_hardset()
     elif args.command == "train":
-        train_fold(args.fold, args.device, args.epochs)
+        train_fold(args.fold, args.device, args.epochs, source=args.source)
+    elif args.command == "loco-side":
+        build_loco_side(args.source)
     else:
         build_side()
     return 0

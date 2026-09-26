@@ -80,7 +80,7 @@ def feature_set(config: PipelineConfig, groups: list[str]) -> list[str]:
     for group in groups:
         features += {"base": base_features(config), "retrieval": RETRIEVAL_FEATURES,
                      "competition": COMPETITION_FEATURES, "neural": list(NEURAL_SIDES.values()),
-                     "addrq": ADDRQ_FEATURES}[group]
+                     "addrq": ADDRQ_FEATURES, "ce": ["ce_score"]}[group]
     return features
 
 
@@ -95,7 +95,7 @@ def sides_for(groups: list[str]) -> list[str]:
     return sides
 
 
-SIDE_FEATURES = set(COMPETITION_FEATURES) | set(NEURAL_SIDES.values()) | set(ADDRQ_FEATURES)
+SIDE_FEATURES = set(COMPETITION_FEATURES) | set(NEURAL_SIDES.values()) | set(ADDRQ_FEATURES) | {"ce_score"}
 
 
 def side_dir(config: PipelineConfig, name: str) -> Path:
@@ -266,7 +266,7 @@ def loco(exp: str, groups: list[str], source: str, train_s1: int = ABLATION_S1) 
     country = dict(zip(manifest["source1_entity_id"], manifest["country"]))
     target = "India" if source == "US" else "US"
     features = feature_set(config, groups)
-    sides = sides_for(groups)
+    sides = sides_for(groups) + ([f"ce_loco_{source}"] if "ce" in groups else [])  # source-only CE (DEC-038)
     stored = [f for f in features if f not in SIDE_FEATURES]
     train_ids = {s for s in fit_sample_ids(manifest, train_s1) if country[s] == source}
     rows = load(config, train_ids, ["source1_entity_id", "label", *stored], sides)
@@ -342,12 +342,12 @@ def main() -> int:
     sub.add_parser("competition")
     t = sub.add_parser("train")
     t.add_argument("--exp", required=True)
-    t.add_argument("--features", nargs="+", required=True, choices=["base", "retrieval", "competition", "neural", "addrq"])
+    t.add_argument("--features", nargs="+", required=True, choices=["base", "retrieval", "competition", "neural", "addrq", "ce"])
     t.add_argument("--train-s1", type=int, default=ABLATION_S1)
     t.add_argument("--hard-neg-weight", type=float, default=1.0)
     lo = sub.add_parser("loco")
     lo.add_argument("--exp", required=True)
-    lo.add_argument("--features", nargs="+", required=True, choices=["base", "retrieval", "competition", "neural", "addrq"])
+    lo.add_argument("--features", nargs="+", required=True, choices=["base", "retrieval", "competition", "neural", "addrq", "ce"])
     lo.add_argument("--source", required=True, choices=["US", "India"])
     c = sub.add_parser("compare")
     c.add_argument("--control", required=True)
