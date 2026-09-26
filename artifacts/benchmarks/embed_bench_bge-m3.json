@@ -1,0 +1,45 @@
+{
+  "model": {
+    "key": "bge-m3",
+    "hf_id": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "license": "MIT",
+    "parameters": 0,
+    "dim": 1024,
+    "max_seq_length": 128,
+    "prefix": ""
+  },
+  "device": "cuda:0",
+  "load_seconds": 191.3,
+  "parameters_counted": 567754752,
+  "fields": {
+    "name": {
+      "texts": 50000,
+      "seconds": 7.22,
+      "texts_per_second": 6929,
+      "token_len_p50": 9.0,
+      "token_len_p99": 20.0,
+      "truncated_share_at_max": 0.0,
+      "dim": 1024
+    },
+    "addr": {
+      "texts": 50000,
+      "seconds": 8.51,
+      "texts_per_second": 5872,
+      "token_len_p50": 16.0,
+      "token_len_p99": 46.0,
+      "truncated_share_at_max": 0.0,
+      "dim": 1024
+    },
+    "combined": {
+      "texts": 50000,
+      "seconds": 13.9,
+      "texts_per_second": 3598,
+      "token_len_p50": 32.0,
+      "token_len_p99": 63.0,
+      "truncated_share_at_max": 0.0,
+      "dim": 1024
+    }
+  },
+  "peak_gpu_memory_gb": 3.29
+}

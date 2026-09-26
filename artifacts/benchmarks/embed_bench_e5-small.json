@@ -1,0 +1,45 @@
+{
+  "model": {
+    "key": "e5-small",
+    "hf_id": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "license": "MIT",
+    "parameters": 117654272,
+    "dim": 384,
+    "max_seq_length": 128,
+    "prefix": "query: "
+  },
+  "device": "cuda:0",
+  "load_seconds": 172.4,
+  "parameters_counted": 117653760,
+  "fields": {
+    "name": {
+      "texts": 50000,
+      "seconds": 4.84,
+      "texts_per_second": 10338,
+      "token_len_p50": 12.0,
+      "token_len_p99": 23.0,
+      "truncated_share_at_max": 0.0,
+      "dim": 384
+    },
+    "addr": {
+      "texts": 50000,
+      "seconds": 3.59,
+      "texts_per_second": 13927,
+      "token_len_p50": 19.0,
+      "token_len_p99": 49.0,
+      "truncated_share_at_max": 0.0,
+      "dim": 384
+    },
+    "combined": {
+      "texts": 50000,
+      "seconds": 5.43,
+      "texts_per_second": 9215,
+      "token_len_p50": 35.0,
+      "token_len_p99": 66.0,
+      "truncated_share_at_max": 0.0,
+      "dim": 384
+    }
+  },
+  "peak_gpu_memory_gb": 1.1
+}

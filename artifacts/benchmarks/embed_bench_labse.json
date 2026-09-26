@@ -1,0 +1,45 @@
+{
+  "model": {
+    "key": "labse",
+    "hf_id": "sentence-transformers/LaBSE",
+    "revision": "836121a0533e5664b21c7aacc5d22951f2b8b25b",
+    "license": "Apache-2.0",
+    "parameters": 470927360,
+    "dim": 768,
+    "max_seq_length": 128,
+    "prefix": ""
+  },
+  "device": "cuda:1",
+  "load_seconds": 203.0,
+  "parameters_counted": 471517440,
+  "fields": {
+    "name": {
+      "texts": 50000,
+      "seconds": 4.59,
+      "texts_per_second": 10888,
+      "token_len_p50": 7.0,
+      "token_len_p99": 18.0,
+      "truncated_share_at_max": 0.0,
+      "dim": 768
+    },
+    "addr": {
+      "texts": 50000,
+      "seconds": 5.3,
+      "texts_per_second": 9432,
+      "token_len_p50": 14.0,
+      "token_len_p99": 44.0,
+      "truncated_share_at_max": 0.0,
+      "dim": 768
+    },
+    "combined": {
+      "texts": 50000,
+      "seconds": 7.15,
+      "texts_per_second": 6991,
+      "token_len_p50": 27.0,
+      "token_len_p99": 58.0,
+      "truncated_share_at_max": 0.0,
+      "dim": 768
+    }
+  },
+  "peak_gpu_memory_gb": 2.44
+}

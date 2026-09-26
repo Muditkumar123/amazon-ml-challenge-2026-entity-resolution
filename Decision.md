@@ -1649,3 +1649,72 @@ Both the tuning set and the unbiased audit set show the same credible gain.
   lr 0.05 → 0.1 with a 10,000 cap).
 - (c) Start the neural phase (EXP-007A embedding features) against EXP-005F.
 - (d) Run 3-fold OOF exclusivity with the EXP-005F configuration.
+
+### DEC-026 — EXP-005F Reference, AUDIT_V2 Closed, Public-LB Shift Evidence, Track C (Embedding Features) Primary
+
+**Role:** Pipeline (recording the user/reviewer decisions after EXP-005F)
+**Status:** accepted
+
+**Context:**
+- EXP-005F is accepted as the reference: LEGACY_DEV_V1 0.96153, AUDIT_V2 0.96146,
+  t = 0.71, best iteration 10,000 (round cap).
+- **New evidence:** the EXP-003 submission scored ≈0.94 on the public leaderboard,
+  against a local LEGACY macro F0.5 of 0.95485. The ≈0.015 gap is treated as evidence
+  of meaningful distribution shift. The public leaderboard is not an optimisation
+  target.
+
+**Decision:**
+- **Audit policy:** routine experiments are evaluated on LEGACY_DEV_V1 only.
+  AUDIT_V2 is closed until the reviewer authorises a serious neural/hybrid finalist, and
+  FINAL_GATE_V2 stays sealed.
+- **Submission:** the EXP-005F test submission goes to `output/EXP-005F/` (t = 0.71;
+  no exclusivity, neural features or France-specific changes). EXP-003 and EXP-005E
+  outputs are kept.
+- **Primary research track: C.** Embedding similarities are added to the 52 feat-v1
+  features in LightGBM. Candidate generation and the model family are unchanged.
+- **Generalisation:** methods likely to improve cross-country generalisation get
+  priority, with multilingual models and generic normalisation only. No France-specific
+  rules come from unlabelled test inspection.
+- **Leave-one-country-out (LOCO) robustness check for every neural representation
+  experiment:**
+  - Train, early-stop and tune the threshold on one country's S1s only.
+  - Score the other country's LEGACY_DEV_V1 S1s at the transferred threshold, and also
+    report the target-tuned threshold as a diagnostic.
+  - Compare classical and neural features under the identical protocol, in both
+    directions (US → India, India → US).
+- **Secondary:** EXP-005G (round cap 10,000 → 20,000, nothing else) runs on CPU and is
+  evaluated on LEGACY_DEV_V1 only. Capacity experimentation stops if gains stay very
+  small.
+
+**Phase C0 — model selection and licence check:**
+Licence taken from the model-card front matter at the pinned revision; none of the
+three repositories ships a separate LICENSE file. Benchmark: 50k real S2/S3 records,
+fp16, 1 × A100 (`artifacts/benchmarks/embed_bench_*.json`).
+
+| Model (pinned revision) | Params | Licence | Dim | Max seq used (p99 tokens) | Peak GPU mem | Texts/s (name / addr / combined) |
+|---|---:|---|---:|---|---:|---|
+| intfloat/multilingual-e5-small @614241f6 | 117.7M | MIT | 384 | 128 (23 / 49 / 66; 0% truncated) | 1.1 GB | 10.3k / 13.9k / 9.2k |
+| sentence-transformers/LaBSE @836121a0 | 471.5M | Apache-2.0 | 768 | 128 (18 / 44 / 58; 0%) | 2.4 GB | 10.9k / 9.4k / 7.0k |
+| BAAI/bge-m3 (dense) @5617a9f6 | 567.8M | MIT | 1024 | 128 (20 / 46 / 63; 0%) | 3.3 GB | 6.9k / 5.9k / 3.6k |
+
+- All three are multilingual, well under the 8B-parameter limit and MIT/Apache-2.0.
+- e5 uses the "query: " prefix on both sides. The encoders see raw text (generic and
+  script-preserving; no custom normalisation).
+- They run in the separate `ber310-shootout` env (sentence-transformers 6.1.0,
+  transformers 5.17.0, torch 2.11.0+cu128). Production pins are unchanged.
+
+**Phase C1 — pilot design (fixed before results):**
+- **Population:** the 250k nested FIT sample for training, LEGACY_DEV_V1 for
+  evaluation, and exactly their all-S1-cache candidate pairs.
+- **Records embedded:** 4,547,763 unique records (300,000 S1, 2,141,696 S2,
+  2,106,067 S3) × 3 fields (name, address, "[NAME] … [ADDRESS] …"). Stored as
+  L2-normalised float16 under `artifacts/cache/embeddings/<model-signature>/<field>/`.
+- **Features per model (3):** name cosine, address cosine (NaN if either address is
+  empty) and combined cosine. No other interactions.
+- **Models:** baseline (52 features) and augmented (52 + 3), with identical LightGBM
+  settings: the EXP-005F parameters, 10,000-round cap, 32 threads, and the same
+  early-stopping entities. The threshold is tuned on LEGACY_DEV_V1 with DEC-012.
+- **Comparison:** paired S1 bootstrap, segment analysis and pair-level disagreement
+  (DEC-020 definitions), plus LOCO in both directions for the baseline and each model.
+- **Promotion:** only a credible positive LEGACY_DEV_V1 improvement moves to full
+  FIT_POOL scale. There are no AUDIT_V2 reads without the reviewer.
