@@ -32,3 +32,5 @@ __pycache__/
 graphify-out/
 *.zip
 catboost_info/
+models/**/*.txt
+models/**/xgb_*.json
