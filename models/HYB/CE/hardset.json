@@ -1,0 +1,12 @@
+{
+  "sample": {
+    "pairs": 566603,
+    "positives": 183084,
+    "all_pairs": 9976751
+  },
+  "legacy": {
+    "pairs": 111477,
+    "positives": 35872,
+    "all_pairs": 1994273
+  }
+}
