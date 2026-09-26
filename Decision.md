@@ -58,6 +58,12 @@ bitwise identical. EXP-003-SERVER-CHECK is the same-machine reference for later
 experiments. The submission (EXP-003, `output/`) is unchanged. The repository is
 now under git (baseline commit `d4f87ca` = migrated EXP-003 state).
 
+**Update 2026-09-26 (pipeline, hybrid ensemble):** the best pipeline at ablation scale (250k FIT S1)
+is ret-v2 retrieval → feat-v2 (52 classical + 15 retrieval + 14 target-competition) + bge-m3 cosines →
+Stage-1 LightGBM + XGBoost (3-fold OOF) → Stage-2 LightGBM (collective features) → threshold 0.68.
+LEGACY_DEV_V1 0.97687, +0.0153 vs EXP-005F. It is not yet trained at full FIT scale, not run on test, and
+not evaluated on AUDIT_V2 (closed). EXP-005F remains the verified reference and submission (`output/EXP-005F/`).
+
 ## Experiment Leaderboard
 
 | ID | Date | Agent | Change | Validation Setup | Blocking Recall | Precision | Recall | Macro F0.5 | Runtime | Verdict |
@@ -98,6 +104,7 @@ now under git (baseline commit `d4f87ca` = migrated EXP-003 state).
 | HYB-ASSIGN | 2026-09-26 | Pipeline | Global target assignment on Stage-2 scores, full-population competition: A independent, B winner-takes-all, C margin-gated, D confidence + margin | ablation scale (250k FIT, 3 S1 folds), LEGACY_DEV_V1; ret-v2, feat-v2 (81); every pair out-of-sample scored (OOF for the sample, full-sample model otherwise); t and m tuned on LEGACY_DEV_V1 (cross-fitted reported) | — | A pair 0.99302 | A pair 0.94833 | A 0.97527 (cross-fitted 0.97522); B 0.97528 (0.97505); C 0.97529 @ m=0.05 (0.97506); D 0.97535 @ t=0.63, m=0.5 (0.97519) | 3.5 min | vs A: B +0.00000, C +0.00001, D +0.00007 [−0.00019, +0.00033] (all n.s.). Under A only **82 targets** across all 88M train pairs are claimed by >1 S1, so Stage-2 already resolves ownership. REJECT as a separate component |
 | HYB-N1 | 2026-09-26 | Pipeline | Phase 12: feat-v2 + 3 bge-m3 cosines (name, address, combined; raw text; MIT, 568M; 358,304 missing ret-v2 targets embedded) — Stage-1 LightGBM | ablation scale (250k FIT), LEGACY_DEV_V1; ret-v2; identical to C1B except the added columns | 0.98362 | — | — | **0.97535** @ t=0.72; India 0.9692 / US 0.9795 | train ≈15 min | Δ vs C1B **+0.00203** [95% CI +0.00157, +0.00249]; India +0.0041 / US +0.0007; singleton +0.0047. KEEP (stacked variant running) |
 | HYB-LOCO-v2 | 2026-09-26 | Pipeline | Leave-one-country-out on ret-v2: train, early-stop and tune the threshold on one country (250k-sample S1s of that country; LEGACY S1s of that country), score the other; classical feat-v2 vs feat-v2 + bge-m3 | same features as C1B / N1 | — | — | — | **US→India: classical 0.85199, neural 0.90675, Δ +0.05476 [+0.05213, +0.05738]** (target-tuned +0.04794 [+0.04559, +0.05034]). India→US: classical 0.94126, neural 0.93736, Δ −0.00390 [−0.00487, −0.00295] (target-tuned −0.00052 [−0.00136, +0.00030], n.s.) | 4 runs ≈10 min each | Neural features make the model far less country-specific when moving to a different script/language (US→India). The small India→US loss is threshold calibration. ret-v2 classical also transfers better than the ret-v1 pilot (0.852 vs 0.828; 0.941 vs 0.930) |
+| HYB-STACK-N | 2026-09-26 | Pipeline | Neural stack: Stage-1 LightGBM + XGBoost on feat-v2 + 3 bge-m3 cosines (3-fold OOF) → Stage-2 LightGBM (+29 collective features) → independent threshold | ablation scale (250k FIT), LEGACY_DEV_V1; every pair out-of-sample scored | 0.98362 (39.9 cands/S1) | pair 0.9931 / macro 0.9876 | pair 0.9519 / macro 0.9527 | **0.97687** @ t=0.68 (cross-fitted 0.97675); singleton **0.9771**; India **0.9713** / US 0.9806 | Stage-1 ≈20 min, Stage-1 predict (88M pairs) ≈20 min, Stage-2 ≈15 min | vs neural Stage-1 LGB +0.00152 [+0.00105, +0.00198]; **vs classical stack-v1 +0.00159 [+0.00117, +0.00202]** (India +0.0030 / US +0.0007); **vs EXP-005F (full-FIT reference) +0.01534 [+0.01444, +0.01625]** (India +0.0280 / US +0.0070 / singleton +0.0268). Global assignment on it: D +0.0001 [+0.00001, +0.00019], negligible; 137 colliding targets under A. BEST CURRENT PIPELINE |
 
 ## Decision History
 
@@ -1833,6 +1840,7 @@ whenever a component version changes.
 | 2026-09-26 (R1–R3) | **ret-v2** = Config A ∪ reverse c3a/name⊕addr @1 (cap 10/S1) ∪ fallback name-char3 @5 ∪ mapped c3a @5 (recall 0.98353, 39.8 cands/S1) — retrieval-level KEEP, model-level check pending | norm-v1 + **tmap-v1** (1,282 FIT-learned Indic→Latin token maps; used for the mapped channel) | feat-v1 | EXP-005F | none | DEC-012 | as above |
 | 2026-09-26 (R4, C1) | ret-v2 **KEEP at model level** (R4b +0.0131) | norm-v1 + tmap-v1 | **feat-v2** = feat-v1 (52) + retrieval (15) + target competition (14) = 81 | LightGBM (ablation 250k: HYB-C1B 0.97332) | none | DEC-012 | as above |
 | 2026-09-26 (D1, stacking, assignment) | ret-v2 | norm-v1 + tmap-v1 | feat-v2 (81); D1 hard-negative weighting REJECT | LightGBM + GPU XGBoost (3-fold OOF) | **stack-v1** = Stage-2 LightGBM on feat-v2 + 29 OOF collective features (ablation 0.97527) | independent threshold (global assignment rules B/C/D REJECT: no gain) | bge-m3 side features being built for ret-v2 |
+| 2026-09-26 (neural) | ret-v2 | norm-v1 + tmap-v1 | **feat-v3** = feat-v2 (81) + bge-m3 name/addr/combined cosines (84) | LightGBM + GPU XGBoost (3-fold OOF) | **stack-n** (Stage-2 LightGBM, ablation 0.97687) | independent threshold t=0.68 | **bge-m3 dense @5617a9f6 (MIT, 568M)**, raw-text cosines |
 
 ### DEC-028 — Hybrid Ensemble Phase: Protocol, Ablation Scale and Idea Provenance
 
@@ -2103,3 +2111,69 @@ XGBoost and 3-fold OOF.
   reflects it.
 - Full-FIT scale is not yet run. The test-time pipeline needs ret-v2 searches, the
   pair cache, competition features and both stages on test data.
+
+### DEC-033 — Phase 12 Neural Features in the Hybrid Stack: KEEP; Current Best Pipeline; Next Steps
+
+**Role:** Pipeline
+**Status:**
+- Neural features are **KEEP** at ablation scale.
+- The full-scale build and test pipeline are pending user/reviewer approval.
+- AUDIT_V2 is untouched and closed; FINAL_GATE_V2 is sealed.
+
+**Evidence (LEGACY_DEV_V1, 250k ablation scale, paired S1 bootstrap):**
+
+| Step | Δ (95% CI) | India | US | Other |
+|---|---|---:|---:|---|
+| bge-m3 cosines on feat-v2, Stage-1 (N1 vs C1B) | +0.00203 [+0.00157, +0.00249] | +0.0041 | +0.0007 | |
+| Neural stack vs classical stack (stack-n 0.97687 vs stack-v1 0.97527) | +0.00159 [+0.00117, +0.00202] | +0.0030 | +0.0007 | |
+| Neural stack vs EXP-005F (full FIT) | +0.01534 [+0.01444, +0.01625] | +0.0280 | +0.0070 | singleton +0.0268 |
+
+- **LOCO on ret-v2 (transferred threshold):**
+  - US→India: classical 0.85199, neural 0.90675, Δ **+0.05476** [+0.05213, +0.05738].
+  - India→US: Δ −0.00390 [−0.00487, −0.00295]. With a target-tuned threshold it is
+    −0.00052 (n.s.), so this is calibration, not ranking.
+  - Neural features sharply reduce country-specificity when moving to a new
+    script/language: the direction closest to the unseen-France situation.
+
+**Cumulative ladder (ablation scale, LEGACY_DEV_V1):**
+
+| Step | Macro F0.5 |
+|---|---:|
+| ret-v1 classical | 0.95812 |
+| + ret-v2 candidates | 0.96173 |
+| + retrieval features | 0.97123 |
+| + competition features | 0.97332 |
+| + neural (Stage-1) | 0.97535 |
+| Stacked neural (Stage-2) | **0.97687** |
+
+**Remaining error budget (classical stack-v1, LEGACY_DEV_V1; neural stack similar in
+kind):**
+- **Retrieved true pairs scored below threshold:** 6,097 pairs, +0.0129 if recovered.
+  45% have an empty/short target address and 41% are in India.
+- **False positives:** 1,152 pairs, +0.0060 if removed; US 590 / India 562.
+- **Unretrieved true pairs:** 2,829, a +0.0059 ceiling. 70% are India, 31% Indic names
+  and 28% short addresses.
+
+**Decision / next steps (not started; need approval):**
+1. Train the best pipeline at full FIT scale (the scale ladder showed +0.005 from
+   250k → full for classical). Stage-1 folds cover the whole FIT_POOL, so Stage-2 can
+   use all of it.
+2. Build the test-time path:
+   - ret-v2 searches on test data (reverse over test S1, fallback, and tmap-v1 mapped);
+   - the test pair cache;
+   - competition features over all test S1;
+   - bge-m3 embeddings for test records (≈11.7M records, ≈1.2 h on 2 GPUs, ≈70 GB);
+   - Stage-1 full-sample models and Stage-2 on test;
+   - a versioned submission plus the validator.
+3. Ask the reviewer before opening AUDIT_V2 for this finalist.
+4. The cross-encoder (Phase 13) stays deferred. The largest remaining budget is
+   retrieved-but-missed pairs, especially with missing addresses.
+
+**Risks:**
+- Model-selection bias on LEGACY_DEV_V1: ≈12 hybrid ablation decisions were taken
+  there.
+- Full-scale and test-time behaviour are unverified.
+- Competition features and Stage-2 collective features depend on S1-population density
+  at test.
+- XGBoost adds nothing detectable in Stage-1. It is kept for stacking only because the
+  stack is the unit that was measured.
