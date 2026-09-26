@@ -1,0 +1,42 @@
+{
+  "US_to_India": {
+    "classical_transfer": 0.8519946409753153,
+    "neural_transfer": 0.9067538194323583,
+    "delta_transfer": 0.05475917845704301,
+    "ci_transfer": [
+      0.05212553302120885,
+      0.05738317676833891
+    ],
+    "classical_target_tuned": 0.8602432034644898,
+    "neural_target_tuned": 0.9081829650565115,
+    "delta_target_tuned": 0.04793976159202169,
+    "ci_target_tuned": [
+      0.04558905533262515,
+      0.05034305738972221
+    ],
+    "source_in_country": {
+      "classical_v2": 0.9790116504698342,
+      "neural_v2": 0.9796279234319835
+    }
+  },
+  "India_to_US": {
+    "classical_transfer": 0.9412622849259646,
+    "neural_transfer": 0.9373631084461032,
+    "delta_transfer": -0.003899176479861594,
+    "ci_transfer": [
+      -0.0048713023466335735,
+      -0.00295292251603774
+    ],
+    "classical_target_tuned": 0.9523516596156592,
+    "neural_target_tuned": 0.9518275119046935,
+    "delta_target_tuned": -0.0005241477109657317,
+    "ci_target_tuned": [
+      -0.0013552827001523608,
+      0.00030003376144745495
+    ],
+    "source_in_country": {
+      "classical_v2": 0.965483980693421,
+      "neural_v2": 0.969928784074603
+    }
+  }
+}

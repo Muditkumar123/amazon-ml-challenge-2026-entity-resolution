@@ -1,0 +1,35 @@
+{
+  "exp": "neural_v2",
+  "groups": [
+    "base",
+    "retrieval",
+    "competition",
+    "neural"
+  ],
+  "source": "US",
+  "target": "India",
+  "train_s1": 149874,
+  "best_iteration": 1355,
+  "source_tuned": {
+    "threshold": 0.68,
+    "macro_f0_5": 0.9796279234319835
+  },
+  "target_tuned": {
+    "threshold": 0.58,
+    "macro_f0_5": 0.9081829650565115
+  },
+  "target_at_source_threshold": {
+    "threshold": 0.68,
+    "entities": 19920,
+    "macro_f0_5": 0.9067538194323583,
+    "macro_precision": 0.9437812161343788,
+    "macro_recall": 0.8394072121820617,
+    "pair_precision": 0.9684198168584175,
+    "pair_recall": 0.8400692504655494,
+    "singleton_entities": 1105,
+    "singleton_accuracy": 0.8714932126696833,
+    "non_singleton_f0_5": 0.9088246655908891,
+    "empty_prediction_rate": 0.07319277108433735,
+    "predicted_pairs": 59626
+  }
+}

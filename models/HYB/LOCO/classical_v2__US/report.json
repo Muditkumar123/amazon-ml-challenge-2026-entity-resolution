@@ -1,0 +1,34 @@
+{
+  "exp": "classical_v2",
+  "groups": [
+    "base",
+    "retrieval",
+    "competition"
+  ],
+  "source": "US",
+  "target": "India",
+  "train_s1": 149874,
+  "best_iteration": 1014,
+  "source_tuned": {
+    "threshold": 0.7,
+    "macro_f0_5": 0.9790116504698342
+  },
+  "target_tuned": {
+    "threshold": 0.34,
+    "macro_f0_5": 0.8602432034644898
+  },
+  "target_at_source_threshold": {
+    "threshold": 0.7,
+    "entities": 19920,
+    "macro_f0_5": 0.8519946409753153,
+    "macro_precision": 0.9117764709632179,
+    "macro_recall": 0.7542036797985593,
+    "pair_precision": 0.9699628754640567,
+    "pair_recall": 0.7526187150837989,
+    "singleton_entities": 1105,
+    "singleton_accuracy": 0.8895927601809954,
+    "non_singleton_f0_5": 0.8497865133259784,
+    "empty_prediction_rate": 0.10913654618473896,
+    "predicted_pairs": 53334
+  }
+}
