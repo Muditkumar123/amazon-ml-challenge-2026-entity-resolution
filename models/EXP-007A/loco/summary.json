@@ -1,0 +1,120 @@
+{
+  "US_to_India": {
+    "target_s1": 19920,
+    "classical": {
+      "source_threshold": 0.7,
+      "transfer_f0_5": 0.8282857920674062,
+      "target_tuned_f0_5": 0.8287207700137494,
+      "source_in_country_f0_5": 0.9715373848301535
+    },
+    "neural": {
+      "e5-small": {
+        "source_threshold": 0.73,
+        "transfer_f0_5": 0.8323369608090172,
+        "delta_transfer": 0.004051168741611061,
+        "delta_transfer_ci95": [
+          0.0025184397603361646,
+          0.005583607565587386
+        ],
+        "target_tuned_f0_5": 0.832722406856228,
+        "delta_target_tuned": 0.004001636842478475,
+        "delta_target_tuned_ci95": [
+          0.0024154814657180047,
+          0.005636547504900416
+        ],
+        "source_in_country_f0_5": 0.9724871234267201
+      },
+      "bge-m3": {
+        "source_threshold": 0.73,
+        "transfer_f0_5": 0.8351334315265212,
+        "delta_transfer": 0.006847639459115046,
+        "delta_transfer_ci95": [
+          0.005271758618173379,
+          0.008455416067455708
+        ],
+        "target_tuned_f0_5": 0.8365311520939747,
+        "delta_target_tuned": 0.007810382080225155,
+        "delta_target_tuned_ci95": [
+          0.005782982150415336,
+          0.009874346787553594
+        ],
+        "source_in_country_f0_5": 0.9721680708006868
+      },
+      "labse": {
+        "source_threshold": 0.73,
+        "transfer_f0_5": 0.8294864311555104,
+        "delta_transfer": 0.0012006390881043466,
+        "delta_transfer_ci95": [
+          -0.00015876268424010515,
+          0.0025212052061222654
+        ],
+        "target_tuned_f0_5": 0.8296316059614656,
+        "delta_target_tuned": 0.0009108359477161403,
+        "delta_target_tuned_ci95": [
+          -0.00048168683766217134,
+          0.0022683436694817855
+        ],
+        "source_in_country_f0_5": 0.9721431022567809
+      }
+    }
+  },
+  "India_to_US": {
+    "target_s1": 30080,
+    "classical": {
+      "source_threshold": 0.71,
+      "transfer_f0_5": 0.9303342978264796,
+      "target_tuned_f0_5": 0.9352943063132012,
+      "source_in_country_f0_5": 0.9378988360748127
+    },
+    "neural": {
+      "e5-small": {
+        "source_threshold": 0.71,
+        "transfer_f0_5": 0.9269744709145751,
+        "delta_transfer": -0.003359826911904623,
+        "delta_transfer_ci95": [
+          -0.004553205678983569,
+          -0.002149301730313754
+        ],
+        "target_tuned_f0_5": 0.9355609001242912,
+        "delta_target_tuned": 0.00026659381108988636,
+        "delta_target_tuned_ci95": [
+          -0.0008461773283888961,
+          0.0013948649198265706
+        ],
+        "source_in_country_f0_5": 0.9451879776238561
+      },
+      "bge-m3": {
+        "source_threshold": 0.75,
+        "transfer_f0_5": 0.9337447585480209,
+        "delta_transfer": 0.003410460721541243,
+        "delta_transfer_ci95": [
+          0.0022992097632055855,
+          0.0045172342219669025
+        ],
+        "target_tuned_f0_5": 0.93800309282818,
+        "delta_target_tuned": 0.0027087865149789006,
+        "delta_target_tuned_ci95": [
+          0.0016609688541188922,
+          0.0037675655312512032
+        ],
+        "source_in_country_f0_5": 0.9477933916116936
+      },
+      "labse": {
+        "source_threshold": 0.67,
+        "transfer_f0_5": 0.927240300841851,
+        "delta_transfer": -0.0030939969846285474,
+        "delta_transfer_ci95": [
+          -0.0041756933720454885,
+          -0.001987994007810303
+        ],
+        "target_tuned_f0_5": 0.9357905107821629,
+        "delta_target_tuned": 0.0004962044689616872,
+        "delta_target_tuned_ci95": [
+          -0.0005746718070545824,
+          0.0015907432337431205
+        ],
+        "source_in_country_f0_5": 0.9491815480557745
+      }
+    }
+  }
+}

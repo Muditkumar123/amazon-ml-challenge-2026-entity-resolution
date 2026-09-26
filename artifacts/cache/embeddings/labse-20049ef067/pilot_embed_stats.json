@@ -1,0 +1,26 @@
+{
+  "model": "labse",
+  "signature": "labse-20049ef067",
+  "records": 4547763,
+  "fields": {
+    "name": {
+      "requested": 4547763,
+      "cached_before": 0,
+      "encoded": 4547763,
+      "seconds": 498.9
+    },
+    "addr": {
+      "requested": 4547763,
+      "cached_before": 0,
+      "encoded": 4547763,
+      "seconds": 625.5
+    },
+    "combined": {
+      "requested": 4547763,
+      "cached_before": 0,
+      "encoded": 4547763,
+      "seconds": 781.9
+    }
+  },
+  "cache_bytes": 21080196163
+}

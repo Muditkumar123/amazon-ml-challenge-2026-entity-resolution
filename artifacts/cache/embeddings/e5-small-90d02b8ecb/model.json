@@ -1,0 +1,10 @@
+{
+  "key": "e5-small",
+  "hf_id": "intfloat/multilingual-e5-small",
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "license": "MIT",
+  "parameters": 117654272,
+  "dim": 384,
+  "max_seq_length": 128,
+  "prefix": "query: "
+}

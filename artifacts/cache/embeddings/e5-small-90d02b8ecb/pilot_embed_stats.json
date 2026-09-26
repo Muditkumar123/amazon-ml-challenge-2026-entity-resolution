@@ -1,0 +1,26 @@
+{
+  "model": "e5-small",
+  "signature": "e5-small-90d02b8ecb",
+  "records": 4547763,
+  "fields": {
+    "name": {
+      "requested": 4547763,
+      "cached_before": 0,
+      "encoded": 4547763,
+      "seconds": 309.4
+    },
+    "addr": {
+      "requested": 4547763,
+      "cached_before": 0,
+      "encoded": 4547763,
+      "seconds": 383.3
+    },
+    "combined": {
+      "requested": 4547763,
+      "cached_before": 0,
+      "encoded": 4547763,
+      "seconds": 536.2
+    }
+  },
+  "cache_bytes": 10602150217
+}

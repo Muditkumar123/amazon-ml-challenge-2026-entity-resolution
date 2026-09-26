@@ -1,0 +1,37 @@
+{
+  "variant": "baseline",
+  "source": "India",
+  "target": "US",
+  "training": {
+    "rows": 2783144,
+    "positive_pairs": 321125,
+    "s1": 100126,
+    "early_stopping_s1": 10013,
+    "best_iteration": 2385,
+    "rounds_run": 2435,
+    "stop_reason": "early_stopping",
+    "train_seconds": 166.1
+  },
+  "source_tuned": {
+    "threshold": 0.71,
+    "macro_f0_5": 0.9378988360748127
+  },
+  "target_tuned": {
+    "threshold": 0.85,
+    "macro_f0_5": 0.9352943063132012
+  },
+  "target_at_source_threshold": {
+    "threshold": 0.71,
+    "entities": 30080,
+    "macro_f0_5": 0.9303342978264796,
+    "macro_precision": 0.9477160904255321,
+    "macro_recall": 0.9000014775413712,
+    "pair_precision": 0.9593789400902916,
+    "pair_recall": 0.9070310697531339,
+    "singleton_entities": 1652,
+    "singleton_accuracy": 0.7518159806295399,
+    "non_singleton_f0_5": 0.9407083044400067,
+    "empty_prediction_rate": 0.04714095744680851,
+    "predicted_pairs": 98348
+  }
+}

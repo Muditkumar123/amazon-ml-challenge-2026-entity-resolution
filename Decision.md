@@ -83,6 +83,10 @@ now under git (baseline commit `d4f87ca` = migrated EXP-003 state).
 | SUB-EXP-005E | 2026-09-26 | Pipeline | Test submission with EXP-005E (full FIT_POOL, t=0.66; frozen norm-v1, Config A, feat-v1; no exclusivity) in `output/EXP-005E/` (EXP-003 files untouched) | Test 1,732,544 S1 (no labels); validator `--check-ids` **PASS** | candidate_pairs.tsv byte-identical to EXP-003 (sha256 9ffab751…) | — | — | not scored; 5,572,574 edges (EXP-003: 5,490,387); empty 104,694 = 6.04% (6.19%); mean 3.216 matches/S1 (3.169), median 3, p95 6, max 16. By country, empty % / mean matches (EXP-003 → EXP-005E): US 5.75 → 5.62 / 3.267 → 3.315; India 6.75 → 6.50 / 3.054 → 3.121; France 5.58 → 5.67 / 3.277 → 3.263 | 1,294 s (32 threads, concurrent with EXP-005F training) | 165,541 S1s changed prediction; edge Jaccard 0.968 (49,610 only in EXP-003, 131,797 only in EXP-005E). Colliding targets 37,463 / excess assignments 45,320 (EXP-003: 37,654 / 46,809). France moves the other way from US/India (slightly more empties, fewer edges); diagnostic only, threshold unchanged (DEC-022). matching_results sha256 1186c4fd… |
 | AUDIT_V2-002 | 2026-09-26 | Pipeline | Second AUDIT_V2 read: frozen EXP-005F only (sha256 103e8f92…, t=0.71), paired with the saved EXP-005E AUDIT_V2-001 predictions; nothing tuned | AUDIT_V2 100,000 S1; paired S1 bootstrap 10,000 reps; FINAL_GATE_V2 untouched | same Config A | pair 0.9892 / macro 0.9806 | pair 0.9176 / macro 0.9203 | **005F 0.96146** vs 005E 0.96074: Δ **+0.00073** [+0.00051, +0.00095]; India 0.94310 (+0.00124) / US 0.97373 (+0.00039); singleton 0.9433 | < 1 min | Confirms the LEGACY_DEV_V1 gain (+0.00072) on an S1 set with no selection bias. EXP-005F becomes the reference |
 | SUB-EXP-005F | 2026-09-26 | Pipeline | Test submission with EXP-005F (full FIT_POOL, 10,000 rounds, t=0.71; frozen norm-v1, Config A, feat-v1; no exclusivity or France-specific changes) in `output/EXP-005F/` (EXP-003 and EXP-005E kept) | Test 1,732,544 S1 (no labels); validator `--check-ids` **PASS** | candidate_pairs.tsv byte-identical to EXP-003/005E | — | — | not scored; 5,533,477 edges (005E: 5,572,574); empty 106,661 = 6.16% (6.04%); mean 3.194 matches/S1, median 3, p95 6, max 16. Empty % / mean matches (005E → 005F): US 5.62 → 5.69 / 3.315 → 3.298; India 6.50 → 6.65 / 3.121 → 3.095; France 5.67 → 5.80 / 3.263 → 3.236 | 2,794 s (32 threads; overlapped GPU-embedding data loads) | 45,384 S1s changed vs 005E; edge Jaccard 0.992 (42,783 only in 005E, 3,686 only in 005F); 2,107 S1s became empty, 140 became non-empty. Colliding targets 31,863 / excess assignments 37,943 (005E: 37,463 / 45,320). All three countries move the same way (higher threshold, more precision). matching_results sha256 491c8cb4… |
+| EXP-007A/baseline | 2026-09-26 | Pipeline | Track C pilot classical control (52 features) | pilot: 250k nested FIT S1 (= EXP-005B sample), LEGACY_DEV_V1; identical candidate pairs and early-stopping entities; LightGBM EXP-005F params, 10,000 cap, 32 threads; threshold per DEC-012 | 0.9578 | pair 0.9869 / macro 0.9781 | pair 0.9134 / macro 0.9154 | 0.95812 @ t=0.71; India 0.9387 / US 0.9710; best iter 5,085 | train 720 s | Reproduces EXP-005B bitwise (all LEGACY scores identical) |
+| EXP-007A/e5-small | 2026-09-26 | Pipeline | + 3 cosines (name, address, combined) from multilingual-e5-small (MIT, 118M) | pilot: 250k nested FIT S1 (= EXP-005B sample), LEGACY_DEV_V1; identical candidate pairs and early-stopping entities; LightGBM EXP-005F params, 10,000 cap, 32 threads; threshold per DEC-012 | 0.9578 | — | — | 0.96132 @ t=0.70; India 0.9448 / US 0.9722; best iter 4,392 | train 562 s | Δ vs baseline +0.00320 [95% CI +0.00265, +0.00375]; India +0.0061 / US +0.0013. LOCO: US→India +0.0040 [+0.0025, +0.0056]; India→US −0.0034 [−0.0046, −0.0022] at the transferred threshold (+0.0003, n.s., target-tuned) |
+| EXP-007A/bge-m3 | 2026-09-26 | Pipeline | + 3 cosines from BAAI/bge-m3 dense (MIT, 568M) | pilot: 250k nested FIT S1 (= EXP-005B sample), LEGACY_DEV_V1; identical candidate pairs and early-stopping entities; LightGBM EXP-005F params, 10,000 cap, 32 threads; threshold per DEC-012 | 0.9578 | — | — | 0.96229 @ t=0.74; India 0.9474 / US 0.9721; best iter 4,353 | train 730 s | Δ vs baseline **+0.00417** [+0.00357, +0.00478]; India +0.0087 / US +0.0012. **LOCO positive in both directions:** US→India +0.0069 [+0.0053, +0.0085]; India→US +0.0034 [+0.0023, +0.0045] (transferred threshold). Selected for C2 (DEC-027) |
+| EXP-007A/labse | 2026-09-26 | Pipeline | + 3 cosines from sentence-transformers/LaBSE (Apache-2.0, 471M) | pilot: 250k nested FIT S1 (= EXP-005B sample), LEGACY_DEV_V1; identical candidate pairs and early-stopping entities; LightGBM EXP-005F params, 10,000 cap, 32 threads; threshold per DEC-012 | 0.9578 | — | — | 0.96276 @ t=0.74; India 0.9492 / US 0.9717; best iter 5,051 | train 730 s | Δ vs baseline +0.00463 [+0.00404, +0.00522]; India +0.0104 / US +0.0008. vs bge-m3 +0.00047 [−0.00002, +0.00097] (n.s.). LOCO: US→India +0.0012 [−0.0002, +0.0025] (n.s.); India→US −0.0031 [−0.0042, −0.0020] |
 
 ## Decision History
 
@@ -1719,3 +1723,76 @@ fp16, 1 × A100 (`artifacts/benchmarks/embed_bench_*.json`).
   (DEC-020 definitions), plus LOCO in both directions for the baseline and each model.
 - **Promotion:** only a credible positive LEGACY_DEV_V1 improvement moves to full
   FIT_POOL scale. There are no AUDIT_V2 reads without the reviewer.
+
+### DEC-027 — Track C Pilot Result: Embedding Similarities Add Information; bge-m3 Selected for Full Scale (C2)
+
+**Role:** Pipeline
+**Status:** accepted for C2 on LEGACY_DEV_V1 only. AUDIT_V2 stays closed until
+The reviewer authorises it.
+
+**Evidence (EXP-007A; `models/EXP-007A/*/report.json`, `segment_analysis.json`,
+`loco/summary.json`, `model_pairwise.json`):**
+- **Control:** the classical baseline reproduces EXP-005B bitwise.
+- **Main result:** all three embedding models add credible macro F0.5 on the same
+  250k-S1 pilot. Δ vs baseline:
+  - e5-small: +0.0032.
+  - bge-m3: +0.0042.
+  - LaBSE: +0.0046.
+  - All CIs are above 0.
+- **By country:** gains concentrate in India (+0.006 to +0.010) against the US
+  (+0.0008 to +0.0013).
+- **Segments (bge-m3):**
+  - Transliteration-like S1s (a true pair whose name scripts differ; LEGACY S1 names
+    are all Latin): +0.0231 [+0.0204, +0.0260].
+  - Cross-script pairs: 1,239 are right only with embeddings, 144 only without.
+  - True matches the baseline scores below threshold: +0.0277.
+  - Ambiguous neighbourhoods: +0.0248.
+  - Singletons: +0.0145.
+  - Same-script noise: +0.0024.
+  - Missing-address S1s: −0.0013 [−0.0030, +0.0003] (n.s.). Embeddings do not fix
+    missing addresses.
+- **LOCO, transferred threshold, CI over target S1s:**
+
+| Features | US→India | Δ | India→US | Δ |
+|---|---:|---:|---:|---:|
+| Classical | 0.82829 | — | 0.93033 | — |
+| + e5-small | 0.83234 | +0.0040 | 0.92697 | −0.0034 |
+| + bge-m3 | 0.83513 | **+0.0069** | 0.93374 | **+0.0034** |
+| + LaBSE | 0.82949 | +0.0012 (n.s.) | 0.92724 | −0.0031 |
+
+- **LOCO, target-tuned threshold (diagnostic):**
+  - bge-m3: +0.0078 and +0.0027.
+  - e5-small and LaBSE: +0.0040 / +0.0003 and +0.0009 / +0.0005. Their India→US
+    losses at the transferred threshold are calibration shifts, not ranking losses.
+- **Country specificity:** it is large in every configuration. US→India classical
+  drops to 0.828 against 0.939 in-country.
+
+**Decision:**
+- Scale **bge-m3** to the full FIT_POOL (C2).
+- **Selection rule:** among models with credible in-distribution gains, prefer the one
+  whose LOCO deltas are positive in both directions.
+  - bge-m3 is the only such model.
+  - Its in-distribution gap to LaBSE (−0.00047, CI [−0.00097, +0.00002]) is not
+    significant.
+  - This follows the DEC-026 priority on cross-country generalisation after the ≈0.015
+    public-leaderboard shift.
+
+**C2 plan (fixed before results):**
+- **Embeddings:** bge-m3, the same three fields, for all 2,206,821 train S1s plus every
+  candidate target in the all-S1 cache. Reuse the 4.55M cached pilot records; name and
+  address on GPU 0, combined on GPU 1.
+- **Features:** 3 cosines for all 59,235,896 all-S1-cache pairs, stored per cache file
+  in row order under
+  `artifacts/cache/embedding_features/<bge-m3 sig>__0e2d73f71daa/full/`.
+- **Model (EXP-007B-FULL):** EXP-005F plus the 3 bge-m3 cosines. Same FIT_POOL,
+  early-stopping entities, parameters and 10,000 cap; threshold per DEC-012 on
+  LEGACY_DEV_V1.
+- **Comparison:** against EXP-005F with a paired S1 bootstrap, the same segment
+  analysis and full-scale LOCO. There is no AUDIT_V2 read.
+
+**Risks / assumptions:**
+- Embedding cache size is about 75 GB for bge-m3 at train scale (float16, 3 fields).
+- Test inference will also need test-record embeddings (≈11.7M records).
+- Pilot gains at 250k may shrink at full scale, because classical scale gains overlap
+  partly with what the embeddings fix.
+- EXP-005G is running concurrently on CPU, so its runtime is contended (noted).

@@ -1,0 +1,26 @@
+{
+  "model": "bge-m3",
+  "signature": "bge-m3-d5541bb2f7",
+  "records": 4547763,
+  "fields": {
+    "name": {
+      "requested": 4547763,
+      "cached_before": 0,
+      "encoded": 4547763,
+      "seconds": 637.1
+    },
+    "addr": {
+      "requested": 4547763,
+      "cached_before": 0,
+      "encoded": 4547763,
+      "seconds": 819.7
+    },
+    "combined": {
+      "requested": 4547763,
+      "cached_before": 0,
+      "encoded": 4547763,
+      "seconds": 1391.8
+    }
+  },
+  "cache_bytes": 28065560110
+}

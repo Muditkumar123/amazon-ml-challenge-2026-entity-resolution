@@ -1,0 +1,37 @@
+{
+  "variant": "bge-m3",
+  "source": "US",
+  "target": "India",
+  "training": {
+    "rows": 3930024,
+    "positive_pairs": 507511,
+    "s1": 149874,
+    "early_stopping_s1": 14945,
+    "best_iteration": 2352,
+    "rounds_run": 2402,
+    "stop_reason": "early_stopping",
+    "train_seconds": 203.1
+  },
+  "source_tuned": {
+    "threshold": 0.73,
+    "macro_f0_5": 0.9721680708006868
+  },
+  "target_tuned": {
+    "threshold": 0.55,
+    "macro_f0_5": 0.8365311520939747
+  },
+  "target_at_source_threshold": {
+    "threshold": 0.73,
+    "entities": 19920,
+    "macro_f0_5": 0.8351334315265212,
+    "macro_precision": 0.8988665973417479,
+    "macro_recall": 0.7321050870147257,
+    "pair_precision": 0.9593810444874274,
+    "pair_recall": 0.7288175046554934,
+    "singleton_entities": 1105,
+    "singleton_accuracy": 0.8742081447963801,
+    "non_singleton_f0_5": 0.832838583896269,
+    "empty_prediction_rate": 0.11285140562248996,
+    "predicted_pairs": 52217
+  }
+}

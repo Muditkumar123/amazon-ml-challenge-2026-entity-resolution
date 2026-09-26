@@ -1,0 +1,10 @@
+{
+  "key": "bge-m3",
+  "hf_id": "BAAI/bge-m3",
+  "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "license": "MIT",
+  "parameters": 567754752,
+  "dim": 1024,
+  "max_seq_length": 128,
+  "prefix": ""
+}

@@ -20,7 +20,7 @@ output/*/*.tsv
 
 # Model binaries and per-pair validation predictions (large); metadata/reports tracked
 models/*/model.txt
-models/*/*.parquet
+models/**/*.parquet
 
 # Local / generated
 __pycache__/

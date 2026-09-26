@@ -321,6 +321,53 @@ def cmd_analyze(embed_variant: str) -> dict:
     return report
 
 
+def cmd_loco_summary(variants: list[str]) -> dict:
+    """Neural vs classical LOCO deltas, paired over the target country's LEGACY_DEV_V1 S1s."""
+
+    config = _config()
+    _, legacy_ids = pilot_ids(config)
+    universe = _universe(config, legacy_ids)
+    out = {}
+    for source in ("US", "India"):
+        target = "India" if source == "US" else "US"
+        u = universe[universe["country"] == target].reset_index(drop=True)
+        runs = {}
+        for variant in ["baseline", *variants]:
+            d = ROOT / OUT / "loco" / f"{variant}__{source}"
+            rep = json.loads((d / "report.json").read_text())
+            pred = pd.read_parquet(d / "target_predictions.parquet")
+            scores = pred["score"].to_numpy()
+            runs[variant] = {
+                "report": rep,
+                "f_transfer": _per_s1_f(u, pred, scores >= rep["target_at_source_threshold"]["threshold"]),
+                "f_target_tuned": _per_s1_f(u, pred, scores >= rep["target_tuned"]["threshold"]),
+            }
+        key = f"{source}_to_{target}"
+        out[key] = {"target_s1": int(len(u)), "classical": {
+            "source_threshold": runs["baseline"]["report"]["target_at_source_threshold"]["threshold"],
+            "transfer_f0_5": float(runs["baseline"]["f_transfer"].mean()),
+            "target_tuned_f0_5": float(runs["baseline"]["f_target_tuned"].mean()),
+            "source_in_country_f0_5": runs["baseline"]["report"]["source_tuned"]["macro_f0_5"]}, "neural": {}}
+        for variant in variants:
+            r = runs[variant]
+            d_transfer = r["f_transfer"] - runs["baseline"]["f_transfer"]
+            d_tuned = r["f_target_tuned"] - runs["baseline"]["f_target_tuned"]
+            out[key]["neural"][variant] = {
+                "source_threshold": r["report"]["target_at_source_threshold"]["threshold"],
+                "transfer_f0_5": float(r["f_transfer"].mean()),
+                "delta_transfer": float(d_transfer.mean()),
+                "delta_transfer_ci95": paired_bootstrap(d_transfer, 10_000, config.split.seed + 47)["ci95"],
+                "target_tuned_f0_5": float(r["f_target_tuned"].mean()),
+                "delta_target_tuned": float(d_tuned.mean()),
+                "delta_target_tuned_ci95": paired_bootstrap(d_tuned, 10_000, config.split.seed + 53)["ci95"],
+                "source_in_country_f0_5": r["report"]["source_tuned"]["macro_f0_5"],
+            }
+    path = ROOT / OUT / "loco" / "summary.json"
+    path.write_text(json.dumps(out, indent=2))
+    print(json.dumps(out, indent=2), flush=True)
+    return out
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="command", required=True)
@@ -330,11 +377,14 @@ def main() -> int:
     lo = sub.add_parser("loco"); lo.add_argument("--variant", required=True, choices=["baseline", *sorted(MODELS)]); lo.add_argument("--source", required=True, choices=["US", "India"])
     a = sub.add_parser("analyze"); a.add_argument("--embed", required=True, choices=sorted(MODELS))
     sub.add_parser("records")
+    ls = sub.add_parser("loco-summary"); ls.add_argument("--variants", nargs="+", required=True)
     args = parser.parse_args()
     if args.command == "records":
         r = pilot_records(_config())
         print(json.dumps({"records": int(len(r)), "s1": int(r["entity_id"].str.startswith("S1-").sum()),
                           "s2": int(r["entity_id"].str.startswith("S2-").sum()), "s3": int(r["entity_id"].str.startswith("S3-").sum())}))
+    elif args.command == "loco-summary":
+        cmd_loco_summary(args.variants)
     elif args.command == "embed":
         cmd_embed(args.model, args.device)
     elif args.command == "features":
