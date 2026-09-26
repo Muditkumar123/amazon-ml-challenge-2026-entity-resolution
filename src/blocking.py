@@ -271,6 +271,8 @@ class CandidateSet:
     ranks: dict[str, np.ndarray]
     vectors: dict[str, tuple[sp.csr_matrix, sp.csr_matrix]]
     diagnostics: dict = field(default_factory=dict)
+    # Raw per-channel top-k (doc rows, scores), ordered by (score desc, doc asc); -1 = none.
+    results: dict[str, tuple[np.ndarray, np.ndarray]] = field(default_factory=dict)
 
 
 def generate_candidates(
@@ -321,4 +323,4 @@ def generate_candidates(
         if channel.components:
             del q_tfidf, d_tfidf
     query_rows, doc_rows, ranks = union_candidates(results, n_docs)
-    return CandidateSet(query_rows, doc_rows, ranks, vectors, diagnostics)
+    return CandidateSet(query_rows, doc_rows, ranks, vectors, diagnostics, results)

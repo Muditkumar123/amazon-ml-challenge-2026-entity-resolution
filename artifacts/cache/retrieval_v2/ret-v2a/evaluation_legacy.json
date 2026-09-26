@@ -1,0 +1,1560 @@
+{
+  "legacy_true_pairs": 172760,
+  "rows": {
+    "forward_only": {
+      "recall": 0.9577737902292197,
+      "candidates_per_s1": 26.84288,
+      "p95_candidates": 34.0,
+      "max_candidates": 40,
+      "missed_true_pairs": 7295,
+      "recall_India": 0.9262395251396648,
+      "recall_US": 0.9786107052218719,
+      "recall_S2": 0.9575427030266707,
+      "recall_S3": 0.95798958974646,
+      "recall_indic_name": 0.7612253123740427,
+      "recall_addr_empty_or_short": 0.6483212639894668
+    },
+    "reverse_only_all@1": {
+      "recall": 0.9474183838851586,
+      "candidates_per_s1": 10.82392,
+      "p95_candidates": 23.0,
+      "max_candidates": 40923,
+      "missed_true_pairs": 9084,
+      "recall_India": 0.9054207402234636,
+      "recall_US": 0.9751691917249865,
+      "recall_S2": 0.9470662271501349,
+      "recall_S3": 0.9477472435215761,
+      "recall_indic_name": 0.7002015316404675,
+      "recall_addr_empty_or_short": 0.5764318630678078
+    },
+    "forward+reverse_name_char3@1": {
+      "recall": 0.9606911322065292,
+      "candidates_per_s1": 28.98426,
+      "p95_candidates": 36.0,
+      "max_candidates": 14392,
+      "missed_true_pairs": 6791,
+      "recall_India": 0.929352886405959,
+      "recall_US": 0.9813985234176729,
+      "recall_S2": 0.9600599340725202,
+      "recall_S3": 0.9612805731236358,
+      "recall_indic_name": 0.7612253123740427,
+      "recall_addr_empty_or_short": 0.7053324555628703
+    },
+    "forward+reverse_name_word@1": {
+      "recall": 0.9594987265570734,
+      "candidates_per_s1": 29.21468,
+      "p95_candidates": 35.0,
+      "max_candidates": 40893,
+      "missed_true_pairs": 6997,
+      "recall_India": 0.9277671089385475,
+      "recall_US": 0.9804660462970084,
+      "recall_S2": 0.9589811207671561,
+      "recall_S3": 0.9599820898863827,
+      "recall_indic_name": 0.7612253123740427,
+      "recall_addr_empty_or_short": 0.683080974325214
+    },
+    "forward+reverse_addr_word@1": {
+      "recall": 0.9598923361889327,
+      "candidates_per_s1": 27.5656,
+      "p95_candidates": 35.0,
+      "max_candidates": 2958,
+      "missed_true_pairs": 6929,
+      "recall_India": 0.9300948556797021,
+      "recall_US": 0.979581635007306,
+      "recall_S2": 0.9602037758465688,
+      "recall_S3": 0.9596014999720155,
+      "recall_indic_name": 0.7798468359532447,
+      "recall_addr_empty_or_short": 0.6483212639894668
+    },
+    "forward+reverse_name_addr_word@1": {
+      "recall": 0.9629485992127808,
+      "candidates_per_s1": 27.39438,
+      "p95_candidates": 34.0,
+      "max_candidates": 9039,
+      "missed_true_pairs": 6401,
+      "recall_India": 0.9332955074487895,
+      "recall_US": 0.9825424901945705,
+      "recall_S2": 0.9625412046748577,
+      "recall_S3": 0.9633290423686125,
+      "recall_indic_name": 0.7816203143893591,
+      "recall_addr_empty_or_short": 0.683080974325214
+    },
+    "forward+reverse_char3_addr@1": {
+      "recall": 0.9635274369066914,
+      "candidates_per_s1": 27.19894,
+      "p95_candidates": 34.0,
+      "max_candidates": 1718,
+      "missed_true_pairs": 6301,
+      "recall_India": 0.9341102188081937,
+      "recall_US": 0.9829654695070369,
+      "recall_S2": 0.9632364399160923,
+      "recall_S3": 0.9637991828510662,
+      "recall_indic_name": 0.7804111245465538,
+      "recall_addr_empty_or_short": 0.7053324555628703
+    },
+    "forward+reverse_all@1": {
+      "recall": 0.9654839083121093,
+      "candidates_per_s1": 31.94116,
+      "p95_candidates": 40.0,
+      "max_candidates": 40935,
+      "missed_true_pairs": 5963,
+      "recall_India": 0.9365398044692738,
+      "recall_US": 0.9846093209259401,
+      "recall_S2": 0.9645430026970333,
+      "recall_S3": 0.9663625678625398,
+      "recall_indic_name": 0.7819427650141072,
+      "recall_addr_empty_or_short": 0.7194206714944043
+    },
+    "reverse_only_all@3": {
+      "recall": 0.9635390136605696,
+      "candidates_per_s1": 36.30032,
+      "p95_candidates": 97.0,
+      "max_candidates": 52313,
+      "missed_true_pairs": 6299,
+      "recall_India": 0.9311859869646183,
+      "recall_US": 0.9849169422440975,
+      "recall_S2": 0.9631884926580762,
+      "recall_S3": 0.963866345777131,
+      "recall_indic_name": 0.769528415961306,
+      "recall_addr_empty_or_short": 0.7184990125082291
+    },
+    "forward+reverse_name_char3@3": {
+      "recall": 0.9628444084278768,
+      "candidates_per_s1": 35.295,
+      "p95_candidates": 56.0,
+      "max_candidates": 19152,
+      "missed_true_pairs": 6419,
+      "recall_India": 0.931709729981378,
+      "recall_US": 0.9834172883180804,
+      "recall_S2": 0.9618219958046149,
+      "recall_S3": 0.9637991828510662,
+      "recall_indic_name": 0.7612253123740427,
+      "recall_addr_empty_or_short": 0.7435154707044108
+    },
+    "forward+reverse_name_word@3": {
+      "recall": 0.9612468163926835,
+      "candidates_per_s1": 35.57446,
+      "p95_candidates": 53.0,
+      "max_candidates": 52299,
+      "missed_true_pairs": 6695,
+      "recall_India": 0.9294401769087524,
+      "recall_US": 0.9822637083749904,
+      "recall_S2": 0.9605154330236739,
+      "recall_S3": 0.9619298147422622,
+      "recall_indic_name": 0.7613059250302298,
+      "recall_addr_empty_or_short": 0.7165240289664253
+    },
+    "forward+reverse_addr_word@3": {
+      "recall": 0.9616867330400556,
+      "candidates_per_s1": 33.6392,
+      "p95_candidates": 51.0,
+      "max_candidates": 13407,
+      "missed_true_pairs": 6619,
+      "recall_India": 0.9335719273743017,
+      "recall_US": 0.9802641698069676,
+      "recall_S2": 0.9624932574168414,
+      "recall_S3": 0.9609335646723008,
+      "recall_indic_name": 0.7970979443772672,
+      "recall_addr_empty_or_short": 0.6483212639894668
+    },
+    "forward+reverse_name_addr_word@3": {
+      "recall": 0.9665663347997222,
+      "candidates_per_s1": 34.4981,
+      "p95_candidates": 50.0,
+      "max_candidates": 49118,
+      "missed_true_pairs": 5776,
+      "recall_India": 0.9388093575418994,
+      "recall_US": 0.9849073290779051,
+      "recall_S2": 0.9662331435421037,
+      "recall_S3": 0.9668774836290368,
+      "recall_indic_name": 0.7991938734381298,
+      "recall_addr_empty_or_short": 0.7165240289664253
+    },
+    "forward+reverse_char3_addr@3": {
+      "recall": 0.9674693216022228,
+      "candidates_per_s1": 32.55762,
+      "p95_candidates": 47.0,
+      "max_candidates": 5345,
+      "missed_true_pairs": 5620,
+      "recall_India": 0.94006052141527,
+      "recall_US": 0.9855802507113743,
+      "recall_S2": 0.9671561282589152,
+      "recall_S3": 0.9677617954888902,
+      "recall_indic_name": 0.7976622329705764,
+      "recall_addr_empty_or_short": 0.7435154707044108
+    },
+    "forward+reverse_all@3": {
+      "recall": 0.9699525353090993,
+      "candidates_per_s1": 51.8551,
+      "p95_candidates": 107.0,
+      "max_candidates": 52324,
+      "missed_true_pairs": 5191,
+      "recall_India": 0.9432029795158287,
+      "recall_US": 0.9876278551103591,
+      "recall_S2": 0.968954150434522,
+      "recall_S3": 0.9708848715509039,
+      "recall_indic_name": 0.7993550987505038,
+      "recall_addr_empty_or_short": 0.764845292955892
+    },
+    "reverse_only_all@5": {
+      "recall": 0.9684186154202362,
+      "candidates_per_s1": 62.30886,
+      "p95_candidates": 174.0,
+      "max_candidates": 53630,
+      "missed_true_pairs": 5456,
+      "recall_India": 0.9388530027932961,
+      "recall_US": 0.9879547027609014,
+      "recall_S2": 0.9677314953551094,
+      "recall_S3": 0.9690602787261432,
+      "recall_indic_name": 0.7898428053204353,
+      "recall_addr_empty_or_short": 0.7619486504279132
+    },
+    "forward+reverse_name_char3@5": {
+      "recall": 0.9639789303079417,
+      "candidates_per_s1": 43.00588,
+      "p95_candidates": 83.0,
+      "max_candidates": 21923,
+      "missed_true_pairs": 6223,
+      "recall_India": 0.9329027001862198,
+      "recall_US": 0.984513189264016,
+      "recall_S2": 0.9627449805214264,
+      "recall_S3": 0.9651312475513516,
+      "recall_indic_name": 0.7612253123740427,
+      "recall_addr_empty_or_short": 0.7628703094140882
+    },
+    "forward+reverse_name_word@5": {
+      "recall": 0.9623003009956008,
+      "candidates_per_s1": 42.85252,
+      "p95_candidates": 84.0,
+      "max_candidates": 53617,
+      "missed_true_pairs": 6513,
+      "recall_India": 0.9304731145251397,
+      "recall_US": 0.9833307698223487,
+      "recall_S2": 0.9613904704824693,
+      "recall_S3": 0.9631499412324397,
+      "recall_indic_name": 0.7613059250302298,
+      "recall_addr_empty_or_short": 0.7357472021066491
+    },
+    "forward+reverse_addr_word@5": {
+      "recall": 0.9626765454966427,
+      "candidates_per_s1": 41.2819,
+      "p95_candidates": 78.0,
+      "max_candidates": 24759,
+      "missed_true_pairs": 6448,
+      "recall_India": 0.9355214152700186,
+      "recall_US": 0.9806198569560871,
+      "recall_S2": 0.9636080311657177,
+      "recall_S3": 0.9618066827111434,
+      "recall_indic_name": 0.8067714631197098,
+      "recall_addr_empty_or_short": 0.6483212639894668
+    },
+    "forward+reverse_name_addr_word@5": {
+      "recall": 0.9686443621208614,
+      "candidates_per_s1": 42.32626,
+      "p95_candidates": 79.0,
+      "max_candidates": 52040,
+      "missed_true_pairs": 5417,
+      "recall_India": 0.9418936219739292,
+      "recall_US": 0.9863204645081904,
+      "recall_S2": 0.9681869943062631,
+      "recall_S3": 0.969071472547154,
+      "recall_indic_name": 0.8088673921805724,
+      "recall_addr_empty_or_short": 0.7357472021066491
+    },
+    "forward+reverse_char3_addr@5": {
+      "recall": 0.9695647140541792,
+      "candidates_per_s1": 39.60374,
+      "p95_candidates": 69.0,
+      "max_candidates": 9740,
+      "missed_true_pairs": 5258,
+      "recall_India": 0.943290270018622,
+      "recall_US": 0.9869260939783127,
+      "recall_S2": 0.9692538207971232,
+      "recall_S3": 0.9698550400179101,
+      "recall_indic_name": 0.8071745264006449,
+      "recall_addr_empty_or_short": 0.7628703094140882
+    },
+    "forward+reverse_all@5": {
+      "recall": 0.972221579069229,
+      "candidates_per_s1": 75.16364,
+      "p95_candidates": 181.0,
+      "max_candidates": 53641,
+      "missed_true_pairs": 4799,
+      "recall_India": 0.9466945996275605,
+      "recall_US": 0.9890890563716066,
+      "recall_S2": 0.9710758166017381,
+      "recall_S3": 0.9732915430682263,
+      "recall_indic_name": 0.8090286174929464,
+      "recall_addr_empty_or_short": 0.7868334430546412
+    },
+    "reverse_only_all@8": {
+      "recall": 0.9718684880759435,
+      "candidates_per_s1": 101.53448,
+      "p95_candidates": 280.0,
+      "max_candidates": 54225,
+      "missed_true_pairs": 4860,
+      "recall_India": 0.9446432728119181,
+      "recall_US": 0.9898581096669999,
+      "recall_S2": 0.9708121066826491,
+      "recall_S3": 0.9728549840488051,
+      "recall_indic_name": 0.8061265618702136,
+      "recall_addr_empty_or_short": 0.7934167215273206
+    },
+    "forward+reverse_name_char3@8": {
+      "recall": 0.9650092614031026,
+      "candidates_per_s1": 55.17246,
+      "p95_candidates": 129.0,
+      "max_candidates": 24933,
+      "missed_true_pairs": 6045,
+      "recall_India": 0.9340520251396648,
+      "recall_US": 0.9854648927170653,
+      "recall_S2": 0.9635001498351813,
+      "recall_S3": 0.9664185369675938,
+      "recall_indic_name": 0.7613059250302298,
+      "recall_addr_empty_or_short": 0.7801184990125082
+    },
+    "forward+reverse_name_word@8": {
+      "recall": 0.9634695531373003,
+      "candidates_per_s1": 54.8382,
+      "p95_candidates": 132.0,
+      "max_candidates": 54205,
+      "missed_true_pairs": 6311,
+      "recall_India": 0.9315933426443203,
+      "recall_US": 0.9845324155964008,
+      "recall_S2": 0.9624213365298172,
+      "recall_S3": 0.9644484244696927,
+      "recall_indic_name": 0.7615477629987908,
+      "recall_addr_empty_or_short": 0.7576036866359447
+    },
+    "forward+reverse_addr_word@8": {
+      "recall": 0.9637531836073165,
+      "candidates_per_s1": 53.4796,
+      "p95_candidates": 123.0,
+      "max_candidates": 37506,
+      "missed_true_pairs": 6262,
+      "recall_India": 0.937703677839851,
+      "recall_US": 0.9809659309390141,
+      "recall_S2": 0.9648546598741384,
+      "recall_S3": 0.9627245760340292,
+      "recall_indic_name": 0.8178153970173317,
+      "recall_addr_empty_or_short": 0.6483212639894668
+    },
+    "forward+reverse_name_addr_word@8": {
+      "recall": 0.9709076175040519,
+      "candidates_per_s1": 55.198,
+      "p95_candidates": 129.0,
+      "max_candidates": 53496,
+      "missed_true_pairs": 5026,
+      "recall_India": 0.9454579841713222,
+      "recall_US": 0.9877239867722833,
+      "recall_S2": 0.9704045549895115,
+      "recall_S3": 0.9713773996753792,
+      "recall_indic_name": 0.8204756146715034,
+      "recall_addr_empty_or_short": 0.7576036866359447
+    },
+    "forward+reverse_char3_addr@8": {
+      "recall": 0.9716253762445011,
+      "candidates_per_s1": 51.46446,
+      "p95_candidates": 106.0,
+      "max_candidates": 14588,
+      "missed_true_pairs": 4902,
+      "recall_India": 0.9466509543761639,
+      "recall_US": 0.9881277397523648,
+      "recall_S2": 0.9711597243032664,
+      "recall_S3": 0.9720602227570381,
+      "recall_indic_name": 0.8183796856106409,
+      "recall_addr_empty_or_short": 0.7801184990125082
+    },
+    "forward+reverse_all@8": {
+      "recall": 0.9744848344524195,
+      "candidates_per_s1": 112.16238,
+      "p95_candidates": 287.0,
+      "max_candidates": 54236,
+      "missed_true_pairs": 4408,
+      "recall_India": 0.9503026070763501,
+      "recall_US": 0.9904637391371222,
+      "recall_S2": 0.9731615223254421,
+      "recall_S3": 0.9757206022275704,
+      "recall_indic_name": 0.8205562273276904,
+      "recall_addr_empty_or_short": 0.8086899275839368
+    },
+    "reverse_only_all@10": {
+      "recall": 0.9732750636721463,
+      "candidates_per_s1": 127.21692,
+      "p95_candidates": 347.0,
+      "max_candidates": 54390,
+      "missed_true_pairs": 4617,
+      "recall_India": 0.947131052141527,
+      "recall_US": 0.990550257632854,
+      "recall_S2": 0.9720707222055739,
+      "recall_S3": 0.9743997313482957,
+      "recall_indic_name": 0.8125755743651754,
+      "recall_addr_empty_or_short": 0.8052666227781435
+    },
+    "forward+reverse_name_char3@10": {
+      "recall": 0.9655302153276222,
+      "candidates_per_s1": 63.67832,
+      "p95_candidates": 159.0,
+      "max_candidates": 26486,
+      "missed_true_pairs": 5955,
+      "recall_India": 0.9346776070763501,
+      "recall_US": 0.9859167115281089,
+      "recall_S2": 0.9640275696733593,
+      "recall_S3": 0.9669334527340908,
+      "recall_indic_name": 0.7613865376864167,
+      "recall_addr_empty_or_short": 0.7884134298880843
+    },
+    "forward+reverse_name_word@10": {
+      "recall": 0.9640078721926372,
+      "candidates_per_s1": 62.34206,
+      "p95_candidates": 159.0,
+      "max_candidates": 54360,
+      "missed_true_pairs": 6218,
+      "recall_India": 0.9320006983240223,
+      "recall_US": 0.985157271398908,
+      "recall_S2": 0.9628648486664669,
+      "recall_S3": 0.9650752784462976,
+      "recall_indic_name": 0.7615477629987908,
+      "recall_addr_empty_or_short": 0.7678736010533246
+    },
+    "forward+reverse_addr_word@10": {
+      "recall": 0.964164158369993,
+      "candidates_per_s1": 61.85884,
+      "p95_candidates": 154.0,
+      "max_candidates": 43377,
+      "missed_true_pairs": 6191,
+      "recall_India": 0.938576582867784,
+      "recall_US": 0.9810716757671306,
+      "recall_S2": 0.9652861851962841,
+      "recall_S3": 0.9631163597694072,
+      "recall_indic_name": 0.8217654171704958,
+      "recall_addr_empty_or_short": 0.6483212639894668
+    },
+    "forward+reverse_name_addr_word@10": {
+      "recall": 0.9718800648298217,
+      "candidates_per_s1": 63.9836,
+      "p95_candidates": 159.0,
+      "max_candidates": 53883,
+      "missed_true_pairs": 4858,
+      "recall_India": 0.9468109869646183,
+      "recall_US": 0.9884449742367146,
+      "recall_S2": 0.9712795924483069,
+      "recall_S3": 0.9724408126714054,
+      "recall_indic_name": 0.8247480854494156,
+      "recall_addr_empty_or_short": 0.7678736010533246
+    },
+    "forward+reverse_char3_addr@10": {
+      "recall": 0.9724762676545496,
+      "candidates_per_s1": 59.81704,
+      "p95_candidates": 133.0,
+      "max_candidates": 17029,
+      "missed_true_pairs": 4755,
+      "recall_India": 0.9479457635009311,
+      "recall_US": 0.988685303391525,
+      "recall_S2": 0.972106682649086,
+      "recall_S3": 0.9728214025857727,
+      "recall_indic_name": 0.8224103184199919,
+      "recall_addr_empty_or_short": 0.7884134298880843
+    },
+    "forward+reverse_all@10": {
+      "recall": 0.9754167631396157,
+      "candidates_per_s1": 136.89826,
+      "p95_candidates": 352.0,
+      "max_candidates": 54401,
+      "missed_true_pairs": 4247,
+      "recall_India": 0.9518156424581006,
+      "recall_US": 0.99101168961009,
+      "recall_S2": 0.9740845070422535,
+      "recall_S3": 0.9766608831924778,
+      "recall_indic_name": 0.8248286981056026,
+      "recall_addr_empty_or_short": 0.8181698485845952
+    },
+    "forward+fallback_name_char3@1": {
+      "recall": 0.9633074785830054,
+      "candidates_per_s1": 28.47618,
+      "p95_candidates": 35.0,
+      "max_candidates": 42,
+      "missed_true_pairs": 6339,
+      "recall_India": 0.9322334729981379,
+      "recall_US": 0.9838402676305468,
+      "recall_S2": 0.9629367695534912,
+      "recall_S3": 0.9636536631779258,
+      "recall_indic_name": 0.7612253123740427,
+      "recall_addr_empty_or_short": 0.7741935483870968
+    },
+    "forward+fallback_name_word@1": {
+      "recall": 0.9630933086362584,
+      "candidates_per_s1": 28.49124,
+      "p95_candidates": 35.0,
+      "max_candidates": 42,
+      "missed_true_pairs": 6376,
+      "recall_India": 0.9321898277467412,
+      "recall_US": 0.9835134199800046,
+      "recall_S2": 0.9625412046748577,
+      "recall_S3": 0.9636088878938825,
+      "recall_indic_name": 0.7612253123740427,
+      "recall_addr_empty_or_short": 0.769321922317314
+    },
+    "forward+fallback_name_char3@3": {
+      "recall": 0.9669483676777032,
+      "candidates_per_s1": 32.3948,
+      "p95_candidates": 39.0,
+      "max_candidates": 46,
+      "missed_true_pairs": 5710,
+      "recall_India": 0.9357687383612663,
+      "recall_US": 0.9875509497808198,
+      "recall_S2": 0.9660773149535511,
+      "recall_S3": 0.9677617954888902,
+      "recall_indic_name": 0.7613059250302298,
+      "recall_addr_empty_or_short": 0.8570111915734036
+    },
+    "forward+fallback_name_word@3": {
+      "recall": 0.9668962722852512,
+      "candidates_per_s1": 32.36666,
+      "p95_candidates": 39.0,
+      "max_candidates": 46,
+      "missed_true_pairs": 5719,
+      "recall_India": 0.9359869646182495,
+      "recall_US": 0.9873202337922018,
+      "recall_S2": 0.9659934072520228,
+      "recall_S3": 0.9677394078468685,
+      "recall_indic_name": 0.7614671503426038,
+      "recall_addr_empty_or_short": 0.8558262014483212
+    },
+    "forward+fallback_name_char3@5": {
+      "recall": 0.9682623292428802,
+      "candidates_per_s1": 36.3809,
+      "p95_candidates": 43.0,
+      "max_candidates": 50,
+      "missed_true_pairs": 5483,
+      "recall_India": 0.936888966480447,
+      "recall_US": 0.9889929247096824,
+      "recall_S2": 0.9674078513635002,
+      "recall_S3": 0.9690602787261432,
+      "recall_indic_name": 0.7613865376864167,
+      "recall_addr_empty_or_short": 0.886899275839368
+    },
+    "forward+fallback_name_word@5": {
+      "recall": 0.9681581384579764,
+      "candidates_per_s1": 36.24954,
+      "p95_candidates": 43.0,
+      "max_candidates": 50,
+      "missed_true_pairs": 5501,
+      "recall_India": 0.9370780959031657,
+      "recall_US": 0.9886949165577175,
+      "recall_S2": 0.9670482469283788,
+      "recall_S3": 0.9691946045782728,
+      "recall_indic_name": 0.7614671503426038,
+      "recall_addr_empty_or_short": 0.8845292955892035
+    },
+    "forward+fallback_name_char3@10": {
+      "recall": 0.9695357721694837,
+      "candidates_per_s1": 46.36554,
+      "p95_candidates": 53.0,
+      "max_candidates": 60,
+      "missed_true_pairs": 5263,
+      "recall_India": 0.9377473230912476,
+      "recall_US": 0.9905406444666616,
+      "recall_S2": 0.9685585855558885,
+      "recall_S3": 0.9704483125314827,
+      "recall_indic_name": 0.7613865376864167,
+      "recall_addr_empty_or_short": 0.9158657011191573
+    },
+    "forward+fallback_name_word@10": {
+      "recall": 0.9692868719611021,
+      "candidates_per_s1": 45.84892,
+      "p95_candidates": 53.0,
+      "max_candidates": 60,
+      "missed_true_pairs": 5306,
+      "recall_India": 0.9380964851024208,
+      "recall_US": 0.9898965623317696,
+      "recall_S2": 0.9681510338627509,
+      "recall_S3": 0.9703475681423854,
+      "recall_indic_name": 0.7617089883111648,
+      "recall_addr_empty_or_short": 0.9102040816326531
+    },
+    "forward+mapped_name_char3@1": {
+      "recall": 0.9592961333642047,
+      "candidates_per_s1": 27.59844,
+      "p95_candidates": 35.0,
+      "max_candidates": 42,
+      "missed_true_pairs": 7032,
+      "recall_India": 0.9300657588454376,
+      "recall_US": 0.9786107052218719,
+      "recall_S2": 0.9593047647587654,
+      "recall_S3": 0.959288072983713,
+      "recall_indic_name": 0.7824264409512294,
+      "recall_addr_empty_or_short": 0.648584595128374
+    },
+    "forward+mapped_name_word@1": {
+      "recall": 0.9577737902292197,
+      "candidates_per_s1": 26.89398,
+      "p95_candidates": 34.0,
+      "max_candidates": 41,
+      "missed_true_pairs": 7295,
+      "recall_India": 0.9262395251396648,
+      "recall_US": 0.9786107052218719,
+      "recall_S2": 0.9575427030266707,
+      "recall_S3": 0.95798958974646,
+      "recall_indic_name": 0.7612253123740427,
+      "recall_addr_empty_or_short": 0.6483212639894668
+    },
+    "forward+mapped_char3_addr@1": {
+      "recall": 0.963290113452188,
+      "candidates_per_s1": 27.22756,
+      "p95_candidates": 34.0,
+      "max_candidates": 42,
+      "missed_true_pairs": 6342,
+      "recall_India": 0.9401041666666666,
+      "recall_US": 0.9786107052218719,
+      "recall_S2": 0.9640275696733593,
+      "recall_S3": 0.9626014440029104,
+      "recall_indic_name": 0.8380491737202741,
+      "recall_addr_empty_or_short": 0.6484529295589203
+    },
+    "forward+mapped_name_char3@3": {
+      "recall": 0.960291734197731,
+      "candidates_per_s1": 29.1266,
+      "p95_candidates": 38.0,
+      "max_candidates": 46,
+      "missed_true_pairs": 6860,
+      "recall_India": 0.9325680865921788,
+      "recall_US": 0.9786107052218719,
+      "recall_S2": 0.9605154330236739,
+      "recall_S3": 0.9600828342754799,
+      "recall_indic_name": 0.796291817815397,
+      "recall_addr_empty_or_short": 0.648584595128374
+    },
+    "forward+mapped_name_word@3": {
+      "recall": 0.9577737902292197,
+      "candidates_per_s1": 26.99616,
+      "p95_candidates": 34.0,
+      "max_candidates": 45,
+      "missed_true_pairs": 7295,
+      "recall_India": 0.9262395251396648,
+      "recall_US": 0.9786107052218719,
+      "recall_S2": 0.9575427030266707,
+      "recall_S3": 0.95798958974646,
+      "recall_indic_name": 0.7612253123740427,
+      "recall_addr_empty_or_short": 0.6483212639894668
+    },
+    "forward+mapped_char3_addr@3": {
+      "recall": 0.9687311877749479,
+      "candidates_per_s1": 28.49316,
+      "p95_candidates": 37.0,
+      "max_candidates": 46,
+      "missed_true_pairs": 5402,
+      "recall_India": 0.9537796787709497,
+      "recall_US": 0.9786107052218719,
+      "recall_S2": 0.9712556188192988,
+      "recall_S3": 0.9663737616835507,
+      "recall_indic_name": 0.9138250705360742,
+      "recall_addr_empty_or_short": 0.6484529295589203
+    },
+    "forward+mapped_name_char3@5": {
+      "recall": 0.9607142857142857,
+      "candidates_per_s1": 30.66086,
+      "p95_candidates": 42.0,
+      "max_candidates": 50,
+      "missed_true_pairs": 6787,
+      "recall_India": 0.9336301210428305,
+      "recall_US": 0.9786107052218719,
+      "recall_S2": 0.9609949056038358,
+      "recall_S3": 0.9604522303688364,
+      "recall_indic_name": 0.8021765417170496,
+      "recall_addr_empty_or_short": 0.6487162606978275
+    },
+    "forward+mapped_name_word@5": {
+      "recall": 0.9577737902292197,
+      "candidates_per_s1": 27.09832,
+      "p95_candidates": 35.0,
+      "max_candidates": 49,
+      "missed_true_pairs": 7295,
+      "recall_India": 0.9262395251396648,
+      "recall_US": 0.9786107052218719,
+      "recall_S2": 0.9575427030266707,
+      "recall_S3": 0.95798958974646,
+      "recall_indic_name": 0.7612253123740427,
+      "recall_addr_empty_or_short": 0.6483212639894668
+    },
+    "forward+mapped_char3_addr@5": {
+      "recall": 0.9697962491317434,
+      "candidates_per_s1": 30.00372,
+      "p95_candidates": 41.0,
+      "max_candidates": 50,
+      "missed_true_pairs": 5218,
+      "recall_India": 0.9564565875232774,
+      "recall_US": 0.9786107052218719,
+      "recall_S2": 0.9727659574468085,
+      "recall_S3": 0.9670230033021772,
+      "recall_indic_name": 0.9286577992744861,
+      "recall_addr_empty_or_short": 0.6484529295589203
+    },
+    "forward+mapped_name_char3@10": {
+      "recall": 0.9615709655012734,
+      "candidates_per_s1": 34.49722,
+      "p95_candidates": 52.0,
+      "max_candidates": 60,
+      "missed_true_pairs": 6639,
+      "recall_India": 0.9357832867783985,
+      "recall_US": 0.9786107052218719,
+      "recall_S2": 0.9620377584656877,
+      "recall_S3": 0.9611350534504953,
+      "recall_indic_name": 0.8141072148327287,
+      "recall_addr_empty_or_short": 0.6488479262672812
+    },
+    "forward+mapped_name_word@10": {
+      "recall": 0.9577737902292197,
+      "candidates_per_s1": 27.35378,
+      "p95_candidates": 35.0,
+      "max_candidates": 59,
+      "missed_true_pairs": 7295,
+      "recall_India": 0.9262395251396648,
+      "recall_US": 0.9786107052218719,
+      "recall_S2": 0.9575427030266707,
+      "recall_S3": 0.95798958974646,
+      "recall_indic_name": 0.7612253123740427,
+      "recall_addr_empty_or_short": 0.6483212639894668
+    },
+    "forward+mapped_char3_addr@10": {
+      "recall": 0.9706008335262792,
+      "candidates_per_s1": 33.945,
+      "p95_candidates": 51.0,
+      "max_candidates": 60,
+      "missed_true_pairs": 5079,
+      "recall_India": 0.9584788175046555,
+      "recall_US": 0.9786107052218719,
+      "recall_S2": 0.9739166916391969,
+      "recall_S3": 0.9675043376056417,
+      "recall_indic_name": 0.9398629584844821,
+      "recall_addr_empty_or_short": 0.6484529295589203
+    },
+    "U0 rev c3a@1 cap10": {
+      "recall": 0.9634290344987265,
+      "candidates_per_s1": 27.05052,
+      "p95_candidates": 34.0,
+      "max_candidates": 47,
+      "missed_true_pairs": 6318,
+      "recall_India": 0.9339501862197392,
+      "recall_US": 0.9829077905098823,
+      "recall_S2": 0.9631645190290681,
+      "recall_S3": 0.9636760508199473,
+      "recall_indic_name": 0.7798468359532447,
+      "recall_addr_empty_or_short": 0.7044107965766951
+    },
+    "U0b rev c3a@3 cap10": {
+      "recall": 0.9626591803658254,
+      "candidates_per_s1": 27.90526,
+      "p95_candidates": 35.049999999995634,
+      "max_candidates": 47,
+      "missed_true_pairs": 6451,
+      "recall_India": 0.933862895716946,
+      "recall_US": 0.9816869184034454,
+      "recall_S2": 0.9624692837878334,
+      "recall_S3": 0.9628365142441372,
+      "recall_indic_name": 0.7820233776702943,
+      "recall_addr_empty_or_short": 0.6895325872284398
+    },
+    "U0c rev c3a@3+na@3 cap10": {
+      "recall": 0.9627228525121556,
+      "candidates_per_s1": 28.36984,
+      "p95_candidates": 36.0,
+      "max_candidates": 49,
+      "missed_true_pairs": 6440,
+      "recall_India": 0.9336883147113594,
+      "recall_US": 0.981908021225871,
+      "recall_S2": 0.9620497452801918,
+      "recall_S3": 0.9633514300106342,
+      "recall_indic_name": 0.7770253929866989,
+      "recall_addr_empty_or_short": 0.6909809084924292
+    },
+    "U1 rev c3a@1 +fb3 +mp3": {
+      "recall": 0.980284788145404,
+      "candidates_per_s1": 34.35456,
+      "p95_candidates": 43.0,
+      "max_candidates": 1730,
+      "missed_true_pairs": 3406,
+      "recall_India": 0.9663058659217877,
+      "recall_US": 0.9895216488502653,
+      "recall_S2": 0.9817560683248426,
+      "recall_S3": 0.978910841215649,
+      "recall_indic_name": 0.9165659008464329,
+      "recall_addr_empty_or_short": 0.8643844634628045
+    },
+    "U1c rev c3a@1 cap10 +fb3 +mp3": {
+      "recall": 0.9802442695068303,
+      "candidates_per_s1": 34.21056,
+      "p95_candidates": 43.0,
+      "max_candidates": 54,
+      "missed_true_pairs": 3413,
+      "recall_India": 0.9662476722532588,
+      "recall_US": 0.989492809351688,
+      "recall_S2": 0.9817440815103387,
+      "recall_S3": 0.9788436782895842,
+      "recall_indic_name": 0.9164046755340588,
+      "recall_addr_empty_or_short": 0.8641211323238973
+    },
+    "U2 rev c3a@3 cap10 +fb3 +mp3": {
+      "recall": 0.979902755267423,
+      "candidates_per_s1": 35.03742,
+      "p95_candidates": 44.0,
+      "max_candidates": 58,
+      "missed_true_pairs": 3472,
+      "recall_India": 0.9661167364990689,
+      "recall_US": 0.9890121510420672,
+      "recall_S2": 0.9813844770752173,
+      "recall_S3": 0.9785190574802709,
+      "recall_indic_name": 0.9164046755340588,
+      "recall_addr_empty_or_short": 0.8625411454904542
+    },
+    "U3 rev c3a@3 na@3 cap10 +fb3 +mp3": {
+      "recall": 0.9802326927529521,
+      "candidates_per_s1": 35.51288,
+      "p95_candidates": 45.0,
+      "max_candidates": 58,
+      "missed_true_pairs": 3415,
+      "recall_India": 0.9666986731843575,
+      "recall_US": 0.9891755748673383,
+      "recall_S2": 0.9814324243332334,
+      "recall_S3": 0.9791123299938433,
+      "recall_indic_name": 0.9157597742845627,
+      "recall_addr_empty_or_short": 0.862936142198815
+    },
+    "U4 rev c3a@1 na@1 cap10 +fb5 +mp5": {
+      "recall": 0.9835262792313035,
+      "candidates_per_s1": 39.82352,
+      "p95_candidates": 50.0,
+      "max_candidates": 61,
+      "missed_true_pairs": 2846,
+      "recall_India": 0.9709613594040968,
+      "recall_US": 0.9918288087364454,
+      "recall_S2": 0.9850284686844472,
+      "recall_S3": 0.9821234678457491,
+      "recall_indic_name": 0.9298669891172914,
+      "recall_addr_empty_or_short": 0.8944042132982225
+    },
+    "U5 rev c3a@3 cap10 +fb5 +mp5": {
+      "recall": 0.9821139152581616,
+      "candidates_per_s1": 40.51686,
+      "p95_candidates": 52.0,
+      "max_candidates": 66,
+      "missed_true_pairs": 3090,
+      "recall_India": 0.9695792597765364,
+      "recall_US": 0.9903964469737753,
+      "recall_S2": 0.9839736290080912,
+      "recall_S3": 0.980377231768064,
+      "recall_indic_name": 0.9299476017734785,
+      "recall_addr_empty_or_short": 0.8908492429229756
+    },
+    "U6 rev c3a@3 na@3 cap10 +fb5 +mp5": {
+      "recall": 0.9824554294975689,
+      "candidates_per_s1": 40.997,
+      "p95_candidates": 52.0,
+      "max_candidates": 66,
+      "missed_true_pairs": 3031,
+      "recall_India": 0.9702484869646183,
+      "recall_US": 0.9905214181342767,
+      "recall_S2": 0.9840455498951154,
+      "recall_S3": 0.9809705042816366,
+      "recall_indic_name": 0.9297057638049173,
+      "recall_addr_empty_or_short": 0.8908492429229756
+    },
+    "U7 rev c3a@5 na@5 cap15 +fb5 +mp5": {
+      "recall": 0.9827969437369761,
+      "candidates_per_s1": 43.26758,
+      "p95_candidates": 55.0,
+      "max_candidates": 71,
+      "missed_true_pairs": 2972,
+      "recall_India": 0.970641294227188,
+      "recall_US": 0.9908290394524341,
+      "recall_S2": 0.984225352112676,
+      "recall_S3": 0.9814630324061119,
+      "recall_indic_name": 0.9295445384925434,
+      "recall_addr_empty_or_short": 0.8937458854509546
+    },
+    "U8 rev all@3 cap15 +fb5 +mp5": {
+      "recall": 0.9827506367214633,
+      "candidates_per_s1": 43.27352,
+      "p95_candidates": 55.0,
+      "max_candidates": 71,
+      "missed_true_pairs": 2980,
+      "recall_India": 0.9707140363128491,
+      "recall_US": 0.9907040682919326,
+      "recall_S2": 0.9843212466287085,
+      "recall_S3": 0.981283931269939,
+      "recall_indic_name": 0.9301894397420395,
+      "recall_addr_empty_or_short": 0.894535878867676
+    },
+    "U9 rev c3a@10 na@10 cap20 +fb10 +mp10": {
+      "recall": 0.9848807594350544,
+      "candidates_per_s1": 60.68142,
+      "p95_candidates": 79.0,
+      "max_candidates": 98,
+      "missed_true_pairs": 2612,
+      "recall_India": 0.97387104283054,
+      "recall_US": 0.9921556563869877,
+      "recall_S2": 0.986562780940965,
+      "recall_S3": 0.9833100128728942,
+      "recall_indic_name": 0.9411527609834744,
+      "recall_addr_empty_or_short": 0.9216589861751152
+    }
+  },
+  "specs": {
+    "forward_only": {
+      "forward": {
+        "configA": 1
+      }
+    },
+    "reverse_only_all@1": {
+      "reverse": {
+        "name_char3": 1,
+        "name_word": 1,
+        "addr_word": 1,
+        "name_addr_word": 1,
+        "char3_addr": 1
+      }
+    },
+    "forward+reverse_name_char3@1": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "name_char3": 1
+      }
+    },
+    "forward+reverse_name_word@1": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "name_word": 1
+      }
+    },
+    "forward+reverse_addr_word@1": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "addr_word": 1
+      }
+    },
+    "forward+reverse_name_addr_word@1": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "name_addr_word": 1
+      }
+    },
+    "forward+reverse_char3_addr@1": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "char3_addr": 1
+      }
+    },
+    "forward+reverse_all@1": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "name_char3": 1,
+        "name_word": 1,
+        "addr_word": 1,
+        "name_addr_word": 1,
+        "char3_addr": 1
+      }
+    },
+    "reverse_only_all@3": {
+      "reverse": {
+        "name_char3": 3,
+        "name_word": 3,
+        "addr_word": 3,
+        "name_addr_word": 3,
+        "char3_addr": 3
+      }
+    },
+    "forward+reverse_name_char3@3": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "name_char3": 3
+      }
+    },
+    "forward+reverse_name_word@3": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "name_word": 3
+      }
+    },
+    "forward+reverse_addr_word@3": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "addr_word": 3
+      }
+    },
+    "forward+reverse_name_addr_word@3": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "name_addr_word": 3
+      }
+    },
+    "forward+reverse_char3_addr@3": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "char3_addr": 3
+      }
+    },
+    "forward+reverse_all@3": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "name_char3": 3,
+        "name_word": 3,
+        "addr_word": 3,
+        "name_addr_word": 3,
+        "char3_addr": 3
+      }
+    },
+    "reverse_only_all@5": {
+      "reverse": {
+        "name_char3": 5,
+        "name_word": 5,
+        "addr_word": 5,
+        "name_addr_word": 5,
+        "char3_addr": 5
+      }
+    },
+    "forward+reverse_name_char3@5": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "name_char3": 5
+      }
+    },
+    "forward+reverse_name_word@5": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "name_word": 5
+      }
+    },
+    "forward+reverse_addr_word@5": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "addr_word": 5
+      }
+    },
+    "forward+reverse_name_addr_word@5": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "name_addr_word": 5
+      }
+    },
+    "forward+reverse_char3_addr@5": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "char3_addr": 5
+      }
+    },
+    "forward+reverse_all@5": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "name_char3": 5,
+        "name_word": 5,
+        "addr_word": 5,
+        "name_addr_word": 5,
+        "char3_addr": 5
+      }
+    },
+    "reverse_only_all@8": {
+      "reverse": {
+        "name_char3": 8,
+        "name_word": 8,
+        "addr_word": 8,
+        "name_addr_word": 8,
+        "char3_addr": 8
+      }
+    },
+    "forward+reverse_name_char3@8": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "name_char3": 8
+      }
+    },
+    "forward+reverse_name_word@8": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "name_word": 8
+      }
+    },
+    "forward+reverse_addr_word@8": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "addr_word": 8
+      }
+    },
+    "forward+reverse_name_addr_word@8": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "name_addr_word": 8
+      }
+    },
+    "forward+reverse_char3_addr@8": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "char3_addr": 8
+      }
+    },
+    "forward+reverse_all@8": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "name_char3": 8,
+        "name_word": 8,
+        "addr_word": 8,
+        "name_addr_word": 8,
+        "char3_addr": 8
+      }
+    },
+    "reverse_only_all@10": {
+      "reverse": {
+        "name_char3": 10,
+        "name_word": 10,
+        "addr_word": 10,
+        "name_addr_word": 10,
+        "char3_addr": 10
+      }
+    },
+    "forward+reverse_name_char3@10": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "name_char3": 10
+      }
+    },
+    "forward+reverse_name_word@10": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "name_word": 10
+      }
+    },
+    "forward+reverse_addr_word@10": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "addr_word": 10
+      }
+    },
+    "forward+reverse_name_addr_word@10": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "name_addr_word": 10
+      }
+    },
+    "forward+reverse_char3_addr@10": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "char3_addr": 10
+      }
+    },
+    "forward+reverse_all@10": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "name_char3": 10,
+        "name_word": 10,
+        "addr_word": 10,
+        "name_addr_word": 10,
+        "char3_addr": 10
+      }
+    },
+    "forward+fallback_name_char3@1": {
+      "forward": {
+        "configA": 1
+      },
+      "fallback": {
+        "name_char3": 1
+      }
+    },
+    "forward+fallback_name_word@1": {
+      "forward": {
+        "configA": 1
+      },
+      "fallback": {
+        "name_word": 1
+      }
+    },
+    "forward+fallback_name_char3@3": {
+      "forward": {
+        "configA": 1
+      },
+      "fallback": {
+        "name_char3": 3
+      }
+    },
+    "forward+fallback_name_word@3": {
+      "forward": {
+        "configA": 1
+      },
+      "fallback": {
+        "name_word": 3
+      }
+    },
+    "forward+fallback_name_char3@5": {
+      "forward": {
+        "configA": 1
+      },
+      "fallback": {
+        "name_char3": 5
+      }
+    },
+    "forward+fallback_name_word@5": {
+      "forward": {
+        "configA": 1
+      },
+      "fallback": {
+        "name_word": 5
+      }
+    },
+    "forward+fallback_name_char3@10": {
+      "forward": {
+        "configA": 1
+      },
+      "fallback": {
+        "name_char3": 10
+      }
+    },
+    "forward+fallback_name_word@10": {
+      "forward": {
+        "configA": 1
+      },
+      "fallback": {
+        "name_word": 10
+      }
+    },
+    "forward+mapped_name_char3@1": {
+      "forward": {
+        "configA": 1
+      },
+      "mapped": {
+        "name_char3": 1
+      }
+    },
+    "forward+mapped_name_word@1": {
+      "forward": {
+        "configA": 1
+      },
+      "mapped": {
+        "name_word": 1
+      }
+    },
+    "forward+mapped_char3_addr@1": {
+      "forward": {
+        "configA": 1
+      },
+      "mapped": {
+        "char3_addr": 1
+      }
+    },
+    "forward+mapped_name_char3@3": {
+      "forward": {
+        "configA": 1
+      },
+      "mapped": {
+        "name_char3": 3
+      }
+    },
+    "forward+mapped_name_word@3": {
+      "forward": {
+        "configA": 1
+      },
+      "mapped": {
+        "name_word": 3
+      }
+    },
+    "forward+mapped_char3_addr@3": {
+      "forward": {
+        "configA": 1
+      },
+      "mapped": {
+        "char3_addr": 3
+      }
+    },
+    "forward+mapped_name_char3@5": {
+      "forward": {
+        "configA": 1
+      },
+      "mapped": {
+        "name_char3": 5
+      }
+    },
+    "forward+mapped_name_word@5": {
+      "forward": {
+        "configA": 1
+      },
+      "mapped": {
+        "name_word": 5
+      }
+    },
+    "forward+mapped_char3_addr@5": {
+      "forward": {
+        "configA": 1
+      },
+      "mapped": {
+        "char3_addr": 5
+      }
+    },
+    "forward+mapped_name_char3@10": {
+      "forward": {
+        "configA": 1
+      },
+      "mapped": {
+        "name_char3": 10
+      }
+    },
+    "forward+mapped_name_word@10": {
+      "forward": {
+        "configA": 1
+      },
+      "mapped": {
+        "name_word": 10
+      }
+    },
+    "forward+mapped_char3_addr@10": {
+      "forward": {
+        "configA": 1
+      },
+      "mapped": {
+        "char3_addr": 10
+      }
+    },
+    "U0 rev c3a@1 cap10": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "char3_addr": 1,
+        "_cap": 10
+      }
+    },
+    "U0b rev c3a@3 cap10": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "char3_addr": 3,
+        "_cap": 10
+      }
+    },
+    "U0c rev c3a@3+na@3 cap10": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "char3_addr": 3,
+        "name_addr_word": 3,
+        "_cap": 10
+      }
+    },
+    "U1 rev c3a@1 +fb3 +mp3": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "char3_addr": 1
+      },
+      "fallback": {
+        "name_char3": 3
+      },
+      "mapped": {
+        "char3_addr": 3
+      }
+    },
+    "U1c rev c3a@1 cap10 +fb3 +mp3": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "char3_addr": 1,
+        "_cap": 10
+      },
+      "fallback": {
+        "name_char3": 3
+      },
+      "mapped": {
+        "char3_addr": 3
+      }
+    },
+    "U2 rev c3a@3 cap10 +fb3 +mp3": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "char3_addr": 3,
+        "_cap": 10
+      },
+      "fallback": {
+        "name_char3": 3
+      },
+      "mapped": {
+        "char3_addr": 3
+      }
+    },
+    "U3 rev c3a@3 na@3 cap10 +fb3 +mp3": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "char3_addr": 3,
+        "name_addr_word": 3,
+        "_cap": 10
+      },
+      "fallback": {
+        "name_char3": 3
+      },
+      "mapped": {
+        "char3_addr": 3
+      }
+    },
+    "U4 rev c3a@1 na@1 cap10 +fb5 +mp5": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "char3_addr": 1,
+        "name_addr_word": 1,
+        "_cap": 10
+      },
+      "fallback": {
+        "name_char3": 5
+      },
+      "mapped": {
+        "char3_addr": 5
+      }
+    },
+    "U5 rev c3a@3 cap10 +fb5 +mp5": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "char3_addr": 3,
+        "_cap": 10
+      },
+      "fallback": {
+        "name_char3": 5
+      },
+      "mapped": {
+        "char3_addr": 5
+      }
+    },
+    "U6 rev c3a@3 na@3 cap10 +fb5 +mp5": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "char3_addr": 3,
+        "name_addr_word": 3,
+        "_cap": 10
+      },
+      "fallback": {
+        "name_char3": 5
+      },
+      "mapped": {
+        "char3_addr": 5
+      }
+    },
+    "U7 rev c3a@5 na@5 cap15 +fb5 +mp5": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "char3_addr": 5,
+        "name_addr_word": 5,
+        "_cap": 15
+      },
+      "fallback": {
+        "name_char3": 5
+      },
+      "mapped": {
+        "char3_addr": 5
+      }
+    },
+    "U8 rev all@3 cap15 +fb5 +mp5": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "name_char3": 3,
+        "name_word": 3,
+        "addr_word": 3,
+        "name_addr_word": 3,
+        "char3_addr": 3,
+        "_cap": 15
+      },
+      "fallback": {
+        "name_char3": 5
+      },
+      "mapped": {
+        "char3_addr": 5
+      }
+    },
+    "U9 rev c3a@10 na@10 cap20 +fb10 +mp10": {
+      "forward": {
+        "configA": 1
+      },
+      "reverse": {
+        "char3_addr": 10,
+        "name_addr_word": 10,
+        "_cap": 20
+      },
+      "fallback": {
+        "name_char3": 10
+      },
+      "mapped": {
+        "char3_addr": 10
+      }
+    }
+  }
+}

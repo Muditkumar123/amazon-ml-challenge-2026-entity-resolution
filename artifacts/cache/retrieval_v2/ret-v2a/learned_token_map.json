@@ -1,0 +1,7713 @@
+{
+ "version": "ret-v2a",
+ "method": "positional alignment, equal token counts",
+ "learned_from": "FIT_POOL ground truth only",
+ "manifest_v2_sha256": "972d5ca38deb904e6f3e871e42984cb65082baa42ec0a6b34833ceeacb869283",
+ "pairs_with_nonlatin_target": 440229,
+ "pairs_aligned": 418475,
+ "nonlatin_tokens_seen": 1312,
+ "mappings": 1282,
+ "rejected": {
+  "confidence": 29,
+  "ambiguous": 1
+ },
+ "thresholds": {
+  "support": 10,
+  "confidence": 0.6,
+  "runner_up_ratio": 0.5
+ },
+ "map": {
+  "ಪ್ರೈವೇಟ್": {
+   "to": "private",
+   "support": 14966,
+   "confidence": 0.8171,
+   "runner_up": 3351
+  },
+  "ಲಿಮಿಟೆಡ್": {
+   "to": "limited",
+   "support": 17787,
+   "confidence": 0.8415,
+   "runner_up": 3351
+  },
+  "പെർഫെക്റ്റ്": {
+   "to": "perfect",
+   "support": 173,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "കൺസൾട്ടിംഗ്": {
+   "to": "consulting",
+   "support": 347,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "പ്രൈവറ്റ്": {
+   "to": "private",
+   "support": 10149,
+   "confidence": 0.8222,
+   "runner_up": 2195
+  },
+  "ലിമിറ്റഡ്": {
+   "to": "limited",
+   "support": 11862,
+   "confidence": 0.8439,
+   "runner_up": 2195
+  },
+  "क्रिएटिव": {
+   "to": "creative",
+   "support": 2557,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "शक्ति": {
+   "to": "shakti",
+   "support": 2804,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "केयर": {
+   "to": "care",
+   "support": 4881,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "अल": {
+   "to": "al",
+   "support": 2782,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "प्रॉपर्टीज": {
+   "to": "properties",
+   "support": 4939,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "प्राइवेट": {
+   "to": "private",
+   "support": 147803,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "लिमिटेड": {
+   "to": "limited",
+   "support": 174807,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "মডার্ন": {
+   "to": "modern",
+   "support": 350,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ইনভেস্টমেন্টস": {
+   "to": "investments",
+   "support": 576,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "লিমিটেড": {
+   "to": "limited",
+   "support": 20044,
+   "confidence": 0.8392,
+   "runner_up": 3842
+  },
+  "राज": {
+   "to": "raj",
+   "support": 2718,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "टेक्नोलॉजीज": {
+   "to": "technologies",
+   "support": 4841,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "इंटरनेशनल": {
+   "to": "international",
+   "support": 7768,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "सिस्टम्स": {
+   "to": "systems",
+   "support": 4862,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "सेवन": {
+   "to": "seven",
+   "support": 2798,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ग्लोबल": {
+   "to": "global",
+   "support": 7574,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "યુનિવર્સલ": {
+   "to": "universal",
+   "support": 299,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "માર્કેટિંગ": {
+   "to": "marketing",
+   "support": 600,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "પ્રાઇવેટ": {
+   "to": "private",
+   "support": 16844,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "લિમિટેડ": {
+   "to": "limited",
+   "support": 19914,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "अल्फा": {
+   "to": "alpha",
+   "support": 2740,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "प्रोड्यूसर": {
+   "to": "producer",
+   "support": 4980,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "लाइफ": {
+   "to": "life",
+   "support": 2842,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ॐ": {
+   "to": "om",
+   "support": 1310,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "इंफ्रा": {
+   "to": "infra",
+   "support": 4888,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "फर्स्ट": {
+   "to": "first",
+   "support": 2550,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "एसएस": {
+   "to": "ss",
+   "support": 2588,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "एक्सपोर्ट्स": {
+   "to": "exports",
+   "support": 4872,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ग्रीन": {
+   "to": "green",
+   "support": 2745,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "प्रा": {
+   "to": "pvt",
+   "support": 32882,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "लि": {
+   "to": "ltd",
+   "support": 32882,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ఫ్యూచర్": {
+   "to": "future",
+   "support": 266,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "బిజినెస్": {
+   "to": "business",
+   "support": 612,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ప్రైవేట్": {
+   "to": "private",
+   "support": 16318,
+   "confidence": 0.8191,
+   "runner_up": 3604
+  },
+  "లిమిటెడ్": {
+   "to": "limited",
+   "support": 19194,
+   "confidence": 0.8419,
+   "runner_up": 3604
+  },
+  "ಸಿಟಿ": {
+   "to": "city",
+   "support": 307,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಜಯ್": {
+   "to": "jay",
+   "support": 116,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಎಸ್ಟೇಟ್": {
+   "to": "estate",
+   "support": 676,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "एपेक्स": {
+   "to": "apex",
+   "support": 2759,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "सर्विसेज": {
+   "to": "services",
+   "support": 4914,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "लोटस": {
+   "to": "lotus",
+   "support": 2877,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ब्लैक": {
+   "to": "black",
+   "support": 2710,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "इंफ्रास्ट्रक्चर": {
+   "to": "infrastructure",
+   "support": 5065,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਫੂਡਜ਼": {
+   "to": "foods",
+   "support": 135,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਪ੍ਰਾਈਵੇਟ": {
+   "to": "private",
+   "support": 3685,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਲਿਮਟਿਡ": {
+   "to": "limited",
+   "support": 4364,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "डायनामिक": {
+   "to": "dynamic",
+   "support": 2818,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "बिजनेस": {
+   "to": "business",
+   "support": 4903,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "साई": {
+   "to": "sai",
+   "support": 1432,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "लॉजिस्टिक्स": {
+   "to": "logistics",
+   "support": 4810,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "साईं": {
+   "to": "sai",
+   "support": 1419,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ईस्ट": {
+   "to": "east",
+   "support": 2932,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "कंसल्टिंग": {
+   "to": "consulting",
+   "support": 4993,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "सदर्न": {
+   "to": "southern",
+   "support": 2847,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "हेल्थकेयर": {
+   "to": "healthcare",
+   "support": 4882,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഓം": {
+   "to": "om",
+   "support": 182,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "മീഡിയ": {
+   "to": "media",
+   "support": 283,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "എൽഎൽപി": {
+   "to": "llp",
+   "support": 708,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "टेक": {
+   "to": "tech",
+   "support": 7742,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "সাউথ": {
+   "to": "south",
+   "support": 301,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "বিগ": {
+   "to": "big",
+   "support": 306,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "প্রজেক্টস": {
+   "to": "projects",
+   "support": 572,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ઈસ્ટર્ન": {
+   "to": "eastern",
+   "support": 336,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ફૂડ્સ": {
+   "to": "foods",
+   "support": 553,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "बेस्ट": {
+   "to": "best",
+   "support": 2822,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "इंजीनियरिंग": {
+   "to": "engineering",
+   "support": 4966,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "சில்வர்": {
+   "to": "silver",
+   "support": 397,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "சொல்யூஷன்ஸ்": {
+   "to": "solutions",
+   "support": 583,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "லிமிடெட்": {
+   "to": "limited",
+   "support": 21851,
+   "confidence": 0.8422,
+   "runner_up": 4093
+  },
+  "सुपर": {
+   "to": "super",
+   "support": 2819,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "हॉस्पिटैलिटी": {
+   "to": "hospitality",
+   "support": 4872,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "भारत": {
+   "to": "bharat",
+   "support": 2748,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "मीडिया": {
+   "to": "media",
+   "support": 4826,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "परफेक्ट": {
+   "to": "perfect",
+   "support": 2730,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ट्रेडिंग": {
+   "to": "trading",
+   "support": 4926,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "শ্যাম": {
+   "to": "shyam",
+   "support": 266,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "এন্টারপ্রাইজেস": {
+   "to": "enterprises",
+   "support": 593,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "প্রাইভেট": {
+   "to": "private",
+   "support": 16861,
+   "confidence": 0.8144,
+   "runner_up": 3842
+  },
+  "बिल्डर्स": {
+   "to": "builders",
+   "support": 5083,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "कंसल्टेंसी": {
+   "to": "consultancy",
+   "support": 4940,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "லைஃப்": {
+   "to": "life",
+   "support": 339,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "பவர்": {
+   "to": "power",
+   "support": 581,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "பிரைவேட்": {
+   "to": "private",
+   "support": 18547,
+   "confidence": 0.8192,
+   "runner_up": 4093
+  },
+  "ಶ್ಯಾಮ್": {
+   "to": "shyam",
+   "support": 263,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಪ್ರೊಡಕ್ಟ್ಸ್": {
+   "to": "products",
+   "support": 653,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "వైట్": {
+   "to": "white",
+   "support": 298,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ఇంటర్నేషనల్": {
+   "to": "international",
+   "support": 970,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "आनंद": {
+   "to": "anand",
+   "support": 2828,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "टेक्नोलॉजी": {
+   "to": "technology",
+   "support": 4865,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "होटल": {
+   "to": "hotel",
+   "support": 2874,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "मार्केटिंग": {
+   "to": "marketing",
+   "support": 4868,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "बालाजी": {
+   "to": "balaji",
+   "support": 2804,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "इम्पेक्स": {
+   "to": "impex",
+   "support": 4957,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "इन्वेस्टमेंट्स": {
+   "to": "investments",
+   "support": 4766,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "एलएलपी": {
+   "to": "llp",
+   "support": 11218,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "इंडो": {
+   "to": "indo",
+   "support": 2908,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "डिजिटल": {
+   "to": "digital",
+   "support": 2853,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "फाउंडेशन": {
+   "to": "foundation",
+   "support": 4985,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ओम": {
+   "to": "om",
+   "support": 1378,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "गुरु": {
+   "to": "guru",
+   "support": 2766,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "गैलेक्सी": {
+   "to": "galaxy",
+   "support": 2776,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "इंडस्ट्रीज": {
+   "to": "industries",
+   "support": 5005,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "रेड": {
+   "to": "red",
+   "support": 2698,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "कंस्ट्रक्शन": {
+   "to": "construction",
+   "support": 4900,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "फूड्स": {
+   "to": "foods",
+   "support": 4829,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "वन": {
+   "to": "one",
+   "support": 2749,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਨਾਰਥ": {
+   "to": "north",
+   "support": 41,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਫਾਊਂਡੇਸ਼ਨ": {
+   "to": "foundation",
+   "support": 130,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "సెవెన్": {
+   "to": "seven",
+   "support": 294,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "స్మార్ట్": {
+   "to": "smart",
+   "support": 260,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "టెక్నాలజీ": {
+   "to": "technology",
+   "support": 655,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "सुप्रीम": {
+   "to": "supreme",
+   "support": 2696,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "গোল্ডেন": {
+   "to": "golden",
+   "support": 331,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "এস্টেট": {
+   "to": "estate",
+   "support": 562,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "हरि": {
+   "to": "hari",
+   "support": 2742,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ग्रेट": {
+   "to": "great",
+   "support": 2585,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "मैनेजमेंट": {
+   "to": "management",
+   "support": 4928,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "அபெக்ஸ்": {
+   "to": "apex",
+   "support": 320,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "இம்பெக்ஸ்": {
+   "to": "impex",
+   "support": 624,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "हाईटेक": {
+   "to": "hitech",
+   "support": 2654,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "सॉल्यूशंस": {
+   "to": "solutions",
+   "support": 4977,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "विजय": {
+   "to": "vijay",
+   "support": 2661,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "એસ્ટેટ": {
+   "to": "estate",
+   "support": 664,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "પ્રા": {
+   "to": "pvt",
+   "support": 3698,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "લિ": {
+   "to": "ltd",
+   "support": 3698,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "யுனிக்": {
+   "to": "unique",
+   "support": 377,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "பெஸ்ட்": {
+   "to": "best",
+   "support": 279,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "பில்டர்ஸ்": {
+   "to": "builders",
+   "support": 646,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "स्मार्ट": {
+   "to": "smart",
+   "support": 2862,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ହୋଟେଲ୍": {
+   "to": "hotel",
+   "support": 87,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ମ୍ୟାନେଜମେଣ୍ଟ୍": {
+   "to": "management",
+   "support": 139,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ପ୍ରାଇଭେଟ୍": {
+   "to": "private",
+   "support": 4010,
+   "confidence": 0.8124,
+   "runner_up": 926
+  },
+  "ଲିମିଟେଡ୍": {
+   "to": "limited",
+   "support": 4695,
+   "confidence": 0.8353,
+   "runner_up": 926
+  },
+  "સાંઈ": {
+   "to": "sai",
+   "support": 157,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "સોલ્યુશન્સ": {
+   "to": "solutions",
+   "support": 524,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "रियल": {
+   "to": "real",
+   "support": 2751,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "பம்பாய்": {
+   "to": "bombay",
+   "support": 363,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "మై": {
+   "to": "my",
+   "support": 312,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ఆగ్రో": {
+   "to": "agro",
+   "support": 632,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "బాంబే": {
+   "to": "bombay",
+   "support": 272,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "బిల్డర్స్": {
+   "to": "builders",
+   "support": 655,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ड्रीम": {
+   "to": "dream",
+   "support": 2770,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "इनोवेटिव": {
+   "to": "innovative",
+   "support": 2859,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "एग्रो": {
+   "to": "agro",
+   "support": 4865,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "मां": {
+   "to": "maa",
+   "support": 1374,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "সুপার": {
+   "to": "super",
+   "support": 323,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "বোম্বে": {
+   "to": "bombay",
+   "support": 340,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ভেঞ্চারস": {
+   "to": "ventures",
+   "support": 494,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "शिवम": {
+   "to": "shivam",
+   "support": 2802,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ब्लू": {
+   "to": "blue",
+   "support": 2885,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಪ್ರೀಮಿಯರ್": {
+   "to": "premier",
+   "support": 267,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಫುಡ್ಸ್": {
+   "to": "foods",
+   "support": 638,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ওয়ান": {
+   "to": "one",
+   "support": 313,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ফাইন্যান্স": {
+   "to": "finance",
+   "support": 558,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "எஸ்எஸ்": {
+   "to": "ss",
+   "support": 351,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "சிட்டி": {
+   "to": "city",
+   "support": 310,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ஹெல்த்கேர்": {
+   "to": "healthcare",
+   "support": 598,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "रॉयल": {
+   "to": "royal",
+   "support": 2901,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "બ્રાઇટ": {
+   "to": "bright",
+   "support": 297,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ઇન્ફ્રા": {
+   "to": "infra",
+   "support": 588,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "মার্কেটিং": {
+   "to": "marketing",
+   "support": 588,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "कंस्ट्रक्शंस": {
+   "to": "constructions",
+   "support": 4915,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "स्काई": {
+   "to": "sky",
+   "support": 2652,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "స్వస్తిక్": {
+   "to": "swastik",
+   "support": 303,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "గ్రీన్": {
+   "to": "green",
+   "support": 270,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ఎస్టేట్": {
+   "to": "estate",
+   "support": 635,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "सिटी": {
+   "to": "city",
+   "support": 2829,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "फॉर्च्यून": {
+   "to": "fortune",
+   "support": 2799,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "इंडियन": {
+   "to": "indian",
+   "support": 2808,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "डेवलपर्स": {
+   "to": "developers",
+   "support": 4861,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "इंफोटेक": {
+   "to": "infotech",
+   "support": 5018,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "બેસ્ટ": {
+   "to": "best",
+   "support": 327,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ઇન્ફ્રાસ્ટ્રક્ચર": {
+   "to": "infrastructure",
+   "support": 600,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ઇન્ડો": {
+   "to": "indo",
+   "support": 272,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ઇન્ટરનેશનલ": {
+   "to": "international",
+   "support": 811,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "न्यू": {
+   "to": "new",
+   "support": 2737,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "સિલ્વર": {
+   "to": "silver",
+   "support": 315,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "વેન્ચર્સ": {
+   "to": "ventures",
+   "support": 545,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "गोल्ड": {
+   "to": "gold",
+   "support": 2812,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ஸ்டார்": {
+   "to": "star",
+   "support": 344,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ஃபவுண்டேஷன்": {
+   "to": "foundation",
+   "support": 655,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "गुजरात": {
+   "to": "gujarat",
+   "support": 2702,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "शिवा": {
+   "to": "shiva",
+   "support": 2742,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ব্লু": {
+   "to": "blue",
+   "support": 320,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "বিজনেস": {
+   "to": "business",
+   "support": 651,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "बाबा": {
+   "to": "baba",
+   "support": 2783,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "वेंचर्स": {
+   "to": "ventures",
+   "support": 4867,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "शिव": {
+   "to": "shiv",
+   "support": 2742,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "एंटरप्राइजेज": {
+   "to": "enterprises",
+   "support": 4935,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಸನ್": {
+   "to": "sun",
+   "support": 287,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಐಟಿ": {
+   "to": "it",
+   "support": 675,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "पावर": {
+   "to": "power",
+   "support": 5044,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "फाइनेंस": {
+   "to": "finance",
+   "support": 4949,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਜੈਨ": {
+   "to": "jain",
+   "support": 69,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਸਰਵਿਸਿਜ਼": {
+   "to": "services",
+   "support": 144,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "साउथ": {
+   "to": "south",
+   "support": 2835,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಯುನಿವರ್ಸಲ್": {
+   "to": "universal",
+   "support": 226,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಎಸ್ಎಸ್": {
+   "to": "ss",
+   "support": 249,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಕೇರ್": {
+   "to": "care",
+   "support": 648,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "সেভেন": {
+   "to": "seven",
+   "support": 335,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "টেকনোলজিস": {
+   "to": "technologies",
+   "support": 560,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ടെക്": {
+   "to": "tech",
+   "support": 595,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "മാർക്കറ്റിംഗ്": {
+   "to": "marketing",
+   "support": 367,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "यूनिवर्सल": {
+   "to": "universal",
+   "support": 2774,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ब्राइट": {
+   "to": "bright",
+   "support": 2690,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "সফটওয়্যার": {
+   "to": "software",
+   "support": 607,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "कृष्ण": {
+   "to": "krishna",
+   "support": 1392,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "குட்": {
+   "to": "good",
+   "support": 355,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "இன்ஃபோடெக்": {
+   "to": "infotech",
+   "support": 621,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "राम": {
+   "to": "ram",
+   "support": 2681,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "प्राइम": {
+   "to": "prime",
+   "support": 2691,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "கிரியேட்டிவ்": {
+   "to": "creative",
+   "support": 282,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "आदित्य": {
+   "to": "aditya",
+   "support": 2818,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "प्रोडक्ट्स": {
+   "to": "products",
+   "support": 4943,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "इन्वेस्टमेंट": {
+   "to": "investment",
+   "support": 4833,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "हाई": {
+   "to": "high",
+   "support": 2767,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "माय": {
+   "to": "my",
+   "support": 2653,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "कंसल्टेंट्स": {
+   "to": "consultants",
+   "support": 5014,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "হরি": {
+   "to": "hari",
+   "support": 350,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ফুড": {
+   "to": "food",
+   "support": 582,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਪਾਇਨੀਅਰ": {
+   "to": "pioneer",
+   "support": 54,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਕੰਸਟ੍ਰਕਸ਼ਨ": {
+   "to": "construction",
+   "support": 125,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "सॉफ्टवेयर": {
+   "to": "software",
+   "support": 4948,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "माँ": {
+   "to": "maa",
+   "support": 1430,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "സ്റ്റാർ": {
+   "to": "star",
+   "support": 193,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "സായി": {
+   "to": "sai",
+   "support": 118,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "കെയർ": {
+   "to": "care",
+   "support": 341,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "விஜய்": {
+   "to": "vijay",
+   "support": 323,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "एस": {
+   "to": "ace",
+   "support": 2830,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ગુજરાત": {
+   "to": "gujarat",
+   "support": 340,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ફાઇનાન્સ": {
+   "to": "finance",
+   "support": 565,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "സിറ്റി": {
+   "to": "city",
+   "support": 235,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഇൻഫോടെക്": {
+   "to": "infotech",
+   "support": 317,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "యూనివర్సల్": {
+   "to": "universal",
+   "support": 248,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "স্টার": {
+   "to": "star",
+   "support": 340,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "এনার্জি": {
+   "to": "energy",
+   "support": 650,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "নিউ": {
+   "to": "new",
+   "support": 296,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "এক্সপোর্টস": {
+   "to": "exports",
+   "support": 588,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଆନନ୍ଦ": {
+   "to": "anand",
+   "support": 74,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "କନଷ୍ଟ୍ରକସନ୍ସ୍": {
+   "to": "constructions",
+   "support": 133,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "एनर्जी": {
+   "to": "energy",
+   "support": 4973,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "यूनिक": {
+   "to": "unique",
+   "support": 2768,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "तिरुपति": {
+   "to": "tirupati",
+   "support": 2837,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "आईटी": {
+   "to": "it",
+   "support": 5068,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "બિગ": {
+   "to": "big",
+   "support": 322,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "એનર્જી": {
+   "to": "energy",
+   "support": 542,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "കൃഷ്ണാ": {
+   "to": "krishna",
+   "support": 90,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഹോസ്പിറ്റാലിറ്റി": {
+   "to": "hospitality",
+   "support": 357,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "കൃഷ്ണ": {
+   "to": "krishna",
+   "support": 87,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "டெக்": {
+   "to": "tech",
+   "support": 928,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "റിയൽ": {
+   "to": "real",
+   "support": 178,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "എൻജിനീയറിംഗ്": {
+   "to": "engineering",
+   "support": 345,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "एस्टेट": {
+   "to": "estate",
+   "support": 4801,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "വൈറ്റ്": {
+   "to": "white",
+   "support": 205,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "പ്രൈം": {
+   "to": "prime",
+   "support": 164,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഫൗണ്ടേഷൻ": {
+   "to": "foundation",
+   "support": 346,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "സൺറൈസ്": {
+   "to": "sunrise",
+   "support": 187,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "എസ്റ്റേറ്റ്": {
+   "to": "estate",
+   "support": 291,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "કૃષ્ણ": {
+   "to": "krishna",
+   "support": 177,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "લોટસ": {
+   "to": "lotus",
+   "support": 326,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ટ્રેડિંગ": {
+   "to": "trading",
+   "support": 623,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "नॉर्थ": {
+   "to": "north",
+   "support": 2664,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "లాజిస్టిక్స్": {
+   "to": "logistics",
+   "support": 642,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "बिग": {
+   "to": "big",
+   "support": 2738,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "सिल्वर": {
+   "to": "silver",
+   "support": 2765,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಸರ್ವಿಸಸ್": {
+   "to": "services",
+   "support": 677,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ગ્લોબલ": {
+   "to": "global",
+   "support": 846,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "स्वस्तिक": {
+   "to": "swastik",
+   "support": 2781,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "બ્લૂ": {
+   "to": "blue",
+   "support": 374,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ઇન્વેસ્ટમેન્ટ્સ": {
+   "to": "investments",
+   "support": 508,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "சுப்ரீம்": {
+   "to": "supreme",
+   "support": 326,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "எக்ஸ்போர்ட்ஸ்": {
+   "to": "exports",
+   "support": 610,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ఆల్ఫా": {
+   "to": "alpha",
+   "support": 258,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "సిస్టమ్స్": {
+   "to": "systems",
+   "support": 611,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ரியல்": {
+   "to": "real",
+   "support": 388,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "டெக்னாலஜி": {
+   "to": "technology",
+   "support": 561,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಡ್ರೀಮ್": {
+   "to": "dream",
+   "support": 285,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಪ್ರೊಡ್ಯೂಸರ್": {
+   "to": "producer",
+   "support": 655,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ভারত": {
+   "to": "bharat",
+   "support": 324,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ফুডস": {
+   "to": "foods",
+   "support": 587,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "భారత్": {
+   "to": "bharat",
+   "support": 268,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಹರಿ": {
+   "to": "hari",
+   "support": 233,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಹಾಸ್ಪಿಟಾಲಿಟಿ": {
+   "to": "hospitality",
+   "support": 553,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "अर्बन": {
+   "to": "urban",
+   "support": 2764,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "కన్సల్టెంట్స్": {
+   "to": "consultants",
+   "support": 688,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "സ്മാർട്ട്": {
+   "to": "smart",
+   "support": 222,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഐടി": {
+   "to": "it",
+   "support": 317,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ગુરુ": {
+   "to": "guru",
+   "support": 334,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "એગ્રો": {
+   "to": "agro",
+   "support": 534,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "એલએલપી": {
+   "to": "llp",
+   "support": 1223,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "సదర్న్": {
+   "to": "southern",
+   "support": 320,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ఇంపెక్స్": {
+   "to": "impex",
+   "support": 675,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "হাইটেক": {
+   "to": "hitech",
+   "support": 344,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "প্রোডাক্টস": {
+   "to": "products",
+   "support": 540,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "સ્વસ્તિક": {
+   "to": "swastik",
+   "support": 354,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ટેક્નોલોજીસ": {
+   "to": "technologies",
+   "support": 500,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ತಿರುಪತಿ": {
+   "to": "tirupati",
+   "support": 288,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಪವರ್": {
+   "to": "power",
+   "support": 718,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "এসএস": {
+   "to": "ss",
+   "support": 328,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "সলিউশনস": {
+   "to": "solutions",
+   "support": 585,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "హోటల్": {
+   "to": "hotel",
+   "support": 297,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "గోల్డెన్": {
+   "to": "golden",
+   "support": 316,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "పవర్": {
+   "to": "power",
+   "support": 688,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "જૈન": {
+   "to": "jain",
+   "support": 345,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "કન્સલ્ટન્સી": {
+   "to": "consultancy",
+   "support": 537,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "गोल्डन": {
+   "to": "golden",
+   "support": 2679,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "లైఫ్": {
+   "to": "life",
+   "support": 352,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "కన్సల్టింగ్": {
+   "to": "consulting",
+   "support": 733,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "सनराइज": {
+   "to": "sunrise",
+   "support": 2762,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ୱାନ୍": {
+   "to": "one",
+   "support": 63,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ବାବା": {
+   "to": "baba",
+   "support": 79,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ସଫ୍ଟୱେୟାର୍": {
+   "to": "software",
+   "support": 123,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಬಾಲಾಜಿ": {
+   "to": "balaji",
+   "support": 275,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ஃபுட்": {
+   "to": "food",
+   "support": 647,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "प्रोजेक्ट्स": {
+   "to": "projects",
+   "support": 4948,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "லக்ஷ்மி": {
+   "to": "laxmi",
+   "support": 353,
+   "confidence": 0.6802,
+   "runner_up": 166
+  },
+  "ஆதித்யா": {
+   "to": "aditya",
+   "support": 368,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "புரொட்யூசர்": {
+   "to": "producer",
+   "support": 587,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "லட்சுமி": {
+   "to": "lakshmi",
+   "support": 179,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "प्रीमियर": {
+   "to": "premier",
+   "support": 2765,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "માય": {
+   "to": "my",
+   "support": 284,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ફૂડ": {
+   "to": "food",
+   "support": 545,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಬ್ರೈಟ್": {
+   "to": "bright",
+   "support": 288,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಕ್ಲಾಸಿಕ್": {
+   "to": "classic",
+   "support": 319,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಡೆವಲಪರ್ಸ್": {
+   "to": "developers",
+   "support": 606,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "यूनाइटेड": {
+   "to": "united",
+   "support": 2554,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "சவுத்": {
+   "to": "south",
+   "support": 319,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "மீடியா": {
+   "to": "media",
+   "support": 607,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಪ್ರೈಮ್": {
+   "to": "prime",
+   "support": 321,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಪ್ರಾಜೆಕ್ಟ್ಸ್": {
+   "to": "projects",
+   "support": 562,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ఇన్ఫోటెక్": {
+   "to": "infotech",
+   "support": 638,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ઈસ્ટ": {
+   "to": "east",
+   "support": 337,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "శివ్": {
+   "to": "shiv",
+   "support": 263,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "फूड": {
+   "to": "food",
+   "support": 4613,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "സൺ": {
+   "to": "sun",
+   "support": 191,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "വിഷൻ": {
+   "to": "vision",
+   "support": 197,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "കൺസ്ട്രക്ഷൻ": {
+   "to": "construction",
+   "support": 367,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "യൂണിവേഴ്സൽ": {
+   "to": "universal",
+   "support": 199,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "എനർജി": {
+   "to": "energy",
+   "support": 277,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಟೆಕ್": {
+   "to": "tech",
+   "support": 946,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "సిటీ": {
+   "to": "city",
+   "support": 325,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ગોલ્ડ": {
+   "to": "gold",
+   "support": 306,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ટેક": {
+   "to": "tech",
+   "support": 924,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഡൈനാമിക്": {
+   "to": "dynamic",
+   "support": 190,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "রাজ": {
+   "to": "raj",
+   "support": 320,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "બ્લેક": {
+   "to": "black",
+   "support": 279,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "সিটি": {
+   "to": "city",
+   "support": 314,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "টেক": {
+   "to": "tech",
+   "support": 810,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ନର୍ଥ": {
+   "to": "north",
+   "support": 71,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଆଲଫା": {
+   "to": "alpha",
+   "support": 61,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ସଲ୍ୟୁସନ୍ସ୍": {
+   "to": "solutions",
+   "support": 124,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "హైటెక్": {
+   "to": "hitech",
+   "support": 329,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഡെവലപ്പേഴ്സ്": {
+   "to": "developers",
+   "support": 349,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "இண்டோ": {
+   "to": "indo",
+   "support": 366,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "கிரீன்": {
+   "to": "green",
+   "support": 302,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "டிரேடிங்": {
+   "to": "trading",
+   "support": 620,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "क्लासिक": {
+   "to": "classic",
+   "support": 2902,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "সূর্য": {
+   "to": "surya",
+   "support": 330,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "বিল্ডার্স": {
+   "to": "builders",
+   "support": 500,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "जैन": {
+   "to": "jain",
+   "support": 2810,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಬಿಸಿನೆಸ್": {
+   "to": "business",
+   "support": 666,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "சதர்ன்": {
+   "to": "southern",
+   "support": 336,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "கன்ஸ்ட்ரக்ஷன்": {
+   "to": "construction",
+   "support": 575,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "கேலக்ஸி": {
+   "to": "galaxy",
+   "support": 365,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "கன்ஸ்ட்ரக்ஷன்ஸ்": {
+   "to": "constructions",
+   "support": 636,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "व्हाइट": {
+   "to": "white",
+   "support": 2689,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "சிஸ்டம்ஸ்": {
+   "to": "systems",
+   "support": 625,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഗുജറാത്ത്": {
+   "to": "gujarat",
+   "support": 165,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഇൻഡസ്ട്രീസ്": {
+   "to": "industries",
+   "support": 397,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "బెస్ట్": {
+   "to": "best",
+   "support": 325,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ప్రాపర్టీస్": {
+   "to": "properties",
+   "support": 630,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "আইটি": {
+   "to": "it",
+   "support": 568,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "டிரீம்": {
+   "to": "dream",
+   "support": 413,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "गुड": {
+   "to": "good",
+   "support": 2672,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "గోల్డ్": {
+   "to": "gold",
+   "support": 328,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ગોલ્ડન": {
+   "to": "golden",
+   "support": 363,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "મીડિયા": {
+   "to": "media",
+   "support": 456,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಸೆವೆನ್": {
+   "to": "seven",
+   "support": 252,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ವೆಂಚರ್ಸ್": {
+   "to": "ventures",
+   "support": 614,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಈಸ್ಟರ್ನ್": {
+   "to": "eastern",
+   "support": 275,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "मॉडर्न": {
+   "to": "modern",
+   "support": 2731,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "হোটেল": {
+   "to": "hotel",
+   "support": 303,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "পাওয়ার": {
+   "to": "power",
+   "support": 548,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "లోటస్": {
+   "to": "lotus",
+   "support": 275,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "গুরু": {
+   "to": "guru",
+   "support": 351,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "মিডিয়া": {
+   "to": "media",
+   "support": 461,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಇಂಡೋ": {
+   "to": "indo",
+   "support": 297,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ઇનોવેટિવ": {
+   "to": "innovative",
+   "support": 315,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "വൺ": {
+   "to": "one",
+   "support": 189,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "പവർ": {
+   "to": "power",
+   "support": 367,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "இன்வெஸ்ட்மெண்ட்": {
+   "to": "investment",
+   "support": 657,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ইউনাইটেড": {
+   "to": "united",
+   "support": 279,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ટેક્નોલોજી": {
+   "to": "technology",
+   "support": 594,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "புராப்பர்ட்டீஸ்": {
+   "to": "properties",
+   "support": 624,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಈಸ್ಟ್": {
+   "to": "east",
+   "support": 273,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "स्टार": {
+   "to": "star",
+   "support": 2835,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "லாஜிஸ்டிக்ஸ்": {
+   "to": "logistics",
+   "support": 647,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ஆனந்த்": {
+   "to": "anand",
+   "support": 316,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "கேர்": {
+   "to": "care",
+   "support": 604,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "కన్సల్టెన్సీ": {
+   "to": "consultancy",
+   "support": 711,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "સુપર": {
+   "to": "super",
+   "support": 334,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଭିଜନ୍": {
+   "to": "vision",
+   "support": 84,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ମିଡିଆ": {
+   "to": "media",
+   "support": 133,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "એક્સપોર્ટ્સ": {
+   "to": "exports",
+   "support": 537,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "சிவம்": {
+   "to": "shivam",
+   "support": 354,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "লাইফ": {
+   "to": "life",
+   "support": 298,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "फ्यूचर": {
+   "to": "future",
+   "support": 2823,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "श्याम": {
+   "to": "shyam",
+   "support": 2709,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ನ್ಯೂ": {
+   "to": "new",
+   "support": 269,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಹೈಟೆಕ್": {
+   "to": "hitech",
+   "support": 278,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಗೋಲ್ಡ್": {
+   "to": "gold",
+   "support": 226,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಎನರ್ಜಿ": {
+   "to": "energy",
+   "support": 689,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഇന്റർനാഷണൽ": {
+   "to": "international",
+   "support": 546,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "സർവീസസ്": {
+   "to": "services",
+   "support": 386,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "શિવમ": {
+   "to": "shivam",
+   "support": 291,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "டைனமிக்": {
+   "to": "dynamic",
+   "support": 362,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ஹைடெக்": {
+   "to": "hitech",
+   "support": 323,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "இன்டர்நேஷனல்": {
+   "to": "international",
+   "support": 869,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "அக்ரோ": {
+   "to": "agro",
+   "support": 666,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "குளோபல்": {
+   "to": "global",
+   "support": 927,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ফরচুন": {
+   "to": "fortune",
+   "support": 343,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ইনফ্রা": {
+   "to": "infra",
+   "support": 545,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಜೈನ್": {
+   "to": "jain",
+   "support": 281,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಟ್ರೇಡಿಂಗ್": {
+   "to": "trading",
+   "support": 639,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "সিলভার": {
+   "to": "silver",
+   "support": 338,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "গ্লোবাল": {
+   "to": "global",
+   "support": 933,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഇന്ത്യൻ": {
+   "to": "indian",
+   "support": 192,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഇംപെക്സ്": {
+   "to": "impex",
+   "support": 342,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഗുരു": {
+   "to": "guru",
+   "support": 190,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഡ്രീം": {
+   "to": "dream",
+   "support": 202,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "എന്റർപ്രൈസസ്": {
+   "to": "enterprises",
+   "support": 400,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "কৃষ্ণ": {
+   "to": "krishna",
+   "support": 372,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "কনসাল্টিং": {
+   "to": "consulting",
+   "support": 553,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ইঞ্জিনিয়ারিং": {
+   "to": "engineering",
+   "support": 526,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಅಲ್": {
+   "to": "al",
+   "support": 217,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ઓમ": {
+   "to": "om",
+   "support": 166,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "પાવર": {
+   "to": "power",
+   "support": 534,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഹരി": {
+   "to": "hari",
+   "support": 195,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ശിവാ": {
+   "to": "shiva",
+   "support": 96,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಬಾಬಾ": {
+   "to": "baba",
+   "support": 303,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಬೆಸ್ಟ್": {
+   "to": "best",
+   "support": 309,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಫೈನಾನ್ಸ್": {
+   "to": "finance",
+   "support": 622,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ન્યૂ": {
+   "to": "new",
+   "support": 276,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಬಿಗ್": {
+   "to": "big",
+   "support": 254,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಇಂಪೆಕ್ಸ್": {
+   "to": "impex",
+   "support": 639,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ആൽഫ": {
+   "to": "alpha",
+   "support": 190,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ടെക്നോളജീസ്": {
+   "to": "technologies",
+   "support": 299,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഇൻഫ്രാസ്ട്രക്ചർ": {
+   "to": "infrastructure",
+   "support": 369,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "શક્તિ": {
+   "to": "shakti",
+   "support": 327,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "પ્રોડ્યુસર": {
+   "to": "producer",
+   "support": 594,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "গ্রেট": {
+   "to": "great",
+   "support": 313,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ডেভেলপারস": {
+   "to": "developers",
+   "support": 583,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಆಲ್": {
+   "to": "all",
+   "support": 255,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಕನ್ಸಲ್ಟೆನ್ಸಿ": {
+   "to": "consultancy",
+   "support": 683,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ব্ল্যাক": {
+   "to": "black",
+   "support": 300,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "सूर्या": {
+   "to": "surya",
+   "support": 1301,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ইনভেস্টমেন্ট": {
+   "to": "investment",
+   "support": 540,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "టెక్": {
+   "to": "tech",
+   "support": 944,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "సిల్వర్": {
+   "to": "silver",
+   "support": 301,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "మార్కెటింగ్": {
+   "to": "marketing",
+   "support": 674,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ബെസ്റ്റ്": {
+   "to": "best",
+   "support": 189,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "പ്രൊഡ്യൂസർ": {
+   "to": "producer",
+   "support": 318,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "బ్లాక్": {
+   "to": "black",
+   "support": 278,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "మీడియా": {
+   "to": "media",
+   "support": 599,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଶ୍ୟାମ": {
+   "to": "shyam",
+   "support": 64,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ପାୱାର୍": {
+   "to": "power",
+   "support": 141,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಶಿವ್": {
+   "to": "shiv",
+   "support": 284,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ರೆಡ್": {
+   "to": "red",
+   "support": 275,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "సూర్య": {
+   "to": "surya",
+   "support": 334,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "আরবান": {
+   "to": "urban",
+   "support": 319,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ইন্ডাস্ট্রিজ": {
+   "to": "industries",
+   "support": 530,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "கிரேட்": {
+   "to": "great",
+   "support": 357,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "రాయల్": {
+   "to": "royal",
+   "support": 295,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "వెంచర్స్": {
+   "to": "ventures",
+   "support": 643,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ఫైనాన్స్": {
+   "to": "finance",
+   "support": 672,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "அரிஹந்த்": {
+   "to": "arihant",
+   "support": 303,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "இன்ஃப்ராஸ்ட்ரக்சர்": {
+   "to": "infrastructure",
+   "support": 632,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਫਿਊਚਰ": {
+   "to": "future",
+   "support": 79,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਐਕਸਪੋਰਟਸ": {
+   "to": "exports",
+   "support": 113,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಇನೋವೇಟಿವ್": {
+   "to": "innovative",
+   "support": 301,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಕನ್ಸಲ್ಟೆಂಟ್ಸ್": {
+   "to": "consultants",
+   "support": 651,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "வொயிட்": {
+   "to": "white",
+   "support": 381,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "अरिहंत": {
+   "to": "arihant",
+   "support": 2828,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಯುನೈಟೆಡ್": {
+   "to": "united",
+   "support": 263,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਸਿਲਵਰ": {
+   "to": "silver",
+   "support": 72,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਯੂਨੀਵਰਸਲ": {
+   "to": "universal",
+   "support": 81,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਐਨਰਜੀ": {
+   "to": "energy",
+   "support": 113,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ஹோட்டல்": {
+   "to": "hotel",
+   "support": 326,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ஃபைனான்ஸ்": {
+   "to": "finance",
+   "support": 637,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "બિલ્ડર્સ": {
+   "to": "builders",
+   "support": 545,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "എസ്എസ്": {
+   "to": "ss",
+   "support": 223,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "എക്സ്പോർട്സ്": {
+   "to": "exports",
+   "support": 347,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "আলফা": {
+   "to": "alpha",
+   "support": 314,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "কনস্ট্রাকশন": {
+   "to": "construction",
+   "support": 569,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "শক্তি": {
+   "to": "shakti",
+   "support": 333,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ക്ലാസിക്": {
+   "to": "classic",
+   "support": 197,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "മൈ": {
+   "to": "my",
+   "support": 178,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "રિયલ": {
+   "to": "real",
+   "support": 281,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "പ്രോജക്ട്സ്": {
+   "to": "projects",
+   "support": 329,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "पायोनियर": {
+   "to": "pioneer",
+   "support": 2838,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "પ્રાઇમ": {
+   "to": "prime",
+   "support": 354,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ડેવલપર્સ": {
+   "to": "developers",
+   "support": 597,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "യുണൈറ്റഡ്": {
+   "to": "united",
+   "support": 191,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "പ്രോപ്പർട്ടീസ്": {
+   "to": "properties",
+   "support": 351,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "கோல்டன்": {
+   "to": "golden",
+   "support": 308,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ஐடி": {
+   "to": "it",
+   "support": 618,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "এলএলপি": {
+   "to": "llp",
+   "support": 1288,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "হেলথকেয়ার": {
+   "to": "healthcare",
+   "support": 558,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "બિઝનેસ": {
+   "to": "business",
+   "support": 523,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "એસએસ": {
+   "to": "ss",
+   "support": 295,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਪ੍ਰੋਡਕਟਸ": {
+   "to": "products",
+   "support": 156,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ప్రీమియర్": {
+   "to": "premier",
+   "support": 355,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "కేర్": {
+   "to": "care",
+   "support": 691,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "বিজয়": {
+   "to": "vijay",
+   "support": 279,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "কনস্ট্রাকশনস": {
+   "to": "constructions",
+   "support": 628,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ஃபுட்ஸ்": {
+   "to": "foods",
+   "support": 675,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "विजन": {
+   "to": "vision",
+   "support": 2926,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഇൻവെസ്റ്റ്മെന്റ്സ്": {
+   "to": "investments",
+   "support": 309,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "স্মার্ট": {
+   "to": "smart",
+   "support": 277,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "কনসালটেন্সি": {
+   "to": "consultancy",
+   "support": 613,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಜೈ": {
+   "to": "jai",
+   "support": 274,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ടെക്നോളജി": {
+   "to": "technology",
+   "support": 389,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "વિઝન": {
+   "to": "vision",
+   "support": 328,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "પ્રોડક્ટ્સ": {
+   "to": "products",
+   "support": 546,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "సుప్రీమ్": {
+   "to": "supreme",
+   "support": 275,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "கோல்டு": {
+   "to": "gold",
+   "support": 377,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "பிரைம்": {
+   "to": "prime",
+   "support": 347,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಸ್ಕೈ": {
+   "to": "sky",
+   "support": 260,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಸ್ವಸ್ತಿಕ್": {
+   "to": "swastik",
+   "support": 250,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଜୈନ": {
+   "to": "jain",
+   "support": 85,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଇନଫ୍ରାଷ୍ଟ୍ରକଚର୍": {
+   "to": "infrastructure",
+   "support": 165,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ସ୍ମାର୍ଟ୍": {
+   "to": "smart",
+   "support": 83,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଗ୍ଲୋବାଲ୍": {
+   "to": "global",
+   "support": 218,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ইন্টারন্যাশনাল": {
+   "to": "international",
+   "support": 895,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ইস্ট": {
+   "to": "east",
+   "support": 320,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ট্রেডিং": {
+   "to": "trading",
+   "support": 582,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "சக்தி": {
+   "to": "shakti",
+   "support": 389,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "கன்சல்டன்ட்ஸ்": {
+   "to": "consultants",
+   "support": 613,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "আনন্দ": {
+   "to": "anand",
+   "support": 289,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "बॉम्बे": {
+   "to": "bombay",
+   "support": 2818,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "స్టార్": {
+   "to": "star",
+   "support": 365,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ఫుడ్స్": {
+   "to": "foods",
+   "support": 653,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "బిగ్": {
+   "to": "big",
+   "support": 291,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "సొల్యూషన్స్": {
+   "to": "solutions",
+   "support": 640,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਵਾਈਟ": {
+   "to": "white",
+   "support": 40,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਡਿਵੈਲਪਰਜ਼": {
+   "to": "developers",
+   "support": 117,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "રોયલ": {
+   "to": "royal",
+   "support": 326,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "કન્સલ્ટિંગ": {
+   "to": "consulting",
+   "support": 567,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ശിവം": {
+   "to": "shivam",
+   "support": 181,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "കൺസൾട്ടന്റ്സ്": {
+   "to": "consultants",
+   "support": 369,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ఆదిత్య": {
+   "to": "aditya",
+   "support": 295,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "మోడర్న్": {
+   "to": "modern",
+   "support": 291,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "హాస్పిటాలిటీ": {
+   "to": "hospitality",
+   "support": 677,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "સુપ્રીમ": {
+   "to": "supreme",
+   "support": 292,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ફાઉન્ડેશન": {
+   "to": "foundation",
+   "support": 561,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ఇండియన్": {
+   "to": "indian",
+   "support": 282,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "சாய்": {
+   "to": "sai",
+   "support": 378,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ఆనంద్": {
+   "to": "anand",
+   "support": 275,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಬಾಂಬೆ": {
+   "to": "bombay",
+   "support": 235,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಇಂಜಿನಿಯರಿಂಗ್": {
+   "to": "engineering",
+   "support": 665,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "મોડર્ન": {
+   "to": "modern",
+   "support": 317,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "విజన్": {
+   "to": "vision",
+   "support": 287,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "નોર્થ": {
+   "to": "north",
+   "support": 355,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ஹை": {
+   "to": "high",
+   "support": 376,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "இன்ஃப்ரா": {
+   "to": "infra",
+   "support": 606,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਸੈਵਨ": {
+   "to": "seven",
+   "support": 71,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ബോംബെ": {
+   "to": "bombay",
+   "support": 201,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "એન્જિનિયરિંગ": {
+   "to": "engineering",
+   "support": 534,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "கன்சல்டன்சி": {
+   "to": "consultancy",
+   "support": 624,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಗ್ಲೋಬಲ್": {
+   "to": "global",
+   "support": 822,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಅಗ್ರೋ": {
+   "to": "agro",
+   "support": 623,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ஸ்மார்ட்": {
+   "to": "smart",
+   "support": 431,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "இண்டஸ்ட்ரீஸ்": {
+   "to": "industries",
+   "support": 611,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ઇમ્પેક્સ": {
+   "to": "impex",
+   "support": 565,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "గ్లోబల్": {
+   "to": "global",
+   "support": 944,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಆದಿತ್ಯ": {
+   "to": "aditya",
+   "support": 244,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "റോയൽ": {
+   "to": "royal",
+   "support": 176,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ஃபர்ஸ்ட்": {
+   "to": "first",
+   "support": 363,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "સિટી": {
+   "to": "city",
+   "support": 320,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "இந்தியன்": {
+   "to": "indian",
+   "support": 341,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "கிருஷ்ணா": {
+   "to": "krishna",
+   "support": 400,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "പയനിയർ": {
+   "to": "pioneer",
+   "support": 228,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "তিরুপতি": {
+   "to": "tirupati",
+   "support": 281,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ರಾಜ್": {
+   "to": "raj",
+   "support": 261,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "సన్": {
+   "to": "sun",
+   "support": 313,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ప్రొడ్యూసర్": {
+   "to": "producer",
+   "support": 723,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ૐ": {
+   "to": "om",
+   "support": 171,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "સિસ્ટમ્સ": {
+   "to": "systems",
+   "support": 603,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "యూనిక్": {
+   "to": "unique",
+   "support": 346,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ఇంజనీరింగ్": {
+   "to": "engineering",
+   "support": 641,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "গ্রীন": {
+   "to": "green",
+   "support": 286,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "গুজরাট": {
+   "to": "gujarat",
+   "support": 336,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ফাউন্ডেশন": {
+   "to": "foundation",
+   "support": 580,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ইউনিক": {
+   "to": "unique",
+   "support": 293,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "એસ": {
+   "to": "ace",
+   "support": 313,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಫಾರ್ಚೂನ್": {
+   "to": "fortune",
+   "support": 282,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਸਾਈਂ": {
+   "to": "sai",
+   "support": 44,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਸਿਸਟਮਜ਼": {
+   "to": "systems",
+   "support": 150,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ઇન્વેસ્ટમેન્ટ": {
+   "to": "investment",
+   "support": 596,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ફર્સ્ટ": {
+   "to": "first",
+   "support": 254,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಮಾ": {
+   "to": "maa",
+   "support": 305,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಟೆಕ್ನಾಲಜೀಸ್": {
+   "to": "technologies",
+   "support": 626,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഫുഡ്സ്": {
+   "to": "foods",
+   "support": 350,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಭಾರತ್": {
+   "to": "bharat",
+   "support": 278,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಕ್ರಿಯೇಟಿವ್": {
+   "to": "creative",
+   "support": 285,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ইস্টার্ন": {
+   "to": "eastern",
+   "support": 305,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "டெவலப்பர்ஸ்": {
+   "to": "developers",
+   "support": 616,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "એન્ટરપ્રાઇઝિસ": {
+   "to": "enterprises",
+   "support": 569,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "कृष्णा": {
+   "to": "krishna",
+   "support": 1410,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ડિજિટલ": {
+   "to": "digital",
+   "support": 289,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "કન્સલ્ટન્ટ્સ": {
+   "to": "consultants",
+   "support": 637,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "பயனியர்": {
+   "to": "pioneer",
+   "support": 416,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಮೀಡಿಯಾ": {
+   "to": "media",
+   "support": 633,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಅರಿಹಂತ್": {
+   "to": "arihant",
+   "support": 277,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "સધર્ન": {
+   "to": "southern",
+   "support": 347,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ઇન્ડસ્ટ્રીઝ": {
+   "to": "industries",
+   "support": 523,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "സിസ്റ്റംസ്": {
+   "to": "systems",
+   "support": 321,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "હાઇટેક": {
+   "to": "hitech",
+   "support": 303,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "బ్లూ": {
+   "to": "blue",
+   "support": 257,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ইম্পেক্স": {
+   "to": "impex",
+   "support": 606,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "સ્માર્ટ": {
+   "to": "smart",
+   "support": 339,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "విజయ్": {
+   "to": "vijay",
+   "support": 322,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ఐటీ": {
+   "to": "it",
+   "support": 627,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "பிளாக்": {
+   "to": "black",
+   "support": 285,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ஓம்": {
+   "to": "om",
+   "support": 331,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ସାଉଥର୍ନ୍": {
+   "to": "southern",
+   "support": 58,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ସୁପ୍ରିମ୍": {
+   "to": "supreme",
+   "support": 73,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಪರ್ಫೆಕ್ಟ್": {
+   "to": "perfect",
+   "support": 305,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "কেয়ার": {
+   "to": "care",
+   "support": 542,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "सन": {
+   "to": "sun",
+   "support": 2745,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ઇન્ડિયન": {
+   "to": "indian",
+   "support": 336,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "সার্ভিসেস": {
+   "to": "services",
+   "support": 554,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "அல்": {
+   "to": "al",
+   "support": 310,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "புளூ": {
+   "to": "blue",
+   "support": 346,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "મા": {
+   "to": "maa",
+   "support": 305,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "કેર": {
+   "to": "care",
+   "support": 520,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഗ്ലോബൽ": {
+   "to": "global",
+   "support": 519,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ബിൽഡേഴ്സ്": {
+   "to": "builders",
+   "support": 373,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "অ্যাগ্রো": {
+   "to": "agro",
+   "support": 556,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ম্যানেজমেন্ট": {
+   "to": "management",
+   "support": 522,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "డైనమిక్": {
+   "to": "dynamic",
+   "support": 253,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಹೈ": {
+   "to": "high",
+   "support": 275,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "લોજિસ્ટિક્સ": {
+   "to": "logistics",
+   "support": 594,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഗുഡ്": {
+   "to": "good",
+   "support": 202,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഇന്തോ": {
+   "to": "indo",
+   "support": 160,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഇന്നൊവേറ്റീവ്": {
+   "to": "innovative",
+   "support": 164,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ബിസിനസ്": {
+   "to": "business",
+   "support": 339,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ఫార్చూన్": {
+   "to": "fortune",
+   "support": 331,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഗ്രേറ്റ്": {
+   "to": "great",
+   "support": 140,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਬ੍ਰਾਈਟ": {
+   "to": "bright",
+   "support": 75,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಓಂ": {
+   "to": "om",
+   "support": 276,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "রিয়েল": {
+   "to": "real",
+   "support": 299,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "આઈટી": {
+   "to": "it",
+   "support": 538,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਸਵਾਸਤਿਕ": {
+   "to": "swastik",
+   "support": 85,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਇਨਫੋਟੈਕ": {
+   "to": "infotech",
+   "support": 125,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ईस्टर्न": {
+   "to": "eastern",
+   "support": 2834,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ನಾರ್ತ್": {
+   "to": "north",
+   "support": 304,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "પ્રીમિયર": {
+   "to": "premier",
+   "support": 261,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "કન્સ્ટ્રક્શન્સ": {
+   "to": "constructions",
+   "support": 549,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "నార్త్": {
+   "to": "north",
+   "support": 293,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "বেস্ট": {
+   "to": "best",
+   "support": 342,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "টেকনোলজি": {
+   "to": "technology",
+   "support": 530,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "सूर्य": {
+   "to": "surya",
+   "support": 1380,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "బాబా": {
+   "to": "baba",
+   "support": 297,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "టెక్నాలజీస్": {
+   "to": "technologies",
+   "support": 675,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "பாலாஜி": {
+   "to": "balaji",
+   "support": 359,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਇਨੋਵੇਟਿਵ": {
+   "to": "innovative",
+   "support": 69,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਕੇਅਰ": {
+   "to": "care",
+   "support": 180,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "লোটাস": {
+   "to": "lotus",
+   "support": 321,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "శివా": {
+   "to": "shiva",
+   "support": 136,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଡିଜିଟାଲ୍": {
+   "to": "digital",
+   "support": 69,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଏକ୍ସପୋର୍ଟସ୍": {
+   "to": "exports",
+   "support": 125,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "રાજ": {
+   "to": "raj",
+   "support": 288,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "திருப்பதி": {
+   "to": "tirupati",
+   "support": 327,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "சிவா": {
+   "to": "shiva",
+   "support": 402,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "আল": {
+   "to": "al",
+   "support": 342,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ऑल": {
+   "to": "all",
+   "support": 2627,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "গ্যালাক্সি": {
+   "to": "galaxy",
+   "support": 322,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ডায়নামিক": {
+   "to": "dynamic",
+   "support": 363,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಮೈ": {
+   "to": "my",
+   "support": 295,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಕನ್ಸಲ್ಟಿಂಗ್": {
+   "to": "consulting",
+   "support": 609,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "સૂર્ય": {
+   "to": "surya",
+   "support": 332,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "পারফেক্ট": {
+   "to": "perfect",
+   "support": 336,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "କ୍ରିଏଟିଭ୍": {
+   "to": "creative",
+   "support": 113,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "పయనీర్": {
+   "to": "pioneer",
+   "support": 287,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ఫుడ్": {
+   "to": "food",
+   "support": 635,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "മോഡേൺ": {
+   "to": "modern",
+   "support": 186,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ರಿಯಲ್": {
+   "to": "real",
+   "support": 319,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "சிவ்": {
+   "to": "shiv",
+   "support": 333,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "కృష్ణ": {
+   "to": "krishna",
+   "support": 164,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "కృష్ణా": {
+   "to": "krishna",
+   "support": 174,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ভিশন": {
+   "to": "vision",
+   "support": 298,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ସିଟି": {
+   "to": "city",
+   "support": 53,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ইউনিভার্সাল": {
+   "to": "universal",
+   "support": 285,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഈസ്റ്റേൺ": {
+   "to": "eastern",
+   "support": 205,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഇൻവെസ്റ്റ്മെന്റ്": {
+   "to": "investment",
+   "support": 348,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "பாபா": {
+   "to": "baba",
+   "support": 327,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ક્લાસિક": {
+   "to": "classic",
+   "support": 368,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "અર્બન": {
+   "to": "urban",
+   "support": 314,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "കൺസൾട്ടൻസി": {
+   "to": "consultancy",
+   "support": 320,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "સાઈ": {
+   "to": "sai",
+   "support": 152,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "સાઉથ": {
+   "to": "south",
+   "support": 327,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ઇન્ફોટેક": {
+   "to": "infotech",
+   "support": 560,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "સેવન": {
+   "to": "seven",
+   "support": 303,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "પ્રોજેક્ટ્સ": {
+   "to": "projects",
+   "support": 583,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "సాయి": {
+   "to": "sai",
+   "support": 313,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ఫౌండేషన్": {
+   "to": "foundation",
+   "support": 691,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "రామ్": {
+   "to": "ram",
+   "support": 312,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "প্রাইম": {
+   "to": "prime",
+   "support": 337,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "రెడ్": {
+   "to": "red",
+   "support": 327,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ক্লাসিক": {
+   "to": "classic",
+   "support": 337,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "సౌత్": {
+   "to": "south",
+   "support": 253,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഗോൾഡൻ": {
+   "to": "golden",
+   "support": 172,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഹോട്ടൽ": {
+   "to": "hotel",
+   "support": 205,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ହେଲ୍ଥକେୟାର୍": {
+   "to": "healthcare",
+   "support": 139,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಫೌಂಡೇಶನ್": {
+   "to": "foundation",
+   "support": 649,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ప్రొడక్ట్స్": {
+   "to": "products",
+   "support": 679,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ୟୁନିଭର୍ସାଲ୍": {
+   "to": "universal",
+   "support": 79,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ପ୍ରୋପର୍ଟିଜ୍": {
+   "to": "properties",
+   "support": 150,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಗುಡ್": {
+   "to": "good",
+   "support": 251,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "અરિહંત": {
+   "to": "arihant",
+   "support": 287,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ఓమ్": {
+   "to": "om",
+   "support": 141,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "హై": {
+   "to": "high",
+   "support": 320,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ప్రాజెక్ట్స్": {
+   "to": "projects",
+   "support": 595,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಆನಂದ್": {
+   "to": "anand",
+   "support": 251,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "గుడ్": {
+   "to": "good",
+   "support": 274,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "சூர்யா": {
+   "to": "surya",
+   "support": 364,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "சர்வீசஸ்": {
+   "to": "services",
+   "support": 590,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "நியூ": {
+   "to": "new",
+   "support": 380,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಸಾಯಿ": {
+   "to": "sai",
+   "support": 246,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ఇండస్ట్రీస్": {
+   "to": "industries",
+   "support": 684,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഗോൾഡ്": {
+   "to": "gold",
+   "support": 211,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ফার্স্ট": {
+   "to": "first",
+   "support": 333,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ବ୍ରାଇଟ୍": {
+   "to": "bright",
+   "support": 67,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଏଷ୍ଟେଟ୍": {
+   "to": "estate",
+   "support": 142,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "അൽ": {
+   "to": "al",
+   "support": 142,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "পায়োনিয়ার": {
+   "to": "pioneer",
+   "support": 346,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "প্রপার্টিজ": {
+   "to": "properties",
+   "support": 535,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ജൈൻ": {
+   "to": "jain",
+   "support": 202,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ஃபியூச்சர்": {
+   "to": "future",
+   "support": 354,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "இன்ஜினியரிங்": {
+   "to": "engineering",
+   "support": 627,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ୟୁନିକ୍": {
+   "to": "unique",
+   "support": 74,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "କନଷ୍ଟ୍ରକସନ୍": {
+   "to": "construction",
+   "support": 142,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "అర్బన్": {
+   "to": "urban",
+   "support": 309,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "గ్రేట్": {
+   "to": "great",
+   "support": 324,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಒನ್": {
+   "to": "one",
+   "support": 283,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಲಾಜಿಸ್ಟಿಕ್ಸ್": {
+   "to": "logistics",
+   "support": 675,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "శ్యామ్": {
+   "to": "shyam",
+   "support": 271,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଏପେକ୍ସ୍": {
+   "to": "apex",
+   "support": 91,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "யுனைடெட்": {
+   "to": "united",
+   "support": 330,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਸੁਪਰੀਮ": {
+   "to": "supreme",
+   "support": 73,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਇਨਵੈਸਟਮੈਂਟਸ": {
+   "to": "investments",
+   "support": 133,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ભારત": {
+   "to": "bharat",
+   "support": 284,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ప్రైమ్": {
+   "to": "prime",
+   "support": 272,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಇಂಡಸ್ಟ್ರೀಸ್": {
+   "to": "industries",
+   "support": 677,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಸಿಸ್ಟಮ್ಸ್": {
+   "to": "systems",
+   "support": 651,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ఆల్": {
+   "to": "all",
+   "support": 308,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ડ્રીમ": {
+   "to": "dream",
+   "support": 336,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "సర్వీసెస్": {
+   "to": "services",
+   "support": 641,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "সানরাইজ": {
+   "to": "sunrise",
+   "support": 343,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "হসপিটালিটি": {
+   "to": "hospitality",
+   "support": 577,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "പ്രീമിയർ": {
+   "to": "premier",
+   "support": 177,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "વન": {
+   "to": "one",
+   "support": 291,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "சன்": {
+   "to": "sun",
+   "support": 341,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "இன்வெஸ்ட்மெண்ட்ஸ்": {
+   "to": "investments",
+   "support": 608,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "সাউদার্ন": {
+   "to": "southern",
+   "support": 258,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "நார்த்": {
+   "to": "north",
+   "support": 314,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "డిజిటల్": {
+   "to": "digital",
+   "support": 270,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "சூப்பர்": {
+   "to": "super",
+   "support": 370,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "எல்எல்பி": {
+   "to": "llp",
+   "support": 1334,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "હોસ્પિટાલિટી": {
+   "to": "hospitality",
+   "support": 541,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಗೋಲ್ಡನ್": {
+   "to": "golden",
+   "support": 261,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಫುಡ್": {
+   "to": "food",
+   "support": 694,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "প্রিমিয়ার": {
+   "to": "premier",
+   "support": 334,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ஷ்யாம்": {
+   "to": "shyam",
+   "support": 376,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "புராடக்ட்ஸ்": {
+   "to": "products",
+   "support": 652,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ஹாஸ்பிடாலிட்டி": {
+   "to": "hospitality",
+   "support": 675,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "સોફ્ટવેર": {
+   "to": "software",
+   "support": 527,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ఎనర్జీ": {
+   "to": "energy",
+   "support": 634,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "குரு": {
+   "to": "guru",
+   "support": 324,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ডিজিটাল": {
+   "to": "digital",
+   "support": 270,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ইনফোটেক": {
+   "to": "infotech",
+   "support": 497,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ହ୍ୱାଇଟ୍": {
+   "to": "white",
+   "support": 93,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ପ୍ରୋଡକ୍ଟସ୍": {
+   "to": "products",
+   "support": 102,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ஆல்": {
+   "to": "all",
+   "support": 334,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "லோட்டஸ்": {
+   "to": "lotus",
+   "support": 395,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଇମ୍ପେକ୍ସ୍": {
+   "to": "impex",
+   "support": 129,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ராஜ்": {
+   "to": "raj",
+   "support": 325,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ସ୍କାଇ": {
+   "to": "sky",
+   "support": 85,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ବିଲଡର୍ସ୍": {
+   "to": "builders",
+   "support": 120,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಶಿವ": {
+   "to": "shiva",
+   "support": 275,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "આલ્ફા": {
+   "to": "alpha",
+   "support": 321,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ರಾಯಲ್": {
+   "to": "royal",
+   "support": 267,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "எண்டர்பிரைசஸ்": {
+   "to": "enterprises",
+   "support": 699,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "സായ്": {
+   "to": "sai",
+   "support": 102,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଟେକ୍": {
+   "to": "tech",
+   "support": 183,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "କନସଲଟାଣ୍ଟସ୍": {
+   "to": "consultants",
+   "support": 125,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಅರ್ಬನ್": {
+   "to": "urban",
+   "support": 250,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "பிக்": {
+   "to": "big",
+   "support": 317,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಇಂಡಿಯನ್": {
+   "to": "indian",
+   "support": 274,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "സ്കൈ": {
+   "to": "sky",
+   "support": 185,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഫുഡ്": {
+   "to": "food",
+   "support": 340,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ലൈഫ്": {
+   "to": "life",
+   "support": 185,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "সাই": {
+   "to": "sai",
+   "support": 303,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "பர்ஃபெக்ட்": {
+   "to": "perfect",
+   "support": 339,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਇਨਫ੍ਰਾ": {
+   "to": "infra",
+   "support": 111,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਪ੍ਰਾ": {
+   "to": "pvt",
+   "support": 831,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਲਿ": {
+   "to": "ltd",
+   "support": 831,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "સ્કાય": {
+   "to": "sky",
+   "support": 365,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "અલ": {
+   "to": "al",
+   "support": 295,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ફ્યુચર": {
+   "to": "future",
+   "support": 316,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਗੋਲਡ": {
+   "to": "gold",
+   "support": 87,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "યુનિક": {
+   "to": "unique",
+   "support": 324,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ইন্দো": {
+   "to": "indo",
+   "support": 312,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଇଷ୍ଟ୍": {
+   "to": "east",
+   "support": 51,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ব্রাইট": {
+   "to": "bright",
+   "support": 287,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "શ્યામ": {
+   "to": "shyam",
+   "support": 275,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "আদিত্য": {
+   "to": "aditya",
+   "support": 296,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "মাই": {
+   "to": "my",
+   "support": 293,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ବିଜୟ": {
+   "to": "vijay",
+   "support": 78,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଭେଞ୍ଚର୍ସ୍": {
+   "to": "ventures",
+   "support": 132,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ஸ்கை": {
+   "to": "sky",
+   "support": 321,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "சாஃப்ட்வேர்": {
+   "to": "software",
+   "support": 586,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "டெக்னாலஜீஸ்": {
+   "to": "technologies",
+   "support": 557,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଲୋଟସ୍": {
+   "to": "lotus",
+   "support": 70,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଡେଭଲପର୍ସ୍": {
+   "to": "developers",
+   "support": 123,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "బ్రైట్": {
+   "to": "bright",
+   "support": 294,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "সিস্টেমস": {
+   "to": "systems",
+   "support": 608,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ఇండో": {
+   "to": "indo",
+   "support": 295,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "மா": {
+   "to": "maa",
+   "support": 312,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "રેડ": {
+   "to": "red",
+   "support": 307,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଗୋଲଡେନ୍": {
+   "to": "golden",
+   "support": 113,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ପ୍ରାଇମ୍": {
+   "to": "prime",
+   "support": 92,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଇନଫ୍ରା": {
+   "to": "infra",
+   "support": 129,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "સન": {
+   "to": "sun",
+   "support": 327,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಹೋಟೆಲ್": {
+   "to": "hotel",
+   "support": 317,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "അരിഹന്ത്": {
+   "to": "arihant",
+   "support": 150,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଫାର୍ଷ୍ଟ୍": {
+   "to": "first",
+   "support": 62,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଇନଭେଷ୍ଟମେଣ୍ଟସ୍": {
+   "to": "investments",
+   "support": 118,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਬਿਗ": {
+   "to": "big",
+   "support": 81,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਇਨਫ੍ਰਾਸਟ੍ਰਕਚਰ": {
+   "to": "infrastructure",
+   "support": 104,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ક્રિએટિવ": {
+   "to": "creative",
+   "support": 357,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಜೇ": {
+   "to": "jay",
+   "support": 142,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಪ್ರಾಪರ್ಟೀಸ್": {
+   "to": "properties",
+   "support": 656,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "বালাজি": {
+   "to": "balaji",
+   "support": 341,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಗ್ರೇಟ್": {
+   "to": "great",
+   "support": 261,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਪ੍ਰੀਮੀਅਰ": {
+   "to": "premier",
+   "support": 73,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ബിഗ്": {
+   "to": "big",
+   "support": 207,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ତିରୁପତି": {
+   "to": "tirupati",
+   "support": 72,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಗುರು": {
+   "to": "guru",
+   "support": 307,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "મેનેજમેન્ટ": {
+   "to": "management",
+   "support": 555,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "রেড": {
+   "to": "red",
+   "support": 302,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "হাই": {
+   "to": "high",
+   "support": 363,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "প্রডিউসার": {
+   "to": "producer",
+   "support": 547,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഫ്യൂച്ചർ": {
+   "to": "future",
+   "support": 168,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഓൾ": {
+   "to": "all",
+   "support": 188,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਵਨ": {
+   "to": "one",
+   "support": 56,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "হোয়াইট": {
+   "to": "white",
+   "support": 328,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "തിരുപ്പതി": {
+   "to": "tirupati",
+   "support": 179,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "അഗ്രോ": {
+   "to": "agro",
+   "support": 324,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಮಾಡರ್ನ್": {
+   "to": "modern",
+   "support": 248,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ക്രിയേറ്റീവ്": {
+   "to": "creative",
+   "support": 171,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "மேனேஜ்மெண்ட்": {
+   "to": "management",
+   "support": 634,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ରେଡ୍": {
+   "to": "red",
+   "support": 76,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "এইস": {
+   "to": "ace",
+   "support": 291,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "డెవలపర్స్": {
+   "to": "developers",
+   "support": 703,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ગ્રેટ": {
+   "to": "great",
+   "support": 352,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "સર્વિસીસ": {
+   "to": "services",
+   "support": 551,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਲਾਈਫ਼": {
+   "to": "life",
+   "support": 68,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਰਾਮ": {
+   "to": "ram",
+   "support": 69,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਪਾਵਰ": {
+   "to": "power",
+   "support": 123,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ড্রিম": {
+   "to": "dream",
+   "support": 275,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਤਿਰੂਪਤੀ": {
+   "to": "tirupati",
+   "support": 54,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਮੀਡੀਆ": {
+   "to": "media",
+   "support": 105,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ବିଜନେସ୍": {
+   "to": "business",
+   "support": 116,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಡೈನಾಮಿಕ್": {
+   "to": "dynamic",
+   "support": 306,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "সান": {
+   "to": "sun",
+   "support": 345,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "હાઇ": {
+   "to": "high",
+   "support": 310,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "કન્સ્ટ્રક્શન": {
+   "to": "construction",
+   "support": 560,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "రియల్": {
+   "to": "real",
+   "support": 350,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ఈస్టర్న్": {
+   "to": "eastern",
+   "support": 270,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಗ್ಯಾಲಕ್ಸಿ": {
+   "to": "galaxy",
+   "support": 295,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಶಿವಂ": {
+   "to": "shivam",
+   "support": 255,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "স্কাই": {
+   "to": "sky",
+   "support": 324,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಸ್ಮಾರ್ಟ್": {
+   "to": "smart",
+   "support": 283,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਸੁਪਰ": {
+   "to": "super",
+   "support": 73,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಸೂರ್ಯ": {
+   "to": "surya",
+   "support": 278,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "மாடர்ன்": {
+   "to": "modern",
+   "support": 324,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਇੰਡੀਅਨ": {
+   "to": "indian",
+   "support": 54,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "సూపర్": {
+   "to": "super",
+   "support": 304,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਡਿਜੀਟਲ": {
+   "to": "digital",
+   "support": 91,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਬੈਸਟ": {
+   "to": "best",
+   "support": 62,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਪ੍ਰੋਡਿਊਸਰ": {
+   "to": "producer",
+   "support": 129,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ମା": {
+   "to": "maa",
+   "support": 45,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ମାର୍କେଟିଂ": {
+   "to": "marketing",
+   "support": 118,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ମାଆ": {
+   "to": "maa",
+   "support": 44,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഭാരത്": {
+   "to": "bharat",
+   "support": 169,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ପାୟୋନିୟର୍": {
+   "to": "pioneer",
+   "support": 69,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഇൻഫ്ര": {
+   "to": "infra",
+   "support": 388,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ఓం": {
+   "to": "om",
+   "support": 122,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "న్యూ": {
+   "to": "new",
+   "support": 277,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "অরিহন্ত": {
+   "to": "arihant",
+   "support": 291,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਟੈਕ": {
+   "to": "tech",
+   "support": 203,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "স্বস্তিক": {
+   "to": "swastik",
+   "support": 298,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "புராஜெக்ட்ஸ்": {
+   "to": "projects",
+   "support": 608,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଫ୍ୟୁଚର୍": {
+   "to": "future",
+   "support": 75,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "క్రియేటివ్": {
+   "to": "creative",
+   "support": 250,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "অল": {
+   "to": "all",
+   "support": 309,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "હોટેલ": {
+   "to": "hotel",
+   "support": 292,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ગેલેક્સી": {
+   "to": "galaxy",
+   "support": 349,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ক্রিয়েটিভ": {
+   "to": "creative",
+   "support": 326,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "নর্থ": {
+   "to": "north",
+   "support": 290,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਇੰਡੋ": {
+   "to": "indo",
+   "support": 54,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਲੌਜਿਸਟਿਕਸ": {
+   "to": "logistics",
+   "support": 123,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ମଡର୍ନ୍": {
+   "to": "modern",
+   "support": 83,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଫୁଡ୍": {
+   "to": "food",
+   "support": 135,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "આનંદ": {
+   "to": "anand",
+   "support": 157,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "આણંદ": {
+   "to": "anand",
+   "support": 179,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "কনসালট্যান্টস": {
+   "to": "consultants",
+   "support": 601,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "വിജയ്": {
+   "to": "vijay",
+   "support": 184,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "വെഞ്ചേഴ്സ്": {
+   "to": "ventures",
+   "support": 378,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ബാബ": {
+   "to": "baba",
+   "support": 221,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "జైన్": {
+   "to": "jain",
+   "support": 268,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಲೈಫ್": {
+   "to": "life",
+   "support": 260,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "રામ": {
+   "to": "ram",
+   "support": 299,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "മാ": {
+   "to": "maa",
+   "support": 191,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਪ੍ਰਾਈਮ": {
+   "to": "prime",
+   "support": 68,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಸೊಲ್ಯೂಷನ್ಸ್": {
+   "to": "solutions",
+   "support": 607,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਕੰਸਟ੍ਰਕਸ਼ਨਜ਼": {
+   "to": "constructions",
+   "support": 94,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಗುಜರಾತ್": {
+   "to": "gujarat",
+   "support": 313,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಮಾರ್ಕೆಟಿಂಗ್": {
+   "to": "marketing",
+   "support": 569,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଓଁ": {
+   "to": "om",
+   "support": 52,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ହସ୍ପିଟାଲିଟି": {
+   "to": "hospitality",
+   "support": 132,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "સ્ટાર": {
+   "to": "star",
+   "support": 247,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "கன்சல்டிங்": {
+   "to": "consulting",
+   "support": 608,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ఈస్ట్": {
+   "to": "east",
+   "support": 288,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "అరిహంత్": {
+   "to": "arihant",
+   "support": 338,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ક્રિષ્ના": {
+   "to": "krishna",
+   "support": 122,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "നോർത്ത്": {
+   "to": "north",
+   "support": 193,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ગુડ": {
+   "to": "good",
+   "support": 314,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "આદિત્ય": {
+   "to": "aditya",
+   "support": 324,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "સનરાઇઝ": {
+   "to": "sunrise",
+   "support": 291,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਹੋਟਲ": {
+   "to": "hotel",
+   "support": 91,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "പ്രൊഡക്ട്സ്": {
+   "to": "products",
+   "support": 366,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "பாரத்": {
+   "to": "bharat",
+   "support": 310,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "మా": {
+   "to": "maa",
+   "support": 266,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ஏஸ்": {
+   "to": "ace",
+   "support": 368,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "மார்க்கெட்டிங்": {
+   "to": "marketing",
+   "support": 567,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಲೋಟಸ್": {
+   "to": "lotus",
+   "support": 257,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ആനന്ദ്": {
+   "to": "anand",
+   "support": 180,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "സിൽവർ": {
+   "to": "silver",
+   "support": 140,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "গোল্ড": {
+   "to": "gold",
+   "support": 321,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "வென்ச்சர்ஸ்": {
+   "to": "ventures",
+   "support": 599,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "స్కై": {
+   "to": "sky",
+   "support": 303,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ইন্ডিয়ান": {
+   "to": "indian",
+   "support": 287,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಬ್ಲೂ": {
+   "to": "blue",
+   "support": 266,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ట్రేడింగ్": {
+   "to": "trading",
+   "support": 568,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "శివ": {
+   "to": "shiva",
+   "support": 138,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ஃபார்ச்சூன்": {
+   "to": "fortune",
+   "support": 356,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "எஸ்டேட்": {
+   "to": "estate",
+   "support": 553,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "હેલ્થકેર": {
+   "to": "healthcare",
+   "support": 660,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ஹரி": {
+   "to": "hari",
+   "support": 313,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "பிசினஸ்": {
+   "to": "business",
+   "support": 630,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಏಸ್": {
+   "to": "ace",
+   "support": 243,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "சன்ரைஸ்": {
+   "to": "sunrise",
+   "support": 353,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "శివం": {
+   "to": "shivam",
+   "support": 297,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ശിവ": {
+   "to": "shiva",
+   "support": 82,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "હરિ": {
+   "to": "hari",
+   "support": 296,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "પાયોનિયર": {
+   "to": "pioneer",
+   "support": 301,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਬਲੈਕ": {
+   "to": "black",
+   "support": 52,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଇଣ୍ଟରନ୍ୟାସନାଲ୍": {
+   "to": "international",
+   "support": 190,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "സതേൺ": {
+   "to": "southern",
+   "support": 173,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ସାଇ": {
+   "to": "sai",
+   "support": 84,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "శక్తి": {
+   "to": "shakti",
+   "support": 357,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ওম": {
+   "to": "om",
+   "support": 316,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਇਨਵੈਸਟਮੈਂਟ": {
+   "to": "investment",
+   "support": 110,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಕೃಷ್ಣ": {
+   "to": "krishna",
+   "support": 281,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "బాలాజీ": {
+   "to": "balaji",
+   "support": 352,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "କୃଷ୍ଣ": {
+   "to": "krishna",
+   "support": 74,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಬಿಲ್ಡರ್ಸ್": {
+   "to": "builders",
+   "support": 600,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ராம்": {
+   "to": "ram",
+   "support": 374,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "শিবম": {
+   "to": "shivam",
+   "support": 374,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "తిరుపతి": {
+   "to": "tirupati",
+   "support": 323,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ஸ்வஸ்திக்": {
+   "to": "swastik",
+   "support": 306,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ইনফ্রাস্ট্রাকচার": {
+   "to": "infrastructure",
+   "support": 553,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ബ്രൈറ്റ്": {
+   "to": "bright",
+   "support": 160,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਅਨੰਦ": {
+   "to": "anand",
+   "support": 82,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਇੰਟਰਨੈਸ਼ਨਲ": {
+   "to": "international",
+   "support": 174,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ইনোভেটিভ": {
+   "to": "innovative",
+   "support": 349,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "கிளாசிக்": {
+   "to": "classic",
+   "support": 335,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଫର୍ଚୁନ୍": {
+   "to": "fortune",
+   "support": 70,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "பிரீமியர்": {
+   "to": "premier",
+   "support": 394,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "রাম": {
+   "to": "ram",
+   "support": 345,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಸೌತ್": {
+   "to": "south",
+   "support": 255,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "గెలాక్సీ": {
+   "to": "galaxy",
+   "support": 327,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ୟୁନାଇଟେଡ୍": {
+   "to": "united",
+   "support": 82,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଇନଫୋଟେକ୍": {
+   "to": "infotech",
+   "support": 149,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಪಯೊನೀರ್": {
+   "to": "pioneer",
+   "support": 254,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "കൺസ്ട്രക്ഷൻസ്": {
+   "to": "constructions",
+   "support": 315,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "హరి": {
+   "to": "hari",
+   "support": 309,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഗ്രീൻ": {
+   "to": "green",
+   "support": 176,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "વ્હાઇટ": {
+   "to": "white",
+   "support": 373,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਸਟਾਰ": {
+   "to": "star",
+   "support": 79,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਸੋਲਿਊਸ਼ਨਜ਼": {
+   "to": "solutions",
+   "support": 147,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಆಲ್ಫಾ": {
+   "to": "alpha",
+   "support": 276,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "କେୟାର୍": {
+   "to": "care",
+   "support": 113,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "యునైటెడ్": {
+   "to": "united",
+   "support": 272,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "બોમ્બે": {
+   "to": "bombay",
+   "support": 317,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ரெட்": {
+   "to": "red",
+   "support": 324,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ന്യൂ": {
+   "to": "new",
+   "support": 220,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "બાલાજી": {
+   "to": "balaji",
+   "support": 310,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಬ್ಲ್ಯಾಕ್": {
+   "to": "black",
+   "support": 261,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "યુનાઇટેડ": {
+   "to": "united",
+   "support": 305,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ವಿಷನ್": {
+   "to": "vision",
+   "support": 215,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "மை": {
+   "to": "my",
+   "support": 343,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଇଣ୍ଡିଆନ୍": {
+   "to": "indian",
+   "support": 33,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഫിനാൻസ്": {
+   "to": "finance",
+   "support": 358,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "செவன்": {
+   "to": "seven",
+   "support": 373,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਹਰੀ": {
+   "to": "hari",
+   "support": 58,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਇੰਡਸਟ੍ਰੀਜ਼": {
+   "to": "industries",
+   "support": 125,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "গুড": {
+   "to": "good",
+   "support": 302,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਕ੍ਰਿਸ਼ਨਾ": {
+   "to": "krishna",
+   "support": 72,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਬਿਲਡਰਜ਼": {
+   "to": "builders",
+   "support": 120,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ஒன்": {
+   "to": "one",
+   "support": 370,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "પરફેક્ટ": {
+   "to": "perfect",
+   "support": 303,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଭାରତ": {
+   "to": "bharat",
+   "support": 97,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ସର୍ଭିସେସ୍": {
+   "to": "services",
+   "support": 98,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಡಿಜಿಟಲ್": {
+   "to": "digital",
+   "support": 235,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਫਾਰਚੂਨ": {
+   "to": "fortune",
+   "support": 96,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "రాజ్": {
+   "to": "raj",
+   "support": 308,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ವೈಟ್": {
+   "to": "white",
+   "support": 238,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਮਾਈ": {
+   "to": "my",
+   "support": 70,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਐਗਰੋ": {
+   "to": "agro",
+   "support": 150,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "શિવા": {
+   "to": "shiva",
+   "support": 160,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଏନର୍ଜି": {
+   "to": "energy",
+   "support": 138,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "মা": {
+   "to": "maa",
+   "support": 295,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "விஷன்": {
+   "to": "vision",
+   "support": 361,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ട്രേഡിംഗ്": {
+   "to": "trading",
+   "support": 342,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਪਰਫੈਕਟ": {
+   "to": "perfect",
+   "support": 48,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਸ਼੍ਰੀ": {
+   "to": "shree",
+   "support": 38,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਕੰਸਲਟੈਂਸੀ": {
+   "to": "consultancy",
+   "support": 133,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਈਸਟਰਨ": {
+   "to": "eastern",
+   "support": 69,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਆਈਟੀ": {
+   "to": "it",
+   "support": 112,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਟੈਕਨਾਲੋਜੀ": {
+   "to": "technology",
+   "support": 122,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਸਨ": {
+   "to": "sun",
+   "support": 77,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਐਲਐਲਪੀ": {
+   "to": "llp",
+   "support": 273,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਪ੍ਰੋਜੈਕਟਸ": {
+   "to": "projects",
+   "support": 183,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "বাবা": {
+   "to": "baba",
+   "support": 345,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଗୁଡ୍": {
+   "to": "good",
+   "support": 72,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "କନସଲଟିଂ": {
+   "to": "consulting",
+   "support": 123,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ગ્રીન": {
+   "to": "green",
+   "support": 286,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "వన్": {
+   "to": "one",
+   "support": 346,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਈਸਟ": {
+   "to": "east",
+   "support": 84,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਮੈਨੇਜਮੈਂਟ": {
+   "to": "management",
+   "support": 111,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਬਲੂ": {
+   "to": "blue",
+   "support": 49,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଟେକ୍ନୋଲୋଜି": {
+   "to": "technology",
+   "support": 128,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਨੌਰਥ": {
+   "to": "north",
+   "support": 36,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਹੈਲਥਕੇਅਰ": {
+   "to": "healthcare",
+   "support": 134,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ராயல்": {
+   "to": "royal",
+   "support": 320,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഈസ്റ്റ്": {
+   "to": "east",
+   "support": 187,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "റെഡ്": {
+   "to": "red",
+   "support": 178,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ఇన్నోవేటివ్": {
+   "to": "innovative",
+   "support": 261,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଏଣ୍ଟରପ୍ରାଇଜେସ୍": {
+   "to": "enterprises",
+   "support": 105,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "സെവൻ": {
+   "to": "seven",
+   "support": 241,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਐਂਟਰਪ੍ਰਾਈਜ਼ਿਜ਼": {
+   "to": "enterprises",
+   "support": 142,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "લાઇફ": {
+   "to": "life",
+   "support": 359,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಶಕ್ತಿ": {
+   "to": "shakti",
+   "support": 270,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਟ੍ਰੇਡਿੰਗ": {
+   "to": "trading",
+   "support": 117,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "എയ്സ്": {
+   "to": "ace",
+   "support": 158,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଷ୍ଟାର୍": {
+   "to": "star",
+   "support": 72,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "એપેક્સ": {
+   "to": "apex",
+   "support": 293,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "గుజరాత్": {
+   "to": "gujarat",
+   "support": 305,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "সুপ্রিম": {
+   "to": "supreme",
+   "support": 305,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଫାଇନାନ୍ସ୍": {
+   "to": "finance",
+   "support": 137,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଗ୍ରେଟ୍": {
+   "to": "great",
+   "support": 79,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଆଗ୍ରୋ": {
+   "to": "agro",
+   "support": 114,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಸುಪ್ರೀಮ್": {
+   "to": "supreme",
+   "support": 262,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "അപെക്സ്": {
+   "to": "apex",
+   "support": 203,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "സൂപ്പർ": {
+   "to": "super",
+   "support": 138,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಟೆಕ್ನಾಲಜಿ": {
+   "to": "technology",
+   "support": 619,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "అల్": {
+   "to": "al",
+   "support": 338,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਕੰਸਲਟੈਂਟਸ": {
+   "to": "consultants",
+   "support": 119,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഗാലക്സി": {
+   "to": "galaxy",
+   "support": 184,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ବ୍ଲୁ": {
+   "to": "blue",
+   "support": 77,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਵਿਜ਼ਨ": {
+   "to": "vision",
+   "support": 78,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ஈஸ்ட்": {
+   "to": "east",
+   "support": 412,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ડાયનેમિક": {
+   "to": "dynamic",
+   "support": 327,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ফিউচার": {
+   "to": "future",
+   "support": 326,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ஈஸ்டர்ன்": {
+   "to": "eastern",
+   "support": 318,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଫୁଡ୍ସ୍": {
+   "to": "foods",
+   "support": 154,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "রয়্যাল": {
+   "to": "royal",
+   "support": 292,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ஆல்ஃபா": {
+   "to": "alpha",
+   "support": 340,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਆਲ": {
+   "to": "all",
+   "support": 67,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഡിജിറ്റൽ": {
+   "to": "digital",
+   "support": 188,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "സൊല്യൂഷൻസ്": {
+   "to": "solutions",
+   "support": 270,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "பிரைட்": {
+   "to": "bright",
+   "support": 336,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ରୟାଲ୍": {
+   "to": "royal",
+   "support": 61,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ബാലാജി": {
+   "to": "balaji",
+   "support": 212,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ହରି": {
+   "to": "hari",
+   "support": 84,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਸ਼ਿਵਾ": {
+   "to": "shiva",
+   "support": 64,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "డ్రీమ్": {
+   "to": "dream",
+   "support": 334,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ರಾಮ್": {
+   "to": "ram",
+   "support": 252,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "எனர்ஜி": {
+   "to": "energy",
+   "support": 581,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "സൗത്ത്": {
+   "to": "south",
+   "support": 158,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਆਦਿਤਿਆ": {
+   "to": "aditya",
+   "support": 69,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਸ਼ਿਵਮ": {
+   "to": "shivam",
+   "support": 89,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ఏస్": {
+   "to": "ace",
+   "support": 320,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ఫస్ట్": {
+   "to": "first",
+   "support": 266,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "സുപ്രീം": {
+   "to": "supreme",
+   "support": 163,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ପର୍ଫେକ୍ଟ୍": {
+   "to": "perfect",
+   "support": 80,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ശിവ്": {
+   "to": "shiv",
+   "support": 170,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਰੌਇਲ": {
+   "to": "royal",
+   "support": 52,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਰਾਇਲ": {
+   "to": "royal",
+   "support": 43,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଗୁରୁ": {
+   "to": "guru",
+   "support": 86,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "କ୍ଲାସିକ୍": {
+   "to": "classic",
+   "support": 63,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଟେକ୍ନୋଲୋଜିସ୍": {
+   "to": "technologies",
+   "support": 145,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ફોર્ચ્યુન": {
+   "to": "fortune",
+   "support": 264,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ସିଲଭର୍": {
+   "to": "silver",
+   "support": 86,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "બાબા": {
+   "to": "baba",
+   "support": 273,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ସ୍ୱସ୍ତିକ": {
+   "to": "swastik",
+   "support": 90,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ವಿಜಯ್": {
+   "to": "vijay",
+   "support": 301,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਸ਼ਕਤੀ": {
+   "to": "shakti",
+   "support": 81,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਪ੍ਰੋਪਰਟੀਜ਼": {
+   "to": "properties",
+   "support": 99,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "இன்னோவேட்டிவ்": {
+   "to": "innovative",
+   "support": 289,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଇଣ୍ଡଷ୍ଟ୍ରିଜ୍": {
+   "to": "industries",
+   "support": 137,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "யுனிவர்சல்": {
+   "to": "universal",
+   "support": 368,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଇନଭେଷ୍ଟମେଣ୍ଟ୍": {
+   "to": "investment",
+   "support": 128,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ലോട്ടസ്": {
+   "to": "lotus",
+   "support": 198,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "அர்பன்": {
+   "to": "urban",
+   "support": 334,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಸೂಪರ್": {
+   "to": "super",
+   "support": 288,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਇੰਪੈਕਸ": {
+   "to": "impex",
+   "support": 121,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଲାଇଫ୍": {
+   "to": "life",
+   "support": 90,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଫାଉଣ୍ଡେସନ୍": {
+   "to": "foundation",
+   "support": 135,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ஜைன்": {
+   "to": "jain",
+   "support": 350,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ରିଅଲ୍": {
+   "to": "real",
+   "support": 59,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਗੁਜਰਾਤ": {
+   "to": "gujarat",
+   "support": 61,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഹൈ": {
+   "to": "high",
+   "support": 201,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ସାଉଥ୍": {
+   "to": "south",
+   "support": 63,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "അർബൻ": {
+   "to": "urban",
+   "support": 168,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "മാനേജ്മെന്റ്": {
+   "to": "management",
+   "support": 312,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "પ્રોપર્ટીઝ": {
+   "to": "properties",
+   "support": 562,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "യുണീക്ക്": {
+   "to": "unique",
+   "support": 164,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਗ੍ਰੇਟ": {
+   "to": "great",
+   "support": 60,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಗ್ರೀನ್": {
+   "to": "green",
+   "support": 246,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಫ್ಯೂಚರ್": {
+   "to": "future",
+   "support": 232,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಅಪೆಕ್ಸ್": {
+   "to": "apex",
+   "support": 312,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഹൈടെക്": {
+   "to": "hitech",
+   "support": 158,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "କନସଲଟାନ୍ସି": {
+   "to": "consultancy",
+   "support": 134,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਹਾਈ": {
+   "to": "high",
+   "support": 63,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "লজিস্টিকস": {
+   "to": "logistics",
+   "support": 465,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "অ্যাপেক্স": {
+   "to": "apex",
+   "support": 345,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଗୋଲ୍ଡ୍": {
+   "to": "gold",
+   "support": 69,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଲଜିଷ୍ଟିକ୍ସ୍": {
+   "to": "logistics",
+   "support": 107,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਟੈਕਨਾਲੋਜੀਜ਼": {
+   "to": "technologies",
+   "support": 118,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ലോജിസ്റ്റിക്സ്": {
+   "to": "logistics",
+   "support": 304,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ઓલ": {
+   "to": "all",
+   "support": 333,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਓਮ": {
+   "to": "om",
+   "support": 31,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਹਾਸਪਿਟੈਲਿਟੀ": {
+   "to": "hospitality",
+   "support": 115,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ఏపెక్స్": {
+   "to": "apex",
+   "support": 296,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "క్లాసిక్": {
+   "to": "classic",
+   "support": 261,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഫസ്റ്റ്": {
+   "to": "first",
+   "support": 192,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ବ୍ଲାକ୍": {
+   "to": "black",
+   "support": 77,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਡਾਇਨਾਮਿਕ": {
+   "to": "dynamic",
+   "support": 75,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਵੈਂਚਰਜ਼": {
+   "to": "ventures",
+   "support": 110,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਗੁੱਡ": {
+   "to": "good",
+   "support": 78,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਫੂਡ": {
+   "to": "food",
+   "support": 104,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಸ್ಟಾರ್": {
+   "to": "star",
+   "support": 280,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ହାଇ": {
+   "to": "high",
+   "support": 83,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଟ୍ରେଡିଂ": {
+   "to": "trading",
+   "support": 103,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ପ୍ରୋଜେକ୍ଟସ୍": {
+   "to": "projects",
+   "support": 167,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਬਾਲਾਜੀ": {
+   "to": "balaji",
+   "support": 68,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ମାଇ": {
+   "to": "my",
+   "support": 93,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "டிஜிட்டல்": {
+   "to": "digital",
+   "support": 318,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଇଷ୍ଟର୍ନ୍": {
+   "to": "eastern",
+   "support": 77,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਗਲੋਬਲ": {
+   "to": "global",
+   "support": 218,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਸਿਟੀ": {
+   "to": "city",
+   "support": 41,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "గురు": {
+   "to": "guru",
+   "support": 277,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਸਕਾਈ": {
+   "to": "sky",
+   "support": 63,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਇੰਜੀਨੀਅਰਿੰਗ": {
+   "to": "engineering",
+   "support": 119,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଇନୋଭେଟିଭ୍": {
+   "to": "innovative",
+   "support": 90,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଗାଲାକ୍ସି": {
+   "to": "galaxy",
+   "support": 50,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ବାଲାଜୀ": {
+   "to": "balaji",
+   "support": 101,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਸ਼ਿਵ": {
+   "to": "shiv",
+   "support": 57,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਗ੍ਰੀਨ": {
+   "to": "green",
+   "support": 59,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਏਪੈਕਸ": {
+   "to": "apex",
+   "support": 62,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "জৈন": {
+   "to": "jain",
+   "support": 262,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਗਲੈਕਸੀ": {
+   "to": "galaxy",
+   "support": 74,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਬਿਜ਼ਨਸ": {
+   "to": "business",
+   "support": 83,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "તિરુપતિ": {
+   "to": "tirupati",
+   "support": 309,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ରାଜ": {
+   "to": "raj",
+   "support": 73,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಫಸ್ಟ್": {
+   "to": "first",
+   "support": 236,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਇਸਟੇਟ": {
+   "to": "estate",
+   "support": 163,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ହାଇଟେକ୍": {
+   "to": "hitech",
+   "support": 58,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଆଇଟି": {
+   "to": "it",
+   "support": 111,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ബ്ലാക്ക്": {
+   "to": "black",
+   "support": 216,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਅਰਬਨ": {
+   "to": "urban",
+   "support": 53,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਯੂਨੀਕ": {
+   "to": "unique",
+   "support": 84,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਸੂਰਜ": {
+   "to": "surya",
+   "support": 41,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਸੂਰਿਆ": {
+   "to": "surya",
+   "support": 31,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "രാം": {
+   "to": "ram",
+   "support": 190,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಯುನೀಕ್": {
+   "to": "unique",
+   "support": 270,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଶିବମ୍": {
+   "to": "shivam",
+   "support": 89,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "സ്വസ്തിക്": {
+   "to": "swastik",
+   "support": 180,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ନ୍ୟୁ": {
+   "to": "new",
+   "support": 63,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "વિજય": {
+   "to": "vijay",
+   "support": 367,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଅରିହନ୍ତ": {
+   "to": "arihant",
+   "support": 65,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਫਰਸਟ": {
+   "to": "first",
+   "support": 34,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਫਸਟ": {
+   "to": "first",
+   "support": 32,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਅਲ": {
+   "to": "al",
+   "support": 39,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਸਾਊਥ": {
+   "to": "south",
+   "support": 65,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਸਾਈ": {
+   "to": "sai",
+   "support": 33,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਫਾਈਨੈਂਸ": {
+   "to": "finance",
+   "support": 101,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "രാജ്": {
+   "to": "raj",
+   "support": 207,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਬੌਂਬੇ": {
+   "to": "bombay",
+   "support": 27,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਬੰਬੇ": {
+   "to": "bombay",
+   "support": 38,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಸದರ್ನ್": {
+   "to": "southern",
+   "support": 316,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ପ୍ରିମିୟର୍": {
+   "to": "premier",
+   "support": 59,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଇଞ୍ଜିନିୟରିଂ": {
+   "to": "engineering",
+   "support": 133,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਵਿਜੈ": {
+   "to": "vijay",
+   "support": 62,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਸਨਰਾਈਜ਼": {
+   "to": "sunrise",
+   "support": 74,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਮਾਰਕੀਟਿੰਗ": {
+   "to": "marketing",
+   "support": 116,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଅର୍ବାନ୍": {
+   "to": "urban",
+   "support": 51,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਸਾਫਟਵੇਅਰ": {
+   "to": "software",
+   "support": 136,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "குஜராத்": {
+   "to": "gujarat",
+   "support": 345,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ରାମ": {
+   "to": "ram",
+   "support": 72,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ശക്തി": {
+   "to": "shakti",
+   "support": 185,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਰੈੱਡ": {
+   "to": "red",
+   "support": 75,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਗੋਲਡਨ": {
+   "to": "golden",
+   "support": 72,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଶକ୍ତି": {
+   "to": "shakti",
+   "support": 102,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ബ്ലൂ": {
+   "to": "blue",
+   "support": 167,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਕੰਸਲਟਿੰਗ": {
+   "to": "consulting",
+   "support": 119,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ବିଗ୍": {
+   "to": "big",
+   "support": 75,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ശ്യാം": {
+   "to": "shyam",
+   "support": 168,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ବମ୍ବେ": {
+   "to": "bombay",
+   "support": 60,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਸ਼ਿਆਮ": {
+   "to": "shyam",
+   "support": 92,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ಸಿಲ್ವರ್": {
+   "to": "silver",
+   "support": 279,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਕ੍ਰਿਏਟਿਵ": {
+   "to": "creative",
+   "support": 92,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଆଦିତ୍ୟ": {
+   "to": "aditya",
+   "support": 51,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਹਾਈਟੈਕ": {
+   "to": "hitech",
+   "support": 72,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "സൂര്യ": {
+   "to": "surya",
+   "support": 172,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਨਿਊ": {
+   "to": "new",
+   "support": 65,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਅਰਿਹੰਤ": {
+   "to": "arihant",
+   "support": 75,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਸਦਰਨ": {
+   "to": "southern",
+   "support": 66,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ପ୍ରୋଡ୍ୟୁସର୍": {
+   "to": "producer",
+   "support": 121,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ସେଭେନ୍": {
+   "to": "seven",
+   "support": 65,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଗ୍ରୀନ୍": {
+   "to": "green",
+   "support": 89,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਮਾਂ": {
+   "to": "maa",
+   "support": 75,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਮਾਡਰਨ": {
+   "to": "modern",
+   "support": 69,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ବେଷ୍ଟ୍": {
+   "to": "best",
+   "support": 78,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਰੀਅਲ": {
+   "to": "real",
+   "support": 72,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଏସ୍": {
+   "to": "ace",
+   "support": 68,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਯੂਨਾਈਟਿਡ": {
+   "to": "united",
+   "support": 55,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ആദിത്യ": {
+   "to": "aditya",
+   "support": 163,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਏਸ": {
+   "to": "ace",
+   "support": 83,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ସୂର୍ଯ୍ୟ": {
+   "to": "surya",
+   "support": 63,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ഫോർച്യൂൺ": {
+   "to": "fortune",
+   "support": 136,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਅਲਫ਼ਾ": {
+   "to": "alpha",
+   "support": 85,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਬਾਬਾ": {
+   "to": "baba",
+   "support": 64,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ସୁପର୍": {
+   "to": "super",
+   "support": 75,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଓମ୍": {
+   "to": "om",
+   "support": 51,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਭਾਰਤ": {
+   "to": "bharat",
+   "support": 57,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਡ੍ਰੀਮ": {
+   "to": "dream",
+   "support": 77,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਗੁਰੂ": {
+   "to": "guru",
+   "support": 68,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਐੱਸਐੱਸ": {
+   "to": "ss",
+   "support": 74,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਵ੍ਹਾਈਟ": {
+   "to": "white",
+   "support": 34,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଡ୍ରିମ୍": {
+   "to": "dream",
+   "support": 41,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਲੋਟਸ": {
+   "to": "lotus",
+   "support": 65,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଡାଇନାମିକ୍": {
+   "to": "dynamic",
+   "support": 69,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଗୁଜରାଟ": {
+   "to": "gujarat",
+   "support": 58,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ସିଷ୍ଟମସ୍": {
+   "to": "systems",
+   "support": 105,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਸਮਾਰਟ": {
+   "to": "smart",
+   "support": 58,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਰਾਜ": {
+   "to": "raj",
+   "support": 76,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ੴ": {
+   "to": "om",
+   "support": 35,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ਕਲਾਸਿਕ": {
+   "to": "classic",
+   "support": 62,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ଇଣ୍ଡୋ": {
+   "to": "indo",
+   "support": 66,
+   "confidence": 1.0,
+   "runner_up": 0
+  },
+  "ସନ୍": {
+   "to": "sun",
+   "support": 72,
+   "confidence": 1.0,
+   "runner_up": 0
+  }
+ }
+}

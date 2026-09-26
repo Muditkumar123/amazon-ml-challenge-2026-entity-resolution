@@ -1811,3 +1811,144 @@ The reviewer authorises it.
 - **Not started:** EXP-007B-FULL training, full-scale LOCO (the command exists), and
   test-record embeddings.
 - **Running:** nothing.
+
+## Hybrid Ensemble Architecture
+
+Tracked component versions. Each change is its own EXP ID. This table is appended
+whenever a component version changes.
+
+| Date | RETRIEVAL_VERSION | NORMALIZATION_VERSION | FEATURE_VERSION | STAGE1_MODELS | STACKING_VERSION | GLOBAL_DECODER_VERSION | NEURAL_VERSION |
+|---|---|---|---|---|---|---|---|
+| 2026-09-26 (start) | ret-v1 = forward Config A, blk-v2 (26.8 cands/S1, recall 0.9578) | norm-v1 | feat-v1 (52) | LightGBM EXP-005F (full FIT, 10k rounds, t=0.71) | none | independent pair threshold (DEC-012) | bge-m3 cosines computed for all train pairs (DEC-027); not in the pipeline |
+| 2026-09-26 (R1–R3) | **ret-v2** = Config A ∪ reverse c3a/name⊕addr @1 (cap 10/S1) ∪ fallback name-char3 @5 ∪ mapped c3a @5 (recall 0.98353, 39.8 cands/S1) — retrieval-level KEEP, model-level check pending | norm-v1 + **tmap-v1** (1,282 FIT-learned Indic→Latin token maps; used for the mapped channel) | feat-v1 | EXP-005F | none | DEC-012 | as above |
+
+### DEC-028 — Hybrid Ensemble Phase: Protocol, Ablation Scale and Idea Provenance
+
+**Role:** Pipeline (recording the user/reviewer Top-50 hybrid-ensemble directive)
+**Status:** accepted
+
+**Context:**
+- EXP-005F is the reference: LEGACY_DEV_V1 0.96153, AUDIT_V2 0.96146.
+- The public leaderboard gap (≈0.94 for EXP-003) is evidence of distribution shift.
+  It is not an optimisation target.
+- Public top-50 appears to need ≈0.984. The blocking recall ceiling (0.9578; oracle
+  macro F0.5 0.9846) is binding.
+
+**Decision:**
+- **Architecture:** a hybrid stacked ER system built as controlled ablations, one major
+  component per EXP ID, in the prescribed order:
+  1. R1 reverse retrieval.
+  2. R2 name-only fallback.
+  3. R3 learned token map.
+  4. Retrieval union.
+  5. C1 target-competition features.
+  6. D1 density-matched hard negatives.
+  7. Stage-1 LightGBM + XGBoost.
+  8. 3-fold OOF predictions.
+  9. Stage-2 features.
+  10. Stage-2 LightGBM.
+  11. Global assignment.
+  12. Neural features.
+  13. Cross-encoder only if needed.
+- **Evaluation:** LEGACY_DEV_V1 only. AUDIT_V2 is closed and FINAL_GATE_V2 sealed.
+  Each phase ends with KEEP / REJECT / NEEDS_MORE_EVIDENCE.
+- **Retrieval experiments (R1–R3):** measured as candidate recall on LEGACY_DEV_V1 true
+  pairs (labels used only for measurement). Every search is label-free and
+  transductive over the same-country corpus, exactly as at test time.
+- **Model-level ablations (C1, D1, stacking, decoding):** run at a fixed ablation scale,
+  the 250k nested FIT sample (= EXP-005B / EXP-007A pilot sample). Settings: EXP-005F
+  LightGBM parameters, 10,000 cap, 32 threads, identical early-stopping entities. Each
+  gets a paired S1 bootstrap vs its own control at the same scale. Full-FIT runs are
+  reserved for finalists (each costs about 2.5 h).
+- **Learned normalisation (R3):** learned only from FIT_POOL ground-truth pairs. No
+  external transliteration, lookup or geocoding.
+
+**Idea provenance:** reverse (target→S1) retrieval, name-only fallback blocking,
+learned token mapping, target-competition features, hard-negative mining, OOF stacking
+and one-to-one assignment are standard record-linkage / ER techniques, also discussed
+publicly. They are implemented independently here from our own code, with no external
+code or data. Each must prove value in our ablations.
+
+**Risks:**
+- Ablation-scale gains may not transfer 1:1 to full scale.
+- Retrieval unions change the candidate set, so every downstream feature, including
+  the within-S1 context features, is recomputed, and pair features need a new cache
+  version (DEC-024 applies).
+
+### DEC-029 — Phase 1 Retrieval Ensemble: EXP-R1 Reverse, EXP-R2 Name-Only Fallback, EXP-R3 Learned Token Map → ret-v2
+
+**Role:** Pipeline
+**Status:**
+- R1, R2 and R3 are **KEEP** at the retrieval level.
+- ret-v2 (union U4) is chosen, pending the model-level check (EXP-R4).
+
+**Context (miss analysis, LEGACY_DEV_V1, forward Config A):** 7,295 of 172,760 true
+pairs are missed (recall 0.95777).
+- Target address empty: 36.6% of misses; recall 0.648 on such pairs. S1 addresses
+  are never empty.
+- Target name non-Latin: 40.6% of misses, all India; recall 0.761.
+- The remaining misses are Latin-script same-address cases.
+
+**What changed (all label-free, transductive, test-identical; `src/retrieval_v2.py`,
+`artifacts/cache/retrieval_v2/ret-v2a/`):**
+- **R1 reverse:** every train S2/S3 record searches all train S1 of its country with 5
+  channels (IDF on the S1 corpus); top-10 rows and scores are kept.
+  - 10.3M targets processed in ≈9 min.
+  - Reverse "hub" S1s receive up to 54k inbound proposals. A per-S1 cap (top-M
+    reverse candidates by reverse score) is required.
+- **R2 fallback:** name-only forward search (name char-3 / name word) of every S1 over
+  targets with ≤ 2 address tokens (345k targets).
+- **R3 learned token map (tmap-v1):**
+  - 1,282 non-Latin → Latin token mappings, e.g. गुजरात→gujarat,
+    சொல்யூஷன்ஸ்→solutions, ਬਿਲਡਰਜ਼→builders.
+  - Learned ONLY from FIT_POOL ground-truth pairs by positional alignment of
+    equal-length names. 418,475 of 440,229 Indic-target pairs are aligned (95%).
+  - Keep criteria: support ≥ 10, confidence ≥ 0.6, runner-up ≤ 0.5 × best. 29
+    tokens rejected on confidence and 1 as ambiguous.
+  - A first co-occurrence (non-positional) learner produced only 15 mappings: 1,286
+    tokens were rejected as ambiguous, and was replaced.
+  - Applied to non-Latin-name targets (753k India S2/S3); forward search over the
+    rewritten names.
+
+**Evidence (recall on 172,760 LEGACY true pairs; `evaluation_legacy.json`):**
+
+| Configuration | Recall | Candidates/S1 (p95 / max) | Missed | India | US | Indic-name | Addr empty/short |
+|---|---:|---|---:|---:|---:|---:|---:|
+| Forward only (ret-v1) | 0.95777 | 26.84 (34 / 40) | 7,295 | 0.9262 | 0.9786 | 0.7612 | 0.6483 |
+| Reverse only, all 5 channels @1 | 0.94742 | 10.82 (23 / 40,923) | 9,084 | 0.9054 | 0.9752 | 0.7002 | 0.5764 |
+| + reverse char3⊕addr @1 | 0.96353 | 27.20 (34 / 1,718) | 6,301 | 0.9341 | 0.9830 | 0.7804 | 0.7053 |
+| + reverse char3⊕addr @3 | 0.96747 | 32.56 | 5,620 | 0.9401 | 0.9856 | 0.7977 | 0.7435 |
+| + reverse all 5 @10 | 0.97542 | 136.9 | 4,247 | 0.9518 | 0.9910 | 0.8248 | 0.8182 |
+| + fallback name char-3 @3 (R2 alone) | 0.96695 | 32.39 | 5,710 | 0.9358 | 0.9876 | 0.7613 | 0.8570 |
+| + mapped char3⊕addr @3 (R3 alone) | 0.96873 | 28.49 | 5,402 | 0.9538 | 0.9786 | 0.9138 | 0.6485 |
+| + mapped char3⊕addr @5 | 0.96980 | 30.00 | 5,218 | 0.9565 | 0.9786 | 0.9287 | 0.6485 |
+| U1: + rev c3a@1 (cap 10) + fb@3 + mp@3 | 0.98024 | 34.21 (43 / 54) | 3,413 | 0.9663 | 0.9895 | 0.9164 | 0.8641 |
+| **U4: + rev c3a@1 + name⊕addr@1 (cap 10) + fb@5 + mp@5** | **0.98353** | **39.82 (50 / 61)** | **2,846** | **0.9710** | **0.9918** | **0.9299** | **0.8944** |
+| U9: + rev both @10 (cap 20) + fb@10 + mp@10 | 0.98488 | 60.68 (79 / 98) | 2,612 | 0.9739 | 0.9922 | 0.9412 | 0.9217 |
+
+- **Incremental value of each family:**
+  - R1 has the best recall per candidate: +0.58 pp for +0.36 candidates/S1.
+  - R2 fixes address-less targets: 0.648 → 0.857 at @3.
+  - R3 fixes Indic names: 0.761 → 0.914 at @3; India recall 0.926 → 0.954.
+- **S2/S3 recall** at U4: both rise from about 0.958 to about 0.983 (per-row values in
+  `evaluation_legacy.json`).
+
+**Decision:**
+- **RETRIEVAL_VERSION ret-v2** = forward Config A ∪ reverse {char3⊕addr, name⊕addr
+  word} at rank 1, capped at 10 reverse candidates per S1 by reverse score ∪ fallback
+  name char-3 top-5 over ≤2-token-address targets ∪ tmap-v1 mapped char3⊕addr top-5.
+- Missed true pairs fall by 61% (7,295 → 2,846) for +48% candidates (26.8 → 39.8 per
+  S1).
+- U9 adds only +0.13 pp for another +21 candidates/S1, so it is rejected.
+- **Retrieval features for each pair:** reverse rank and score per channel, reverse
+  top-1/top-3 flags, the reverse top-1 − top-2 score margin of the target, fallback
+  rank/score, mapped rank/score, and provenance flags.
+
+**Risks:**
+- Recall gains need not translate into macro F0.5, since more candidates bring more
+  false-positive opportunities. The next step (EXP-R4) is a model-level check at
+  ablation scale: ret-v1 control vs ret-v2 candidates, same model.
+- The reverse cap depends on S1-population density, which is similar at test (1.73M
+  test S1 vs 2.2M train S1).
+- The token map covers vocabulary seen in FIT. Unseen tokens stay unmapped. France has
+  no Indic text.
