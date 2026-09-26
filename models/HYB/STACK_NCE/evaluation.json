@@ -1,0 +1,111 @@
+{
+  "metrics": {
+    "stage1_lgb": {
+      "threshold": 0.72,
+      "macro_f0_5": 0.975353057479399,
+      "macro_precision": 0.9881821507936508,
+      "macro_recall": 0.9463361507936507,
+      "pair_precision": 0.993342453260374,
+      "pair_recall": 0.9457050243111832,
+      "singleton_accuracy": 0.9633659775117882,
+      "cross_fitted": 0.975336130723333,
+      "by_country": {
+        "India": 0.96915886528777,
+        "US": 0.9794550624148131
+      }
+    },
+    "stage1_xgb": {
+      "threshold": 0.7,
+      "macro_f0_5": 0.9751650014866072,
+      "macro_precision": 0.987675984126984,
+      "macro_recall": 0.9470029126984129,
+      "pair_precision": 0.9927463655953139,
+      "pair_recall": 0.9466890483908312,
+      "singleton_accuracy": 0.9593761334784185,
+      "cross_fitted": 0.9751037006202188,
+      "by_country": {
+        "India": 0.9691133096359507,
+        "US": 0.9791726378451538
+      }
+    },
+    "stage1_mean": {
+      "threshold": 0.7,
+      "macro_f0_5": 0.9753694852827848,
+      "macro_precision": 0.9879244126984128,
+      "macro_recall": 0.9470694603174604,
+      "pair_precision": 0.9930111966580041,
+      "pair_recall": 0.9466369529983792,
+      "singleton_accuracy": 0.9615524120420748,
+      "cross_fitted": 0.9750705438117345,
+      "by_country": {
+        "India": 0.9691884518785653,
+        "US": 0.9794627760212171
+      }
+    },
+    "stage2": {
+      "threshold": 0.74,
+      "macro_f0_5": 0.986345982961813,
+      "macro_precision": 0.9949535952380951,
+      "macro_recall": 0.965587746031746,
+      "pair_precision": 0.9984478098537106,
+      "pair_recall": 0.9643551748089836,
+      "singleton_accuracy": 0.99056945955749,
+      "cross_fitted": 0.9863229716371223,
+      "by_country": {
+        "India": 0.9827817857224366,
+        "US": 0.9887063157081021
+      }
+    }
+  },
+  "comparisons": {
+    "stage2 - stage1_lgb": {
+      "delta": 0.01099292548241402,
+      "ci95": [
+        0.010394040069914238,
+        0.011595093210575428
+      ],
+      "india": 0.013622920434666784,
+      "us": 0.009251253293289186,
+      "singleton": 0.02720348204570185
+    },
+    "stage1_xgb - stage1_lgb": {
+      "delta": -0.00018805599279171246,
+      "ci95": [
+        -0.0004964575516598772,
+        0.0001243547402586508
+      ],
+      "india": -4.555565181920123e-05,
+      "us": -0.0002824245696591467,
+      "singleton": -0.003989844033369605
+    },
+    "stage1_mean - stage1_lgb": {
+      "delta": 1.6427803385657303e-05,
+      "ci95": [
+        -0.00019334075890439504,
+        0.00022457099845333398
+      ],
+      "india": 2.958659079542651e-05,
+      "us": 7.713606404187803e-06,
+      "singleton": -0.0018135654697134566
+    },
+    "stage2 - stage1_mean": {
+      "delta": 0.010976497679028365,
+      "ci95": [
+        0.010375964706531633,
+        0.011582904025325805
+      ],
+      "india": 0.013593333843871356,
+      "us": 0.009243539686884999,
+      "singleton": 0.029017047515415305
+    }
+  },
+  "disagreement": {
+    "STAGE1_CORRECT_STAGE2_WRONG": 238,
+    "STAGE2_CORRECT_STAGE1_WRONG": 4296,
+    "BOTH_WRONG": 3350,
+    "LGB_CORRECT_XGB_WRONG": 517,
+    "XGB_CORRECT_LGB_WRONG": 587,
+    "stage2_fixes_false_positives": 917,
+    "stage2_fixes_false_negatives": 3379
+  }
+}

@@ -2297,3 +2297,78 @@ be of the order of +0.002–0.003, not +0.005. It must be measured, not assumed.
 
 **Decision:** REJECT. There is no credible overall gain, and the singleton loss offsets
 the small missing-address gain.
+
+### DEC-037 — Phase-2 Step 5: Hard-Pair Cross-Encoder (bge-reranker-v2-m3) — Large Gain, KEEP Pending LOCO
+
+**Role:** Pipeline
+**Status:** KEEP at the 250k ablation scale. The LOCO robustness gate and full-scale
+integration are pending.
+
+**Model:**
+- BAAI/bge-reranker-v2-m3 @953dc6f6. Licence: Apache-2.0 (model-card front matter).
+- 567,755,777 parameters (XLM-R large backbone), no custom code.
+- Rejected alternatives:
+  - jina-reranker-v2-base-multilingual: CC-BY-NC-4.0.
+  - gte-multilingual-reranker-base: Apache-2.0, but depends on external remote code.
+  - mmarco-mMiniLMv2: Apache-2.0, custom code, weaker.
+- Fine-tuned as a binary matcher (1 epoch, lr 2e-5, batch 32, max length 128, bf16) on
+  FIT hard pairs only.
+- Input: "[S1 NAME] … [S1 ADDRESS] …" / "[TARGET NAME] … [TARGET ADDRESS] …", raw text,
+  no external data.
+
+**Hard set (label-free selection):** out-of-fold Stage-1 mean p in [0.01, 0.99], OR a
+target competitor margin < 0.1, OR a cross-script name / target address ≤ 2 tokens
+(with p ≥ 0.005).
+- Sample: 566,603 pairs (183,084 positive) of 9.98M.
+- LEGACY_DEV_V1: 111,477 pairs of 1.99M.
+- Outside the set the CE score is NaN.
+
+**OOF:**
+- The 3 S1 folds of the stack. Fold model f was trained on ≈375–380k pairs of the
+  other folds (≈25 min per fold on one A100) and scored fold f.
+- LEGACY scores are the mean of the 3 fold models.
+- The 3 new Stage-2 features are ce_score, ce_vs_lgb (CE − OOF p_lgb) and ce_vs_stage2
+  (CE − out-of-sample stack-n Stage-2 score).
+- Everything else is identical to stack-n; one Stage-2 model on the 250k sample.
+
+**Leakage check (text memorisation):**
+- The CE reads raw text, so it could memorise training targets.
+- On LEGACY hard pairs whose target never appeared in CE training (73,327 pairs), CE
+  AUC is 0.9938 vs Stage-1 0.9780.
+- On targets it did see (38,150), the advantage is smaller (0.834 vs 0.809).
+- The 4,274 targets it saw as positives appear on LEGACY only as negatives and are
+  scored low (mean CE 0.037).
+- The gain is therefore not memorisation. At test every target is unseen, so this
+  estimate is not inflated by it.
+- OOF quality on 380k sample hard pairs: AUC 0.9878 vs Stage-1 mean 0.9742; log-loss
+  0.127 vs 0.171; correlation 0.89.
+
+**Result (LEGACY_DEV_V1, paired S1 bootstrap vs stack-n 0.97687):**
+- **STACK-NCE 0.98635** @ t = 0.74 (cross-fitted 0.98632): **Δ +0.00948** [+0.00892,
+  +0.01006].
+- Pair precision 0.9984, pair recall 0.9644; macro precision 0.9950, macro recall
+  0.9656; singletons 0.9906.
+- India 0.98278 (+0.0115); US 0.98871 (+0.0082); singletons +0.0134.
+- **Retrieved-but-missed true pairs** (stack-n: 5,488): 2,293 recovered, 134 lost.
+- **False positives:** 1,143 → 259 (933 removed, 49 added).
+- **Segments (S1 level):**
+  - S1s with a retrieved true pair below the stack-n threshold (4,987 S1s): +0.0581
+    [+0.0542, +0.0623].
+  - Missing-address true matches (6,351): +0.0082 [+0.0071, +0.0095].
+  - Indic↔Latin true matches (5,901): +0.0104 [+0.0089, +0.0118].
+  - The "ambiguous target" segment definition caught only 4 S1s and is not reported.
+
+**Decision:**
+- KEEP the cross-encoder as a Stage-2 feature source, pending the Step 7 LOCO gate.
+- **Full-scale plan:** CE OOF over the full FIT_POOL hard set (≈3.6M pairs), about
+  4–5 h on 2 GPUs for 3 folds of fine-tuning plus scoring. Test inference only on test
+  hard pairs.
+
+**Risks:**
+- Single seed, single epoch; no hyperparameter search.
+- CE scores for LEGACY come from a fold-model average while training rows use
+  single-fold OOF scores (standard stacking).
+- The hard-set rule depends on Stage-1 scores, so at test it must use the test Stage-1
+  scores.
+- Compute cost at test: about 0.5–0.6M hard pairs per 250k S1 → ≈3.5–4M test hard
+  pairs, ≈45 min of inference on 2 GPUs.
