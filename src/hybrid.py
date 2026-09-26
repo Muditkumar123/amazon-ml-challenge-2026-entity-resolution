@@ -66,13 +66,16 @@ def base_features(config: PipelineConfig) -> list[str]:
 
 
 NEURAL_SIDES = {"bge_name": "emb_name_cos", "bge_addr": "emb_addr_cos", "bge_comb": "emb_comb_cos"}
+ADDRQ_FEATURES = ["rev_rank_name_char3", "rev_score_name_char3", "rev_rank_name_word", "rev_score_name_word",
+                  "addr_poor", "name_strength_addr_poor", "emb_name_addr_poor", "rev_name_rank_addr_poor"]
 
 
 def feature_set(config: PipelineConfig, groups: list[str]) -> list[str]:
     features = []
     for group in groups:
         features += {"base": base_features(config), "retrieval": RETRIEVAL_FEATURES,
-                     "competition": COMPETITION_FEATURES, "neural": list(NEURAL_SIDES.values())}[group]
+                     "competition": COMPETITION_FEATURES, "neural": list(NEURAL_SIDES.values()),
+                     "addrq": ADDRQ_FEATURES}[group]
     return features
 
 
@@ -82,10 +85,12 @@ def sides_for(groups: list[str]) -> list[str]:
         sides.append("competition")
     if "neural" in groups:
         sides += list(NEURAL_SIDES)
+    if "addrq" in groups:
+        sides.append("addrq")
     return sides
 
 
-SIDE_FEATURES = set(COMPETITION_FEATURES) | set(NEURAL_SIDES.values())
+SIDE_FEATURES = set(COMPETITION_FEATURES) | set(NEURAL_SIDES.values()) | set(ADDRQ_FEATURES)
 
 
 def side_dir(config: PipelineConfig, name: str) -> Path:
@@ -332,12 +337,12 @@ def main() -> int:
     sub.add_parser("competition")
     t = sub.add_parser("train")
     t.add_argument("--exp", required=True)
-    t.add_argument("--features", nargs="+", required=True, choices=["base", "retrieval", "competition", "neural"])
+    t.add_argument("--features", nargs="+", required=True, choices=["base", "retrieval", "competition", "neural", "addrq"])
     t.add_argument("--train-s1", type=int, default=ABLATION_S1)
     t.add_argument("--hard-neg-weight", type=float, default=1.0)
     lo = sub.add_parser("loco")
     lo.add_argument("--exp", required=True)
-    lo.add_argument("--features", nargs="+", required=True, choices=["base", "retrieval", "competition", "neural"])
+    lo.add_argument("--features", nargs="+", required=True, choices=["base", "retrieval", "competition", "neural", "addrq"])
     lo.add_argument("--source", required=True, choices=["US", "India"])
     c = sub.add_parser("compare")
     c.add_argument("--control", required=True)

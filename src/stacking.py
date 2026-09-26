@@ -55,6 +55,11 @@ VARIANTS = {
 # all FIT OOF-derived rows. use_xgb is set from the Step-1 ablation (DEC-035).
 VARIANTS["full"] = {"groups": ["base", "retrieval", "competition", "neural"], "dir": "STACK_FULL", "ref": None,
                     "suffix": "_full", "sample": None, "external": "fold_avg", "use_xgb": True}
+# Cross-encoder ablation (Phase-2 Step 5): neural stack + CE side features; Stage-1 OOF scores and Stage-2
+# collective features reused from variant "n"; one Stage-2 model on the 250k sample (as stack-n's LEGACY scores).
+VARIANTS["nce"] = {"groups": ["base", "retrieval", "competition", "neural"], "dir": "STACK_NCE", "ref": "N1",
+                   "suffix": "_nce", "stage1_suffix": "_n", "stage2feat_suffix": "_n", "stage2_single": True,
+                   "extra_sides": ["ce"], "extra_features": ["ce_score", "ce_vs_lgb", "ce_vs_stage2"]}
 XGB_COLUMNS = {"p_xgb", "p_diff", "p_mean", "p_min", "p_max", "t_best_xgb", "t_second_xgb", "t_margin_xgb",
                "t_best_mean", "t_second_mean", "t_margin_mean"}
 
@@ -289,9 +294,11 @@ def stage2_train() -> dict:
 
     config = _config()
     manifest, sample = _sample(config)
-    features = [*feature_set(config, VARIANT["groups"]), *stage2_columns()]
-    stored = [f for f in features if f not in SIDE_FEATURES and f not in STAGE2_EXTRA]
-    s2_sides = [*sides_for(VARIANT["groups"]), _side("stage2feat")]
+    extra = VARIANT.get("extra_features", [])
+    features = [*feature_set(config, VARIANT["groups"]), *stage2_columns(), *extra]
+    stored = [f for f in features if f not in SIDE_FEATURES and f not in STAGE2_EXTRA and f not in extra]
+    s2feat = "stage2feat" + VARIANT.get("stage2feat_suffix", VARIANT["suffix"])
+    s2_sides = [*sides_for(VARIANT["groups"]), s2feat, *VARIANT.get("extra_sides", [])]
     rows = load(config, sample, ["source1_entity_id", "label", *stored], s2_sides)
     x = rows[features].to_numpy(np.float32)
     y = rows["label"].to_numpy(np.int8)
@@ -306,7 +313,7 @@ def stage2_train() -> dict:
     full.save_model(str(STACK / "stage2_full.txt"), num_iteration=full.best_iteration)
     info["full"] = {"best_iteration": int(full.best_iteration), "rounds_run": int(record.get("last_iteration", 0)),
                     "rows": int(len(y)), "seconds": round(time.perf_counter() - t0, 1)}
-    single = VARIANT.get("external") == "fold_avg"  # full scale: no Stage-2 folds (assignment rejected, DEC-032)
+    single = VARIANT.get("external") == "fold_avg" or VARIANT.get("stage2_single", False)  # no Stage-2 folds (DEC-032)
     for f in ([] if single else range(FOLDS)):
         train = fold != f
         es = es_all[train]
