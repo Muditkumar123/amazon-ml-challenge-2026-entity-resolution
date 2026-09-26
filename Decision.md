@@ -91,6 +91,8 @@ now under git (baseline commit `d4f87ca` = migrated EXP-003 state).
 | HYB-R4a | 2026-09-26 | Pipeline | Model-level retrieval check: ret-v2 candidates, 52 feat-v1 features only | ablation scale: 250k nested FIT S1, LEGACY_DEV_V1 (threshold tuned there), EXP-005F LightGBM params, 10k cap, 32 threads; ret-v2 cache bef744a47c83 (88.0M pairs) | **0.98362** (39.9 cands/S1) | pair 0.9858 / macro 0.9792 | pair 0.9222 / macro 0.9243 | 0.96173 @ t=0.70; singleton 0.9343; India 0.9466 / US 0.9717 | train 1,149 s; 11.3 GB | Δ vs ret-v1 control (EXP-007A/baseline 0.95812) **+0.00360** [95% CI +0.00293, +0.00427]; India +0.0079 / US +0.0008; singleton −0.0058 |
 | HYB-R4b | 2026-09-26 | Pipeline | ret-v2 candidates + 15 retrieval features (reverse rank/score/margin/top-1/top-3, fallback and mapped rank/score, provenance) | ablation scale: 250k nested FIT S1, LEGACY_DEV_V1 (threshold tuned there), EXP-005F LightGBM params, 10k cap, 32 threads; ret-v2 cache bef744a47c83 (88.0M pairs) | 0.98362 | pair **0.9925** / macro 0.9862 | pair **0.9367** / macro 0.9378 | **0.97123** @ t=0.75 (cross-fitted 0.97076); singleton 0.9641; India 0.9613 / US 0.9778 | train 945 s; 13.8 GB | Δ vs ret-v1 control **+0.01310** [+0.01224, +0.01396]; India +0.0226 / US +0.0068; singleton +0.0239. Δ vs R4a +0.00950 [+0.00873, +0.01029]. ret-v2 KEEP |
 | HYB-C1B | 2026-09-26 | Pipeline | EXP-C1: R4b + 14 target-competition features (per target over ALL train S1 candidates: count, best/second similarity, margin, rank, gap, name/address best/margin/rank, high-similarity competitors, ambiguity; label-free) | ablation scale: 250k nested FIT S1, LEGACY_DEV_V1 (threshold tuned there), EXP-005F LightGBM params, 10k cap, 32 threads; ret-v2 cache bef744a47c83 (88.0M pairs); competition features transductive over all 2.2M train S1 | 0.98362 | pair 0.9921 / macro 0.9865 | pair 0.9437 / macro 0.9440 | **0.97332** @ t=0.70 (cross-fitted 0.97323); singleton 0.9587; India 0.9651 / US 0.9788 | train 843 s; 15.9 GB | Δ vs R4b **+0.00209** [+0.00161, +0.00259]; India +0.0037 / US +0.0010; singleton −0.0054 (lower threshold). Top gain feature: tgt_sim_rank. KEEP |
+| HYB-D1w2 | 2026-09-26 | Pipeline | EXP-D1: hard negatives (label-0 pairs where the S1 is the target's most similar or reverse top-1, name token-set ≥ 90, or address cosine ≥ 0.9; label-free definition) weighted ×2 in training | ablation scale (250k FIT, LEGACY_DEV_V1), feat-v2 (81), ret-v2; identical to C1B except training weights | 0.98362 | pair 0.9924 / — | pair 0.9433 / — | 0.97357 @ t=0.61; singleton 0.9605; India 0.9654 / US 0.9790 | train ≈15 min | Δ vs C1B +0.00025 [95% CI −0.00007, +0.00057] (n.s.). FP rate on predicted ambiguous-target pairs 6.44% vs 6.55%. REJECT |
+| HYB-D1w4 | 2026-09-26 | Pipeline | EXP-D1 with hard negatives weighted ×4 | ablation scale (250k FIT, LEGACY_DEV_V1), feat-v2 (81), ret-v2; identical to C1B except training weights | 0.98362 | pair 0.9922 / — | pair 0.9434 / — | 0.97347 @ t=0.50; singleton 0.9608; India 0.9654 / US 0.9788 | train ≈15 min | Δ vs C1B +0.00015 [−0.00020, +0.00051] (n.s.). FP rate on ambiguous-target pairs 7.47%. REJECT |
 
 ## Decision History
 
@@ -2001,3 +2003,51 @@ pending.
 
 **Next validation step:** EXP-D1 (hard-negative density), then Stage-1 LightGBM +
 XGBoost and 3-fold OOF.
+
+### DEC-031 — EXP-D1 Hard-Negative Density: REJECT; Stacking Protocol (Phases 4–7)
+
+**Role:** Pipeline
+**Status:** D1 rejected. The stacking protocol is accepted and running.
+
+**D1 evidence:**
+- Up-weighting label-free-defined hard negatives ×2 / ×4 (1.06M of 1.9M LEGACY pairs
+  have an ambiguous target) changes macro F0.5 by +0.00025 [−0.00007, +0.00057] and
+  +0.00015 [−0.00020, +0.00051].
+- The tuned threshold moves 0.70 → 0.61 → 0.50, so the weights mostly recalibrate
+  scores.
+- The false-positive rate among predicted ambiguous-target pairs is 6.55% (C1B), 6.44%
+  (×2) and 7.47% (×4).
+- Training negatives are already the real hard candidate neighbourhoods (no random
+  negatives). Density matching adds no measurable precision, so it is **rejected**,
+  not kept "because others use it".
+- The public-leaderboard gap is more plausibly explained by country shift (France)
+  than by distractor density: test S1 density (1.73M) is lower than train (2.2M).
+
+**Stacking protocol (Phases 4–7, ablation scale; `src/stacking.py`):**
+- **Stage-1:**
+  - LightGBM (the C1B configuration, feat-v2) and GPU XGBoost (EXP-006B parameters,
+    10,000 cap, early stopping 50).
+  - Same 250k S1 sample, candidates and features. CatBoost and the MLP are not
+    included, as instructed.
+- **OOF:**
+  - The 250k sample is split into 3 S1-entity folds (hash seed 2125). Fold models
+    trained on the other two folds give every sample S1 an out-of-fold score.
+  - Every other S1 is scored by the full-sample model, which never trained on it:
+    FIT remainder, LEGACY_DEV_V1, and AUDIT/FINAL_GATE S1s as unlabelled
+    competitors only (never evaluated).
+  - So every one of the 88M pairs has an out-of-sample Stage-1 score. Target-level
+    features and global assignment need this, because a core S1's targets are shared
+    with S1s across the whole population (70M pairs share a core target).
+- **Stage-2 features:**
+  - p_lgb, p_xgb, and their difference, mean, min and max.
+  - Per target: best, second and margin (LightGBM / XGBoost / mean), rank, gap, and
+    the count ≥ 0.5.
+  - Per S1: best, second, margin, gap, rank, counts ≥ 0.5/0.8/0.95, sibling maximum,
+    mean sibling confidence, and confident-source diversity (S2 and S3).
+- **Stage-2 LightGBM:**
+  - Features: feat-v2 plus Stage-2 features, trained only on the OOF-derived rows of
+    the sample.
+  - It is cross-fitted the same way (3 fold models plus a full-sample model), so every
+    pair has an out-of-sample Stage-2 score for Phase 8.
+- **Evaluation:** Stage-1 LightGBM (C1B), Stage-1 XGBoost, the Stage-1 mean and Stage-2
+  on LEGACY_DEV_V1, with a paired bootstrap and pair-level disagreement.

@@ -162,7 +162,17 @@ def build_competition(config: PipelineConfig) -> dict:
 
 # ---- training / evaluation ------------------------------------------------------------------
 
-def train_eval(exp: str, groups: list[str], train_s1: int = ABLATION_S1) -> dict:
+def hard_negative_mask(frame: pd.DataFrame) -> np.ndarray:
+    """EXP-D1 hard negatives (label-free definition applied to label-0 rows): this S1 is the
+    target's most similar candidate or its reverse top-1, or name token-set >= 90, or
+    address cosine >= 0.9."""
+
+    hard = ((frame["tgt_sim_rank"].to_numpy() == 1) | (frame["rev_top1"].to_numpy() == 1)
+            | (frame["name_token_set"].to_numpy() >= 90) | (np.nan_to_num(frame["cos_addr_word"].to_numpy()) >= 0.9))
+    return hard & (frame["label"].to_numpy() == 0)
+
+
+def train_eval(exp: str, groups: list[str], train_s1: int = ABLATION_S1, hard_neg_weight: float = 1.0) -> dict:
     config = _config()
     out_dir = ROOT / OUT / exp
     if (out_dir / "report.json").exists():
@@ -177,12 +187,18 @@ def train_eval(exp: str, groups: list[str], train_s1: int = ABLATION_S1) -> dict
     es = _entity_hash_fraction(rows["source1_entity_id"], config.split.seed) < config.model.early_stopping_fraction
     x = rows[features].to_numpy(np.float32)
     y = rows["label"].to_numpy(np.int8)
+    weight, hard_count = None, 0
+    if hard_neg_weight != 1.0:
+        hard = hard_negative_mask(rows)
+        hard_count = int(hard.sum())
+        weight = np.where(hard, np.float32(hard_neg_weight), np.float32(1.0))[~es]
     del rows
     gc.collect()
     record: dict = {}
     t0 = time.perf_counter()
-    booster = train_model(x[~es], y[~es], x[es], y[es], config.model, feature_names=features, record=record)
+    booster = train_model(x[~es], y[~es], x[es], y[es], config.model, feature_names=features, record=record, weight=weight)
     training = {"train_s1": len(fit_ids), "rows": int(len(y)), "positive_pairs": int(y.sum()),
+                "hard_neg_weight": hard_neg_weight, "hard_negatives": hard_count,
                 "best_iteration": int(booster.best_iteration), "rounds_run": int(record.get("last_iteration", 0)),
                 "train_seconds": round(time.perf_counter() - t0, 1)}
     del x, y
@@ -252,6 +268,7 @@ def main() -> int:
     t.add_argument("--exp", required=True)
     t.add_argument("--features", nargs="+", required=True, choices=["base", "retrieval", "competition"])
     t.add_argument("--train-s1", type=int, default=ABLATION_S1)
+    t.add_argument("--hard-neg-weight", type=float, default=1.0)
     c = sub.add_parser("compare")
     c.add_argument("--control", required=True)
     c.add_argument("--treatment", required=True)
@@ -259,7 +276,7 @@ def main() -> int:
     if args.command == "competition":
         build_competition(_config())
     elif args.command == "train":
-        train_eval(args.exp, args.features, args.train_s1)
+        train_eval(args.exp, args.features, args.train_s1, args.hard_neg_weight)
     else:
         compare(args.control, args.treatment)
     return 0

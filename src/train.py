@@ -26,6 +26,7 @@ def train_model(
     config: ModelConfig,
     feature_names: list[str] | None = None,
     record: dict | None = None,
+    weight: np.ndarray | None = None,
 ) -> lgb.Booster:
     """Gradient-boosted pair classifier with early stopping on an entity-disjoint split.
 
@@ -35,7 +36,7 @@ def train_model(
 
     if config.family != "lightgbm":
         raise ValueError(f"unsupported model family {config.family}")
-    train_set = lgb.Dataset(train_x, label=train_y, feature_name=feature_names or "auto", free_raw_data=True)
+    train_set = lgb.Dataset(train_x, label=train_y, weight=weight, feature_name=feature_names or "auto", free_raw_data=True)
     valid_set = lgb.Dataset(valid_x, label=valid_y, reference=train_set, free_raw_data=True)
     params = dict(config.params)
     params.setdefault("metric", ["binary_logloss", "auc"])
