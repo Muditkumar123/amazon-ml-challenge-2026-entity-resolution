@@ -10,6 +10,7 @@ ownership  Post-decoding target-ownership check over the FULL train S1 populatio
 
     HYB_CACHE=v3 python -m src.compare_v3 baselines --cal raw --decoder expected_f
     HYB_CACHE=v3 python -m src.compare_v3 ownership --cal raw --decoder expected_f
+    python -m src.compare_v3 loco      (V3 LOCO vs the HYB-FULL-1 architecture's 250k LOCO, paired)
 """
 
 from __future__ import annotations
@@ -162,13 +163,52 @@ def ownership(cal: str, decoder: str, reps: int = 10_000) -> dict:
     return report
 
 
+LOCO_RUNS = {"hyb_neural_v2 (HYB-FULL-1 arch)": ("HYB", "neural_v2"), "v3_classical": ("HYB3", "v3_classical"),
+             "v3_ce": ("HYB3", "v3_ce")}
+
+
+def loco(reps: int = 10_000) -> dict:
+    """Unseen-country transfer on the target country's LEGACY S1s: threshold carried over from the
+    source country, and the threshold-free expected-F0.5 decoder; paired S1 bootstraps."""
+
+    config = _config()
+    manifest, _ = _manifest_v2(config)
+    universe_all = _universe(config, role_ids(manifest, ROLE_LEGACY_DEV))
+    report = {}
+    for source, target in (("US", "India"), ("India", "US")):
+        universe = universe_all[universe_all["country"] == target].reset_index(drop=True)
+        index = pd.Index(universe["source1_entity_id"])
+        f, row = {}, {}
+        for name, (root, exp) in LOCO_RUNS.items():
+            d = ROOT / "models" / root / "LOCO" / f"{exp}__{source}"
+            pred = pd.read_parquet(d / "target_predictions.parquet")
+            pred = pred[pred["source1_entity_id"].isin(index)].reset_index(drop=True)
+            t = json.loads((d / "report.json").read_text())["source_tuned"]["threshold"]
+            keep_e, _ = expected_f_decode(index.get_indexer(pred["source1_entity_id"]), pred["score"].to_numpy(), len(universe))
+            for dec, keep in (("source_threshold", pred["score"].to_numpy() >= t), ("expected_f", keep_e)):
+                f[(name, dec)] = _per_s1_f(universe, pred, keep)
+                row[f"{name}/{dec}"] = float(f[(name, dec)].mean())
+        comps = {}
+        for dec in ("source_threshold", "expected_f"):
+            for base in ("hyb_neural_v2 (HYB-FULL-1 arch)", "v3_classical"):
+                d = f[("v3_ce", dec)] - f[(base, dec)]
+                comps[f"v3_ce - {base} [{dec}]"] = {"delta": float(d.mean()), "ci95": paired_bootstrap(d, reps, SEED + 2)["ci95"]}
+        report[f"{source}->{target}"] = {"s1": int(len(universe)), "f0_5": row, "comparisons": comps}
+        print(json.dumps({f"{source}->{target}": report[f"{source}->{target}"]}, indent=1), flush=True)
+    (OUT / "loco_comparison.json").write_text(json.dumps(report, indent=2))
+    return report
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["baselines", "ownership"])
+    parser.add_argument("command", choices=["baselines", "ownership", "loco"])
     parser.add_argument("--cal", default="raw", choices=["raw", "isotonic", "platt"])
     parser.add_argument("--decoder", default="expected_f", choices=["threshold", "expected_f"])
     args = parser.parse_args()
-    (baselines if args.command == "baselines" else ownership)(args.cal, args.decoder)
+    if args.command == "loco":
+        loco()
+    else:
+        (baselines if args.command == "baselines" else ownership)(args.cal, args.decoder)
     return 0
 
 
