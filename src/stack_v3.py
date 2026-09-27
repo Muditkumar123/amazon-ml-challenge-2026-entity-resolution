@@ -199,7 +199,9 @@ def stage1_predict(groups: list[str], tag: str = "stage1") -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=["stage1-train", "stage1-predict", "stage2-features", "ce-hardset", "ce-train",
-                                            "ce-side", "stage2-train", "calibrate", "evaluate"])
+                                            "ce-side", "stage2-train", "calibrate", "evaluate",
+                                            "ce-loco-hardset", "ce-loco-train", "ce-loco-side"])
+    parser.add_argument("--source", default=None)
     parser.add_argument("--groups", nargs="+", default=["base", "retrieval", "competition", "neural"])
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--fold", type=int, default=0)
@@ -224,6 +226,12 @@ def main() -> int:
         ce_side(args.tag)
     elif args.command == "stage2-train":
         stage2_train(args.groups, args.threads, args.tag, not args.no_ce, args.name)
+    elif args.command == "ce-loco-hardset":
+        print(json.dumps(ce_loco_hardset(args.tag)))
+    elif args.command == "ce-loco-train":
+        print(json.dumps(ce_loco_train(args.source, args.fold, args.device)))
+    elif args.command == "ce-loco-side":
+        print(json.dumps(ce_loco_side(args.source)))
     elif args.command == "calibrate":
         print(json.dumps(calibrate(args.name)))
     else:
@@ -586,3 +594,88 @@ def evaluate(name: str = "stage2", reps: int = 10_000) -> dict:
     (OUT / f"{name}_evaluation.json").write_text(json.dumps(report, indent=2))
     print(json.dumps({"brier": brier, "decoders": {k: round(v["macro_f0_5"], 5) for k, v in results.items()}}, indent=1), flush=True)
     return report
+
+
+# ---- Phase 10 LOCO support: source-country-only cross-encoders on the 250k sample -------------
+
+LOCO_DIR = OUT / "CE" / "LOCO"
+
+
+def ce_loco_hardset(tag: str = "stage1", sample: int = 250_000) -> dict:
+    """Hard pairs of the 250k nested sample + LEGACY (same label-free rule, V3 Stage-1 scores)."""
+
+    data = pd.read_parquet(CE_DIR / "hardset_fit.parquet")
+    config = _config()
+    manifest, _ = _manifest_v2(config)
+    ids = fit_sample_ids(manifest, sample)
+    country = dict(zip(manifest["source1_entity_id"], manifest["country"]))
+    h = data[data["source1_entity_id"].isin(ids)].reset_index(drop=True)
+    h["country"] = h["source1_entity_id"].map(country)
+    LOCO_DIR.mkdir(parents=True, exist_ok=True)
+    h.to_parquet(LOCO_DIR / "hardset_sample.parquet", index=False)
+    return {"pairs": int(len(h)), "by_country": h["country"].value_counts().to_dict()}
+
+
+def ce_loco_train(source: str, fold: int, device: str, batch: int = 32, lr: float = 2e-5) -> dict:
+    import math
+
+    import torch
+    from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+    from .cross_encoder import MODEL_ID, REVISION, _batches
+
+    torch.manual_seed(3026 + fold)
+    data = pd.read_parquet(LOCO_DIR / "hardset_sample.parquet")
+    data = data[data["country"] == source].reset_index(drop=True)
+    train, held = data[data["fold"] != fold].reset_index(drop=True), data[data["fold"] == fold].reset_index(drop=True)
+    legacy = pd.read_parquet(CE_DIR / "hardset_legacy.parquet")
+    tok = AutoTokenizer.from_pretrained(MODEL_ID, revision=REVISION)
+    model = AutoModelForSequenceClassification.from_pretrained(MODEL_ID, revision=REVISION, num_labels=1).to(device)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01)
+    steps = math.ceil(len(train) / batch)
+    warm = int(0.05 * steps)
+    scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lambda s: min(1.0, (s + 1) / max(warm, 1)) * max(0.0, (steps - s) / max(steps - warm, 1)))
+    loss_fn = torch.nn.BCEWithLogitsLoss()
+    model.train()
+    for enc, rows in _batches(train, tok, batch, shuffle=True, seed=3026 + fold):
+        enc = {k: v.to(device) for k, v in enc.items()}
+        with torch.autocast("cuda", dtype=torch.bfloat16):
+            logits = model(**enc).logits.squeeze(-1)
+        loss = loss_fn(logits.float(), torch.tensor(rows["label"].to_numpy(np.float32), device=device))
+        loss.backward(); torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        optimizer.step(); scheduler.step(); optimizer.zero_grad(set_to_none=True)
+    model.eval()
+    out = LOCO_DIR / source
+    out.mkdir(parents=True, exist_ok=True)
+
+    def predict(frame):
+        res = []
+        with torch.no_grad():
+            for enc, _ in _batches(frame, tok, 512, shuffle=False):
+                enc = {k: v.to(device) for k, v in enc.items()}
+                with torch.autocast("cuda", dtype=torch.bfloat16):
+                    res.append(torch.sigmoid(model(**enc).logits.squeeze(-1).float()).cpu().numpy())
+        return np.concatenate(res) if res else np.zeros(0, np.float32)
+
+    held["ce"] = predict(held)
+    legacy["ce"] = predict(legacy)
+    held[["source1_entity_id", "target_id", "ce"]].to_parquet(out / f"oof_fold{fold}.parquet", index=False)
+    legacy[["source1_entity_id", "target_id", "ce"]].to_parquet(out / f"legacy_fold{fold}.parquet", index=False)
+    return {"source": source, "fold": fold, "train_pairs": int(len(train))}
+
+
+def ce_loco_side(source: str) -> dict:
+    config = _config()
+    d = LOCO_DIR / source
+    oof = pd.concat([pd.read_parquet(d / f"oof_fold{f}.parquet") for f in range(FOLDS)])
+    leg = [pd.read_parquet(d / f"legacy_fold{f}.parquet") for f in range(FOLDS)]
+    legacy = leg[0][["source1_entity_id", "target_id"]].copy()
+    legacy["ce"] = np.mean([x["ce"].to_numpy() for x in leg], axis=0)
+    scores = pd.concat([oof, legacy]).set_index(["source1_entity_id", "target_id"])["ce"]
+    out = side_dir(config, f"ce_loco_{source}")
+    out.mkdir(parents=True, exist_ok=True)
+    for part in _files(config):
+        keys = pq.read_table(part, columns=["source1_entity_id", "target_id"]).to_pandas()
+        pq.write_table(pa.table({"ce_score": scores.reindex(pd.MultiIndex.from_frame(keys)).to_numpy(np.float32)}),
+                       out / part.name, compression="zstd")
+    return {"source": source}
