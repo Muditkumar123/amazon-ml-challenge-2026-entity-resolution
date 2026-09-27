@@ -110,7 +110,8 @@ not evaluated on AUDIT_V2 (closed). EXP-005F remains the verified reference and 
 | HYB-FULL-1 | 2026-09-27 | Pipeline | Full FIT_POOL (1,765,458 S1) hybrid on ret-v2: Stage-1 LightGBM (feat-v2 + bge-m3, 3-fold S1 OOF; non-FIT S1s = mean of fold models) → Stage-2 LightGBM (LightGBM-only collective features; XGBoost dropped, DEC-038). No cross-encoder | LEGACY_DEV_V1; no AUDIT_V2 | 0.98362 (39.9 cands/S1) | pair 0.9951 / macro 0.9901 | pair 0.9549 / macro 0.9558 | **0.97978** @ t=0.71 (cross-fitted 0.97955); singleton 0.9844; India 0.97505 / US 0.98291. Stage-1 LGB alone 0.97781 @ t=0.75 | Stage-1 folds 5,618 / 5,936 / 7,902 s (best iter 5,147 / 5,554 / 7,008); Stage-2 4,034 s (best iter 2,775, 70.4M rows), peak 104 GB; OOF sides 2.6 GB | vs 250k stack-n +0.00291 [+0.00250, +0.00333] (India +0.0038 / US +0.0024); vs EXP-005F **+0.01825** [+0.01738, +0.01913] (India +0.0317 / US +0.0093). The stage1_xgb / stage1_mean rows in `evaluation.json` are empty placeholders (no XGBoost) |
 | SUB-HYB-FULL-1 | 2026-09-27 | Pipeline | Test submission with frozen HYB-FULL-1 (ret-v2 test cache; Stage-1 = mean of 3 fold models; stage2_full; t=0.71) in `output/HYB-FULL-1/` (EXP-003/005E/005F kept); user-approved under DEC-040 | Test 1,732,544 S1 (no labels); validator `--check-ids` **PASS** | test cache 69,401,555 pairs, 40.06 cands/S1, 0 S1 without candidates | — | — | not scored locally; 5,779,463 edges, 3.34 matches/S1, empty 6.05% (LEGACY at t=0.71: 3.32/S1, empty 5.94%, truth 3.40/S1); France 3.34/S1, empty 6.02%; vs EXP-005F: 5,450,677 common edges, 82,800 dropped, 328,786 added (Jaccard 0.930); targets claimed by >1 S1: 31,863 → 6 | ≈2.5 h wall (embeddings 30 min/field on 2 GPUs, cache 25 min, Stage-1 51 min) | matching_results.tsv sha256 289fd10bab39d42e… |
 | HYB-FULL-V3 | 2026-09-27 | Pipeline | Full FIT_POOL hybrid on ret-v3: Stage-1 LightGBM (90 feats, 3-fold OOF) + full-scale hard-pair cross-encoder (3 folds, 1M pairs each) + 3-fold Stage-2 LightGBM; raw scores, global threshold (calibration / expected-F n.s.) | LEGACY_DEV_V1; no AUDIT_V2 | 0.99132 (48.6 cands/S1) | pair 0.99857 / macro 0.99653 | pair 0.97311 / macro 0.97420 | **0.99014** @ t=0.67 (cross-fitted 0.9901); India 0.98949 / US 0.99057; vs HYB-FULL-1 +0.01036 [+0.00973, +0.01097]; LOCO V3+CE US→India 0.94011, India→US 0.93718 | Stage-1 2.0–2.7 h/fold; CE ≈1.4 h/fold; Stage-2 35 min | DEC-041 |
-| SUB-HYB-FULL-V3-OWN | 2026-09-27 | Pipeline | Test submission HYB-FULL-V3 (t=0.67) + winner-takes-all target ownership in `output/HYB-FULL-V3-OWN/` (independent decode kept in `output/HYB-FULL-V3/`) | Test 1,732,544 S1; validator `--check-ids` **PASS** | 88,700,966 test pairs (51.2/S1) | — | — | not scored locally; 5,856,684 edges, 3.38/S1, empty 5.75%; France 3.39/S1; WTA removed 12,034 claims (98.5% France); 0 multi-claimed targets | CE test scoring ≈48 min/model | sha256 2cf2e7b8ae3027da… — **recommended final** |
+| SUB-HYB-FULL-V3-OWN | 2026-09-27 | Pipeline | Test submission HYB-FULL-V3 (t=0.67) + winner-takes-all target ownership in `output/HYB-FULL-V3-OWN/` (independent decode kept in `output/HYB-FULL-V3/`) | Test 1,732,544 S1; validator `--check-ids` **PASS** | 88,700,966 test pairs (51.2/S1) | — | — | not scored locally; 5,856,684 edges, 3.38/S1, empty 5.75%; France 3.39/S1; WTA removed 12,034 claims (98.5% France); 0 multi-claimed targets | CE test scoring ≈48 min/model | sha256 2cf2e7b8ae3027da… — public LB **0.984** |
+| SUB-HYB-FULL-V3.1-ROBUST | 2026-09-27 | Pipeline | Frozen V3 scores + CE-disagreement gate (Stage-1 < 0.5 ⇒ Stage-2 ≥ 0.87) + drop-contested ownership, in `output/HYB-FULL-V3.1-ROBUST/` (V3-OWN untouched) | Test 1,732,544 S1; validator `--check-ids` **PASS** | same ret-v3 test cache | LEGACY macro 0.99668 | LEGACY macro 0.97293 | LEGACY 0.98991 (−0.00025 vs V3-OWN); LOCO US→India 0.94362 (+0.0034), India→US 0.94612 (+0.0089); test: 5,843,248 edges, France −0.70% / India −0.12% / US −0.17% edges vs V3-OWN | minutes (post-hoc) | sha256 88dd2eeb8bcd2749… — DEC-042 |
 | HYB-FULL-V3-F/B | 2026-09-27 | Pipeline | + semantic target competition (7: best/second/margin/rank of bge-m3 combined cosine per target, name best/margin, strong competitors) + retrieval agreement (4: channels agreeing, best/mean rank, reverse top-5) | 250k FIT, LEGACY_DEV_V1, ret-v3 cache; Stage-1 LightGBM; control HYB3-N1 (0.97837) | 0.99132 | — | — | 0.97810 @ t=0.72; India 0.9750 / US 0.9801 | ≈16 min | Δ vs N1 −0.00028 [−0.00063, +0.00007]. REJECT |
 | HYB-FULL-V3-F/C | 2026-09-27 | Pipeline | B + cross-field (7: S1 name↔target address and target name↔S1 address token-set / partial ratio, bge-m3 name·addr cosines, max) | 250k FIT, LEGACY_DEV_V1, ret-v3 cache; Stage-1 LightGBM; control HYB3-N1 (0.97837) | 0.99132 | — | — | 0.97829 @ t=0.69; India 0.9757 / US 0.9800 | ≈16 min | Δ vs N1 −0.00008 [−0.00044, +0.00027]; vs B +0.00020 [−0.00013, +0.00053]. REJECT |
 
@@ -2608,3 +2609,90 @@ sha256 (first 16 hex characters):
 | output/HYB-FULL-1/matching_results.tsv | 289fd10bab39d42e |
 
 Model binaries and CE weights (7.4 GB) are kept on the server and not in git.
+
+### DEC-042 — HYB-FULL-V3.1 Domain-Robust Rescue: CE-Disagreement Gate + Drop-Contested Ownership (Post-Hoc, Frozen V3)
+
+**Role:** Pipeline
+**Status:** accepted (reviewer endgame directive, 2026-09-27 ~17:00 IST)
+
+**Context:**
+- HYB-FULL-V3-OWN scores **0.984** on the public LB (LEGACY 0.99014).
+- The remaining problem is domain shift: France is 15% of test and unseen; LOCO ≈ 0.94.
+- Scope: post-hoc, localized rules on the frozen V3 scores. No retraining, no AUDIT_V2, no FINAL_GATE_V2,
+  no country-specific logic. Code: `src/robust_v31.py`; reports in `models/HYB-FULL-V3.1/`.
+
+**V3.1-A — name-only retrieval rescue (diagnostic only; not built):**
+- ret-v3 misses 1,499 of 172,760 LEGACY true pairs.
+- Missing-address segment: 7,585 true pairs, recall 0.91325, 658 misses.
+
+| bge-m3 name-only channel | New cands/S1 | Recovered | Missing-addr recall | Overall recall |
+|---|---|---|---|---|
+| S1 → address-poor targets @5 | 7.95 | 241 | 0.94502 | 0.99272 |
+| S1 → address-poor targets @20 | 36.58 | 390 | 0.96467 | 0.99358 |
+| address-poor target → S1 @8 (stored ret-v3 lists) | 0.63 | 148 | 0.93276 | 0.99218 |
+| union @20 | 36.74 | 407 | 0.96691 | 0.99368 |
+
+- No LEGACY S1 has an address-poor address, so an S1-side gate adds nothing.
+- France is not address-poorer than train: 3.0% of test France targets have no address, vs 3.0–3.6% in train.
+- Even if every recovered pair were accepted, the LEGACY ceiling is ≈ +0.0005.
+- Scoring the new pairs needs a full train + test cache rebuild and Stage-1 re-prediction (> 4 h).
+  **Deferred** under the 90-minute rule; `output/HYB-FULL-V3.1-R/` was not produced.
+
+**V3.1-B — CE segment analysis:**
+- Compared: CE system (V3 Stage-2) vs classical (V3 Stage-1 fold mean) on LEGACY; v3_ce vs v3_classical on LOCO.
+- CE helps almost everywhere on LEGACY and US→India.
+- On India→US the loss is concentrated where **CE accepts but classical rejects**: letting classical
+  decide there gives +0.01647, while the reverse segment favors CE (−0.01197).
+- So the asymmetric failure is CE **over-acceptance** under domain shift.
+- Address-poor / ambiguous alpha-blend gates are small and inconsistent (e.g. addr_poor α=0.5:
+  LEGACY −0.00015, LOCO +0.00142 / +0.00012) → not retained.
+
+**V3.1-C — quality-conditioned threshold (generic cross-modal stratum):**
+- Rule: where Stage-1 p < cut, Stage-2 must clear 0.67 + δ.
+- 12-point grid (cut ∈ {0.2, 0.3, 0.5}, δ ∈ {0.1, 0.2, 0.25, 0.3}); selected **cut 0.5, δ 0.2** as the best
+  LOCO mean with LEGACY loss ≤ 0.0003.
+
+| cut 0.5, δ 0.2 | Δ | 95% CI | Precision | Recall |
+|---|---|---|---|---|
+| LEGACY | −0.00023 | [−0.00036, −0.00010] | 0.99667 | 0.97295 |
+| US→India | +0.00346 | [+0.00242, +0.00446] | 0.96358 | 0.90763 |
+| India→US | +0.00894 | [+0.00815, +0.00975] | 0.95160 | 0.94422 |
+
+- ADDRESS_POOR / AMBIGUOUS threshold shifts: worst-case LOCO ≤ +0.0002 or negative → not retained.
+
+**V3.1-D — ownership** (all 2.2M labeled train S1s; FIT = OOF Stage-2, LEGACY = fold mean):
+- At t=0.67: 270 contested targets, 267 with a true owner among the claimants.
+- Owner accuracy: Stage-2 63.3%, Stage-1 41.2%, Stage-2 + reverse / similarity-rank / address bonus 52.4%.
+- Under F0.5 a wrong claim costs ≈ 2× a correct one, so WTA needs ≳70% accuracy.
+- Summed S1-F vs independent decode:
+
+| Rule | t = 0.67 | t = 0.5 | t = 0.3 |
+|---|---|---|---|
+| **drop all contested claims** | **+36.2** | **+653.9** | **+8,843** |
+| WTA (Stage-2) | +29.6 | +389.4 | +5,242 |
+| margin-gated WTA | at most drop-all | at most drop-all | at most drop-all |
+
+- **Adopted: drop contested targets.** On LEGACY it is −0.000007 vs WTA (n.s., 3 S1).
+
+**Combined V3.1-ROBUST** (gate cut 0.5 / δ 0.2, then drop-contested over the whole decoded population):
+
+| | V3-OWN (submitted, public 0.984) | V3.1-ROBUST | Δ |
+|---|---|---|---|
+| LEGACY F0.5 | 0.99016 | 0.98991 | −0.00025 [−0.00038, −0.00012]; 36 S1 better / 217 worse |
+| LEGACY macro precision / recall | 0.99656 / 0.97418 | 0.99668 / 0.97293 | |
+| LOCO US→India | 0.94024 | 0.94362 | +0.00338 |
+| LOCO India→US | 0.93718 | 0.94612 | +0.00894 |
+| LEGACY S1 with a missing-address true target | 0.96024 | 0.95953 | −0.00071 |
+
+- Address-poor diagnostic: only natural cases were evaluated; the synthetic address-removal stress test was not run (time).
+- **Promotion criteria:**
+  - LEGACY loss ≤ 0.0003 ✓; both LOCO directions improve, India→US materially ✓; precision up ✓.
+  - Address-poor F improves on LOCO but not on LEGACY (mixed); missing-address recall is unchanged (A deferred).
+
+**Test file** `output/HYB-FULL-V3.1-ROBUST/`: validator `--check-ids` **PASS**, sha256 88dd2eeb8bcd2749….
+- Gate removed 24,908 pairs; drop-contested removed 562.
+- 5,843,248 edges, 3.37 matches/S1, empty 5.77%.
+- vs V3-OWN: 13,448 edges removed, 12 added.
+  - France −0.70% of edges, India −0.12%, US −0.17%: the gate acts mostly on the unseen country, as LOCO predicted.
+- The writer now uses `robust_v31.decode`. Regenerating V3-OWN through it is bit-identical (sha256 2cf2e7b8…).
+- `output/HYB-FULL-V3-OWN/` is untouched.

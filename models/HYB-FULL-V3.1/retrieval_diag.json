@@ -1,0 +1,524 @@
+{
+  "legacy_s1": 50000,
+  "base": {
+    "all": {
+      "true_pairs": 172760,
+      "recall": 0.9913232229682797,
+      "misses": 1499
+    },
+    "target_addr_missing": {
+      "true_pairs": 7585,
+      "recall": 0.9132498352010547,
+      "misses": 658
+    },
+    "target_addr_short_1_2": {
+      "true_pairs": 10,
+      "recall": 1.0,
+      "misses": 0
+    },
+    "s1_addr_poor": {
+      "true_pairs": 0,
+      "recall": NaN,
+      "misses": 0
+    },
+    "truth_1": {
+      "true_pairs": 2761,
+      "recall": 0.9920318725099602,
+      "misses": 22
+    },
+    "India": {
+      "true_pairs": 68736,
+      "recall": 0.9867754888268156,
+      "misses": 909
+    },
+    "US": {
+      "true_pairs": 104024,
+      "recall": 0.9943282319464739,
+      "misses": 590
+    }
+  },
+  "variants": {
+    "fwd_poor_targets@5": {
+      "new_candidates": 397675,
+      "new_candidates_per_s1": 7.9535,
+      "new_true": 241,
+      "new_false_per_s1": 7.94868,
+      "s1_touched": 49991,
+      "segments": {
+        "all": {
+          "recovered": 241,
+          "new_recall": 0.9927182218106043
+        },
+        "target_addr_missing": {
+          "recovered": 241,
+          "new_recall": 0.9450230718523401
+        },
+        "target_addr_short_1_2": {
+          "recovered": 0,
+          "new_recall": 1.0
+        },
+        "s1_addr_poor": {
+          "recovered": 0,
+          "new_recall": NaN
+        },
+        "truth_1": {
+          "recovered": 1,
+          "new_recall": 0.9923940601231438
+        },
+        "India": {
+          "recovered": 82,
+          "new_recall": 0.9879684590316573
+        },
+        "US": {
+          "recovered": 159,
+          "new_recall": 0.9958567253710682
+        }
+      }
+    },
+    "fwd_poor_targets@10": {
+      "new_candidates": 865087,
+      "new_candidates_per_s1": 17.30174,
+      "new_true": 319,
+      "new_false_per_s1": 17.29536,
+      "s1_touched": 50000,
+      "segments": {
+        "all": {
+          "recovered": 319,
+          "new_recall": 0.9931697152118546
+        },
+        "target_addr_missing": {
+          "recovered": 319,
+          "new_recall": 0.9553065260382334
+        },
+        "target_addr_short_1_2": {
+          "recovered": 0,
+          "new_recall": 1.0
+        },
+        "s1_addr_poor": {
+          "recovered": 0,
+          "new_recall": NaN
+        },
+        "truth_1": {
+          "recovered": 1,
+          "new_recall": 0.9923940601231438
+        },
+        "India": {
+          "recovered": 98,
+          "new_recall": 0.9882012337057728
+        },
+        "US": {
+          "recovered": 221,
+          "new_recall": 0.9964527416749981
+        }
+      }
+    },
+    "fwd_poor_targets@20": {
+      "new_candidates": 1829087,
+      "new_candidates_per_s1": 36.58174,
+      "new_true": 390,
+      "new_false_per_s1": 36.57394,
+      "s1_touched": 50000,
+      "segments": {
+        "all": {
+          "recovered": 390,
+          "new_recall": 0.9935806899745312
+        },
+        "target_addr_missing": {
+          "recovered": 390,
+          "new_recall": 0.9646671061305208
+        },
+        "target_addr_short_1_2": {
+          "recovered": 0,
+          "new_recall": 1.0
+        },
+        "s1_addr_poor": {
+          "recovered": 0,
+          "new_recall": NaN
+        },
+        "truth_1": {
+          "recovered": 4,
+          "new_recall": 0.9934806229626947
+        },
+        "India": {
+          "recovered": 114,
+          "new_recall": 0.9884340083798883
+        },
+        "US": {
+          "recovered": 276,
+          "new_recall": 0.996981465815581
+        }
+      }
+    },
+    "fwd_poor_s1_all_targets@5": {
+      "new_candidates": 0,
+      "new_candidates_per_s1": 0.0,
+      "new_true": 0,
+      "new_false_per_s1": 0.0,
+      "s1_touched": 0,
+      "segments": {
+        "all": {
+          "recovered": 0,
+          "new_recall": 0.9913232229682797
+        },
+        "target_addr_missing": {
+          "recovered": 0,
+          "new_recall": 0.9132498352010547
+        },
+        "target_addr_short_1_2": {
+          "recovered": 0,
+          "new_recall": 1.0
+        },
+        "s1_addr_poor": {
+          "recovered": 0,
+          "new_recall": NaN
+        },
+        "truth_1": {
+          "recovered": 0,
+          "new_recall": 0.9920318725099602
+        },
+        "India": {
+          "recovered": 0,
+          "new_recall": 0.9867754888268156
+        },
+        "US": {
+          "recovered": 0,
+          "new_recall": 0.9943282319464739
+        }
+      }
+    },
+    "fwd_poor_s1_all_targets@10": {
+      "new_candidates": 0,
+      "new_candidates_per_s1": 0.0,
+      "new_true": 0,
+      "new_false_per_s1": 0.0,
+      "s1_touched": 0,
+      "segments": {
+        "all": {
+          "recovered": 0,
+          "new_recall": 0.9913232229682797
+        },
+        "target_addr_missing": {
+          "recovered": 0,
+          "new_recall": 0.9132498352010547
+        },
+        "target_addr_short_1_2": {
+          "recovered": 0,
+          "new_recall": 1.0
+        },
+        "s1_addr_poor": {
+          "recovered": 0,
+          "new_recall": NaN
+        },
+        "truth_1": {
+          "recovered": 0,
+          "new_recall": 0.9920318725099602
+        },
+        "India": {
+          "recovered": 0,
+          "new_recall": 0.9867754888268156
+        },
+        "US": {
+          "recovered": 0,
+          "new_recall": 0.9943282319464739
+        }
+      }
+    },
+    "fwd_poor_s1_all_targets@20": {
+      "new_candidates": 0,
+      "new_candidates_per_s1": 0.0,
+      "new_true": 0,
+      "new_false_per_s1": 0.0,
+      "s1_touched": 0,
+      "segments": {
+        "all": {
+          "recovered": 0,
+          "new_recall": 0.9913232229682797
+        },
+        "target_addr_missing": {
+          "recovered": 0,
+          "new_recall": 0.9132498352010547
+        },
+        "target_addr_short_1_2": {
+          "recovered": 0,
+          "new_recall": 1.0
+        },
+        "s1_addr_poor": {
+          "recovered": 0,
+          "new_recall": NaN
+        },
+        "truth_1": {
+          "recovered": 0,
+          "new_recall": 0.9920318725099602
+        },
+        "India": {
+          "recovered": 0,
+          "new_recall": 0.9867754888268156
+        },
+        "US": {
+          "recovered": 0,
+          "new_recall": 0.9943282319464739
+        }
+      }
+    },
+    "rev_poor_targets@1": {
+      "new_candidates": 635,
+      "new_candidates_per_s1": 0.0127,
+      "new_true": 18,
+      "new_false_per_s1": 0.01234,
+      "s1_touched": 452,
+      "segments": {
+        "all": {
+          "recovered": 18,
+          "new_recall": 0.9914274137531837
+        },
+        "target_addr_missing": {
+          "recovered": 18,
+          "new_recall": 0.9156229400131839
+        },
+        "target_addr_short_1_2": {
+          "recovered": 0,
+          "new_recall": 1.0
+        },
+        "s1_addr_poor": {
+          "recovered": 0,
+          "new_recall": NaN
+        },
+        "truth_1": {
+          "recovered": 0,
+          "new_recall": 0.9920318725099602
+        },
+        "India": {
+          "recovered": 4,
+          "new_recall": 0.9868336824953445
+        },
+        "US": {
+          "recovered": 14,
+          "new_recall": 0.9944628162731677
+        }
+      }
+    },
+    "rev_poor_targets@3": {
+      "new_candidates": 7397,
+      "new_candidates_per_s1": 0.14794,
+      "new_true": 73,
+      "new_false_per_s1": 0.14648,
+      "s1_touched": 5639,
+      "segments": {
+        "all": {
+          "recovered": 73,
+          "new_recall": 0.9917457744848345
+        },
+        "target_addr_missing": {
+          "recovered": 73,
+          "new_recall": 0.922874093605801
+        },
+        "target_addr_short_1_2": {
+          "recovered": 0,
+          "new_recall": 1.0
+        },
+        "s1_addr_poor": {
+          "recovered": 0,
+          "new_recall": NaN
+        },
+        "truth_1": {
+          "recovered": 0,
+          "new_recall": 0.9920318725099602
+        },
+        "India": {
+          "recovered": 20,
+          "new_recall": 0.98706645716946
+        },
+        "US": {
+          "recovered": 53,
+          "new_recall": 0.994837729754672
+        }
+      }
+    },
+    "rev_poor_targets@5": {
+      "new_candidates": 16282,
+      "new_candidates_per_s1": 0.32564,
+      "new_true": 113,
+      "new_false_per_s1": 0.32338,
+      "s1_touched": 10758,
+      "segments": {
+        "all": {
+          "recovered": 113,
+          "new_recall": 0.9919773095623987
+        },
+        "target_addr_missing": {
+          "recovered": 113,
+          "new_recall": 0.9281476598549769
+        },
+        "target_addr_short_1_2": {
+          "recovered": 0,
+          "new_recall": 1.0
+        },
+        "s1_addr_poor": {
+          "recovered": 0,
+          "new_recall": NaN
+        },
+        "truth_1": {
+          "recovered": 0,
+          "new_recall": 0.9920318725099602
+        },
+        "India": {
+          "recovered": 34,
+          "new_recall": 0.9872701350093109
+        },
+        "US": {
+          "recovered": 79,
+          "new_recall": 0.9950876720756748
+        }
+      }
+    },
+    "rev_poor_targets@8": {
+      "new_candidates": 31723,
+      "new_candidates_per_s1": 0.63446,
+      "new_true": 148,
+      "new_false_per_s1": 0.6315,
+      "s1_touched": 17212,
+      "segments": {
+        "all": {
+          "recovered": 148,
+          "new_recall": 0.9921799027552675
+        },
+        "target_addr_missing": {
+          "recovered": 148,
+          "new_recall": 0.932762030323006
+        },
+        "target_addr_short_1_2": {
+          "recovered": 0,
+          "new_recall": 1.0
+        },
+        "s1_addr_poor": {
+          "recovered": 0,
+          "new_recall": NaN
+        },
+        "truth_1": {
+          "recovered": 0,
+          "new_recall": 0.9920318725099602
+        },
+        "India": {
+          "recovered": 50,
+          "new_recall": 0.9875029096834265
+        },
+        "US": {
+          "recovered": 98,
+          "new_recall": 0.9952703222333308
+        }
+      }
+    },
+    "union@5": {
+      "new_candidates": 404866,
+      "new_candidates_per_s1": 8.09732,
+      "new_true": 272,
+      "new_false_per_s1": 8.09188,
+      "s1_touched": 49991,
+      "segments": {
+        "all": {
+          "recovered": 272,
+          "new_recall": 0.9928976614957166
+        },
+        "target_addr_missing": {
+          "recovered": 272,
+          "new_recall": 0.9491100856954515
+        },
+        "target_addr_short_1_2": {
+          "recovered": 0,
+          "new_recall": 1.0
+        },
+        "s1_addr_poor": {
+          "recovered": 0,
+          "new_recall": NaN
+        },
+        "truth_1": {
+          "recovered": 1,
+          "new_recall": 0.9923940601231438
+        },
+        "India": {
+          "recovered": 91,
+          "new_recall": 0.9880993947858473
+        },
+        "US": {
+          "recovered": 181,
+          "new_recall": 0.9960682150273014
+        }
+      }
+    },
+    "union@10": {
+      "new_candidates": 876369,
+      "new_candidates_per_s1": 17.52738,
+      "new_true": 349,
+      "new_false_per_s1": 17.5204,
+      "s1_touched": 50000,
+      "segments": {
+        "all": {
+          "recovered": 349,
+          "new_recall": 0.9933433665200277
+        },
+        "target_addr_missing": {
+          "recovered": 349,
+          "new_recall": 0.9592617007251154
+        },
+        "target_addr_short_1_2": {
+          "recovered": 0,
+          "new_recall": 1.0
+        },
+        "s1_addr_poor": {
+          "recovered": 0,
+          "new_recall": NaN
+        },
+        "truth_1": {
+          "recovered": 1,
+          "new_recall": 0.9923940601231438
+        },
+        "India": {
+          "recovered": 111,
+          "new_recall": 0.9883903631284916
+        },
+        "US": {
+          "recovered": 238,
+          "new_recall": 0.9966161655002692
+        }
+      }
+    },
+    "union@20": {
+      "new_candidates": 1836997,
+      "new_candidates_per_s1": 36.73994,
+      "new_true": 407,
+      "new_false_per_s1": 36.7318,
+      "s1_touched": 50000,
+      "segments": {
+        "all": {
+          "recovered": 407,
+          "new_recall": 0.993679092382496
+        },
+        "target_addr_missing": {
+          "recovered": 407,
+          "new_recall": 0.9669083717864205
+        },
+        "target_addr_short_1_2": {
+          "recovered": 0,
+          "new_recall": 1.0
+        },
+        "s1_addr_poor": {
+          "recovered": 0,
+          "new_recall": NaN
+        },
+        "truth_1": {
+          "recovered": 4,
+          "new_recall": 0.9934806229626947
+        },
+        "India": {
+          "recovered": 124,
+          "new_recall": 0.9885794925512105
+        },
+        "US": {
+          "recovered": 283,
+          "new_recall": 0.9970487579789279
+        }
+      }
+    }
+  },
+  "seconds": 258.4
+}
