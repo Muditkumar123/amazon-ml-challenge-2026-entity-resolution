@@ -2826,3 +2826,37 @@ Without the gate the blend is worse than V3.1 on LOCO, so the gate and the speci
 
 **Decision:** fails the promotion bar (LEGACY < +0.0002). STOP. The optional source-margin check was skipped (its precondition was not met).
 No test file. **V4-DIRECT-ROBUST remains the recommended submission.**
+
+### DEC-046 — V4.2 Cross-Source Triangle Consistency: No Separation, STOP
+
+**Role:** Pipeline
+**Status:** accepted (reviewer final experiment, 2026-09-27 ~20:45 IST; public best 0.985378). Code: `src/triangle_v42.py`; reports in `models/HYB-FULL-V4/TRIANGLE/`.
+
+**Duplication audit:** no existing S2↔S3 target-target feature. The 18 collective features are score aggregates
+and the 35 direct features compare only S1↔T. So the experiment was run.
+
+**Features** (LEGACY band, 108,243 pairs, 169 s): the top-3 opposite-source siblings (by Stage-2) per S1, with
+- name max / mean-2 / exact;
+- address max, number agreement, alpha-address;
+- bge name max / mean-2 and bge combined max;
+- sibling best score and number ≥ 0.9;
+- triangle min / product / geomean;
+- sibling target rank / margin;
+- address-less T, sibling has an address, S1↔sibling address cosine, and a rescue flag.
+
+**Separation** (CV logistic by S1 halves; Stage-2 + direct → + triangle):
+
+| Bucket | N | True rate | Stage-2 + direct | + triangle |
+|---|---|---|---|---|
+| Address-less T | 51,994 | 13.2% | 0.9500 | 0.9495 |
+| Address-less and V3-rejected | 47,610 | 5.4% | 0.8720 | 0.8686 |
+| V3 FN vs rejected negatives | 77,135 | 4.0% | 0.9196 | 0.9177 |
+| Low address similarity | 57,543 | 14.5% | 0.9612 | 0.9612 |
+| High CE / low classical | 2,861 | 70.3% | 0.9259 | 0.9223 |
+
+- Pure cross-source similarities show no signal: name T↔sibling AUC 0.45; bge combined 0.33–0.41; S1↔sibling address 0.53; sibling ownership margin 0.53–0.55.
+- Triangle min / product (0.82–0.89) only reflect p(S1,T).
+- In the address-less rejected bucket no pair reaches p ≥ 0.9, so a high-precision rescue is impossible.
+- Same finding as DEC-043: address-less targets are ambiguous between same-name entities.
+
+**Decision:** STOP. No specialist, rescue, veto or test file. **V4-DIRECT-ROBUST remains final** (public best 0.985378).

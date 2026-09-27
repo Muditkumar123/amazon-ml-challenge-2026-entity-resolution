@@ -1,0 +1,206 @@
+{
+  "A_addressless": {
+    "n": 51994,
+    "true_rate": 0.13199599953840827,
+    "feature_auc": {
+      "p_stage2": 0.9514,
+      "p_direct": 0.9515,
+      "tri_name_max": 0.47,
+      "tri_name_mean2": 0.4465,
+      "tri_name_exact": 0.5025,
+      "tri_bge_name_max": 0.5208,
+      "tri_bge_name_mean2": 0.4767,
+      "tri_bge_comb_max": 0.3346,
+      "tri_sib_best_score": 0.5358,
+      "tri_sib_n_high": 0.5235,
+      "tri_min": 0.8805,
+      "tri_product": 0.8808,
+      "tri_geomean": 0.8808,
+      "tri_sib_t_rank": 0.4738,
+      "tri_sib_t_margin": 0.5467,
+      "tri_t_addrless": 0.5,
+      "tri_sib_has_addr": 0.5216,
+      "tri_s1_sib_addr_cos": 0.5297,
+      "tri_rescue_flag": 0.5366
+    },
+    "cv_auc_base(stage2+direct)": 0.95,
+    "cv_auc_base+triangle": 0.9495,
+    "precision@p>=0.9": [
+      0.9824,
+      4264
+    ],
+    "precision@p>=0.95": [
+      0.99,
+      4017
+    ],
+    "precision@p>=0.98": [
+      0.9876,
+      563
+    ]
+  },
+  "A_addressless_rejected": {
+    "n": 47610,
+    "true_rate": 0.054295316110060915,
+    "feature_auc": {
+      "p_stage2": 0.8735,
+      "p_direct": 0.8738,
+      "tri_name_max": 0.4828,
+      "tri_name_mean2": 0.4699,
+      "tri_name_exact": 0.5057,
+      "tri_bge_name_max": 0.5298,
+      "tri_bge_name_mean2": 0.5006,
+      "tri_bge_comb_max": 0.4057,
+      "tri_sib_best_score": 0.5208,
+      "tri_sib_n_high": 0.5183,
+      "tri_min": 0.822,
+      "tri_product": 0.8165,
+      "tri_geomean": 0.8165,
+      "tri_sib_t_rank": 0.4783,
+      "tri_sib_t_margin": 0.5306,
+      "tri_t_addrless": 0.5,
+      "tri_sib_has_addr": 0.5212,
+      "tri_s1_sib_addr_cos": 0.5315,
+      "tri_rescue_flag": 0.5269
+    },
+    "cv_auc_base(stage2+direct)": 0.872,
+    "cv_auc_base+triangle": 0.8686,
+    "precision@p>=0.9": [
+      null,
+      0
+    ],
+    "precision@p>=0.95": [
+      null,
+      0
+    ],
+    "precision@p>=0.98": [
+      null,
+      0
+    ]
+  },
+  "B_v3_false_negatives_vs_rejected_negatives": {
+    "n": 77135,
+    "true_rate": 0.03963181435146172,
+    "feature_auc": {
+      "p_stage2": 0.9174,
+      "p_direct": 0.9211,
+      "tri_name_max": 0.5247,
+      "tri_name_mean2": 0.522,
+      "tri_name_exact": 0.5304,
+      "tri_addr_max": 0.6453,
+      "tri_num_agree": 0.6372,
+      "tri_alpha_addr_max": 0.6059,
+      "tri_bge_name_max": 0.5471,
+      "tri_bge_name_mean2": 0.5336,
+      "tri_bge_comb_max": 0.4322,
+      "tri_sib_best_score": 0.5245,
+      "tri_sib_n_high": 0.5243,
+      "tri_min": 0.8725,
+      "tri_product": 0.864,
+      "tri_geomean": 0.864,
+      "tri_sib_t_rank": 0.4738,
+      "tri_sib_t_margin": 0.5349,
+      "tri_t_addrless": 0.6189,
+      "tri_sib_has_addr": 0.5237,
+      "tri_s1_sib_addr_cos": 0.5381,
+      "tri_rescue_flag": 0.5651
+    },
+    "cv_auc_base(stage2+direct)": 0.9196,
+    "cv_auc_base+triangle": 0.9177,
+    "precision@p>=0.9": [
+      1.0,
+      12
+    ],
+    "precision@p>=0.95": [
+      null,
+      0
+    ],
+    "precision@p>=0.98": [
+      null,
+      0
+    ]
+  },
+  "C_low_address_similarity": {
+    "n": 57543,
+    "true_rate": 0.1446049041586292,
+    "feature_auc": {
+      "p_stage2": 0.9623,
+      "p_direct": 0.9624,
+      "tri_name_max": 0.473,
+      "tri_name_mean2": 0.4485,
+      "tri_name_exact": 0.513,
+      "tri_addr_max": 0.5871,
+      "tri_num_agree": 0.6744,
+      "tri_alpha_addr_max": 0.4932,
+      "tri_bge_name_max": 0.5287,
+      "tri_bge_name_mean2": 0.4883,
+      "tri_bge_comb_max": 0.3569,
+      "tri_sib_best_score": 0.529,
+      "tri_sib_n_high": 0.5238,
+      "tri_min": 0.8948,
+      "tri_product": 0.8952,
+      "tri_geomean": 0.8952,
+      "tri_sib_t_rank": 0.4749,
+      "tri_sib_t_margin": 0.5362,
+      "tri_t_addrless": 0.4539,
+      "tri_sib_has_addr": 0.5214,
+      "tri_s1_sib_addr_cos": 0.5301,
+      "tri_rescue_flag": 0.5138
+    },
+    "cv_auc_base(stage2+direct)": 0.9612,
+    "cv_auc_base+triangle": 0.9612,
+    "precision@p>=0.9": [
+      0.9851,
+      5700
+    ],
+    "precision@p>=0.95": [
+      0.9907,
+      5455
+    ],
+    "precision@p>=0.98": [
+      0.9941,
+      1534
+    ]
+  },
+  "D_high_ce_low_classical": {
+    "n": 2861,
+    "true_rate": 0.7032506116742397,
+    "feature_auc": {
+      "p_stage2": 0.9253,
+      "p_direct": 0.9267,
+      "tri_name_max": 0.4184,
+      "tri_name_mean2": 0.3955,
+      "tri_name_exact": 0.4687,
+      "tri_addr_max": 0.4626,
+      "tri_num_agree": 0.4586,
+      "tri_alpha_addr_max": 0.5307,
+      "tri_bge_name_max": 0.4392,
+      "tri_bge_name_mean2": 0.4384,
+      "tri_bge_comb_max": 0.6404,
+      "tri_sib_best_score": 0.4603,
+      "tri_sib_n_high": 0.5111,
+      "tri_min": 0.8442,
+      "tri_product": 0.841,
+      "tri_geomean": 0.841,
+      "tri_sib_t_rank": 0.4924,
+      "tri_sib_t_margin": 0.4647,
+      "tri_t_addrless": 0.1678,
+      "tri_sib_has_addr": 0.5053,
+      "tri_s1_sib_addr_cos": 0.4769,
+      "tri_rescue_flag": 0.3462
+    },
+    "cv_auc_base(stage2+direct)": 0.9259,
+    "cv_auc_base+triangle": 0.9223,
+    "precision@p>=0.9": [
+      0.9861,
+      1579
+    ],
+    "precision@p>=0.95": [
+      0.9939,
+      1483
+    ],
+    "precision@p>=0.98": [
+      0.9973,
+      1114
+    ]
+  }
+}
