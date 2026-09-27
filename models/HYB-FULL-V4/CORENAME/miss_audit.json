@@ -1,0 +1,11 @@
+{
+ "MISSES_TOTAL": 1499,
+ "target_addressless": 658,
+ "MISSES_WITH_EXACT_POSTAL_LIKE": 43,
+ "MISSES_WITH_HOUSE_NUMBER": 473,
+ "MISSES_WITH_NUMERIC_SET_EQUAL": 232,
+ "MISSES_WITH_RARE_ADDR_TOKEN": 6,
+ "postal_block_candidates_per_S1_mean": 263.14896,
+ "postal_block_candidates_per_S1_median": 0.0,
+ "s1_with_postal_token": 0.3771
+}

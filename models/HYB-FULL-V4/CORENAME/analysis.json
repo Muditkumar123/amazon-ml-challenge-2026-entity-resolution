@@ -1,0 +1,149 @@
+{
+  "fit": {
+    "band_rows": 3769208,
+    "terminal_mismatch": {
+      "n": 1806589,
+      "true_rate": 0.18963361340072368,
+      "accepted_rate": 0.15988251893485458,
+      "current_FN": 56500,
+      "current_FP": 2752
+    },
+    "rejected_true": 111215,
+    "rules": {
+      "A_core_numfirst_p0.2": {
+        "added": 457,
+        "TP": 189,
+        "FP": 268,
+        "precision": 0.4135667396061269
+      },
+      "A_core_numfirst_p0.1": {
+        "added": 666,
+        "TP": 208,
+        "FP": 458,
+        "precision": 0.3123123123123123
+      },
+      "A_core_numfirst_p0.3": {
+        "added": 355,
+        "TP": 176,
+        "FP": 179,
+        "precision": 0.49577464788732395
+      },
+      "B_core_addrcos0.8_p0.2": {
+        "added": 1059,
+        "TP": 437,
+        "FP": 622,
+        "precision": 0.4126534466477809
+      },
+      "B_core_addrcos0.9_p0.1": {
+        "added": 597,
+        "TP": 212,
+        "FP": 385,
+        "precision": 0.35510887772194305
+      },
+      "C_nameset95_postal_p0.2": {
+        "added": 329,
+        "TP": 120,
+        "FP": 209,
+        "precision": 0.364741641337386
+      },
+      "C_core_postal_p0.1": {
+        "added": 483,
+        "TP": 143,
+        "FP": 340,
+        "precision": 0.29606625258799174
+      },
+      "D_core_numset_equal_p0.2": {
+        "added": 171,
+        "TP": 72,
+        "FP": 99,
+        "precision": 0.42105263157894735
+      },
+      "E_terminal_numfirst_p0.2": {
+        "added": 433,
+        "TP": 175,
+        "FP": 258,
+        "precision": 0.40415704387990764
+      },
+      "E_terminal_addrcos0.8_p0.2": {
+        "added": 1036,
+        "TP": 432,
+        "FP": 604,
+        "precision": 0.416988416988417
+      }
+    }
+  },
+  "legacy": {
+    "band_rows": 108243,
+    "terminal_mismatch": {
+      "n": 52192,
+      "true_rate": 0.1887262415695892,
+      "accepted_rate": 0.15973712446351931,
+      "current_FN": 1588,
+      "current_FP": 75
+    },
+    "rejected_true": 3132,
+    "rules": {
+      "A_core_numfirst_p0.2": {
+        "added": 21,
+        "TP": 5,
+        "FP": 16,
+        "precision": 0.23809523809523808
+      },
+      "A_core_numfirst_p0.1": {
+        "added": 24,
+        "TP": 6,
+        "FP": 18,
+        "precision": 0.25
+      },
+      "A_core_numfirst_p0.3": {
+        "added": 14,
+        "TP": 5,
+        "FP": 9,
+        "precision": 0.35714285714285715
+      },
+      "B_core_addrcos0.8_p0.2": {
+        "added": 34,
+        "TP": 9,
+        "FP": 25,
+        "precision": 0.2647058823529412
+      },
+      "B_core_addrcos0.9_p0.1": {
+        "added": 26,
+        "TP": 6,
+        "FP": 20,
+        "precision": 0.23076923076923078
+      },
+      "C_nameset95_postal_p0.2": {
+        "added": 11,
+        "TP": 1,
+        "FP": 10,
+        "precision": 0.09090909090909091
+      },
+      "C_core_postal_p0.1": {
+        "added": 24,
+        "TP": 3,
+        "FP": 21,
+        "precision": 0.125
+      },
+      "D_core_numset_equal_p0.2": {
+        "added": 8,
+        "TP": 2,
+        "FP": 6,
+        "precision": 0.25
+      },
+      "E_terminal_numfirst_p0.2": {
+        "added": 19,
+        "TP": 4,
+        "FP": 15,
+        "precision": 0.21052631578947367
+      },
+      "E_terminal_addrcos0.8_p0.2": {
+        "added": 34,
+        "TP": 9,
+        "FP": 25,
+        "precision": 0.2647058823529412
+      }
+    }
+  },
+  "seconds": 125.2
+}

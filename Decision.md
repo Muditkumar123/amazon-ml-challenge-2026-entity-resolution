@@ -2860,3 +2860,38 @@ and the 35 direct features compare only S1↔T. So the experiment was run.
 - Same finding as DEC-043: address-less targets are ambiguous between same-name entities.
 
 **Decision:** STOP. No specialist, rescue, veto or test file. **V4-DIRECT-ROBUST remains final** (public best 0.985378).
+
+### DEC-047 — V4.3 Generic Legal-Form (Terminal-Token) Invariance: Rescue Precision 30–50%, STOP
+
+**Role:** Pipeline
+**Status:** accepted (reviewer final shot, received 22:14 IST; public best 0.985378). Code: `src/corename_v43.py`; reports in `models/HYB-FULL-V4/CORENAME/`.
+
+**Core-name views:** full, drop-last-1 and drop-last-2 normalized tokens (no dictionary, no country).
+A rescue may only add pairs rejected by V4-DIRECT-ROBUST in the CE band, and only with an independent address anchor.
+
+**Terminal-mismatch segment** (full names differ, core names exact):
+
+| | N | Share of band | True rate | Accepted | Current FN | Current FP |
+|---|---|---|---|---|---|---|
+| FIT OOF band | 1,806,589 | 48% | 19.0% | 16.0% | 56,500 | 2,752 |
+| LEGACY band | 52,192 | | 18.9% | 16.0% | 1,588 | 75 |
+
+**Rescue rules on FIT OOF** (10 rules: core or terminal-mismatch, combined with first house number / numeric set / address cosine ≥ 0.8–0.9 / shared 4–8 digit token, and a Stage-2 floor 0.1–0.3):
+- Precision ranges from 0.30 to **0.50 at best** (core + first number + p ≥ 0.3: 176 TP / 179 FP).
+- On LEGACY: 0.09–0.36.
+- Target was ≥ 0.98. Core-name agreement is shared by many distinct same-name entities, so address anchors do not disambiguate.
+
+**Retrieval-miss audit** (1,499 ret-v3 LEGACY misses):
+
+| Anchor | Misses |
+|---|---|
+| Address-less target | 658 |
+| Shared 4–8 digit token | 43 |
+| Same first house number | 473 (not selective) |
+| Equal numeric set | 232 |
+| Rare shared address token | 6 |
+
+- A postal-token block would cost ≈ 263 candidates/S1 on average (38% of S1s have such a token) for ≤ 43 recoverable pairs. Not built.
+
+**Decision:** fails the Step-2/5 signal test. STOP. No CE core-name rescoring, no LOCO, no test file.
+**The uploaded 0.985378 submission (V4-DIRECT-ROBUST) remains final.**
