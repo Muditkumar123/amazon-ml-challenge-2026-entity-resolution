@@ -109,6 +109,8 @@ not evaluated on AUDIT_V2 (closed). EXP-005F remains the verified reference and 
 | HYB3-N1 | 2026-09-27 | Pipeline | ret-v3 model-level check: Stage-1 LightGBM with N1 features on the ret-v3 cache (36d0ed0845b2, 107.4M pairs) | 250k FIT, LEGACY_DEV_V1 | **0.99132** (48.6 cands/S1) | pair 0.9928 / macro 0.9890 | pair 0.9538 / macro 0.9542 | **0.97837** @ t=0.70 (cross-fitted 0.97830); singleton 0.9648; India 0.9758 / US 0.9801 | train 973 s; 19.4 GB | vs ret-v2 N1 (0.97535) **+0.00302** [+0.00254, +0.00353]; India +0.0066 / US +0.0006; singleton +0.0015. ret-v3 KEEP |
 | HYB-FULL-1 | 2026-09-27 | Pipeline | Full FIT_POOL (1,765,458 S1) hybrid on ret-v2: Stage-1 LightGBM (feat-v2 + bge-m3, 3-fold S1 OOF; non-FIT S1s = mean of fold models) → Stage-2 LightGBM (LightGBM-only collective features; XGBoost dropped, DEC-038). No cross-encoder | LEGACY_DEV_V1; no AUDIT_V2 | 0.98362 (39.9 cands/S1) | pair 0.9951 / macro 0.9901 | pair 0.9549 / macro 0.9558 | **0.97978** @ t=0.71 (cross-fitted 0.97955); singleton 0.9844; India 0.97505 / US 0.98291. Stage-1 LGB alone 0.97781 @ t=0.75 | Stage-1 folds 5,618 / 5,936 / 7,902 s (best iter 5,147 / 5,554 / 7,008); Stage-2 4,034 s (best iter 2,775, 70.4M rows), peak 104 GB; OOF sides 2.6 GB | vs 250k stack-n +0.00291 [+0.00250, +0.00333] (India +0.0038 / US +0.0024); vs EXP-005F **+0.01825** [+0.01738, +0.01913] (India +0.0317 / US +0.0093). The stage1_xgb / stage1_mean rows in `evaluation.json` are empty placeholders (no XGBoost) |
 | SUB-HYB-FULL-1 | 2026-09-27 | Pipeline | Test submission with frozen HYB-FULL-1 (ret-v2 test cache; Stage-1 = mean of 3 fold models; stage2_full; t=0.71) in `output/HYB-FULL-1/` (EXP-003/005E/005F kept); user-approved under DEC-040 | Test 1,732,544 S1 (no labels); validator `--check-ids` **PASS** | test cache 69,401,555 pairs, 40.06 cands/S1, 0 S1 without candidates | — | — | not scored locally; 5,779,463 edges, 3.34 matches/S1, empty 6.05% (LEGACY at t=0.71: 3.32/S1, empty 5.94%, truth 3.40/S1); France 3.34/S1, empty 6.02%; vs EXP-005F: 5,450,677 common edges, 82,800 dropped, 328,786 added (Jaccard 0.930); targets claimed by >1 S1: 31,863 → 6 | ≈2.5 h wall (embeddings 30 min/field on 2 GPUs, cache 25 min, Stage-1 51 min) | matching_results.tsv sha256 289fd10bab39d42e… |
+| HYB-FULL-V3 | 2026-09-27 | Pipeline | Full FIT_POOL hybrid on ret-v3: Stage-1 LightGBM (90 feats, 3-fold OOF) + full-scale hard-pair cross-encoder (3 folds, 1M pairs each) + 3-fold Stage-2 LightGBM; raw scores, global threshold (calibration / expected-F n.s.) | LEGACY_DEV_V1; no AUDIT_V2 | 0.99132 (48.6 cands/S1) | pair 0.99857 / macro 0.99653 | pair 0.97311 / macro 0.97420 | **0.99014** @ t=0.67 (cross-fitted 0.9901); India 0.98949 / US 0.99057; vs HYB-FULL-1 +0.01036 [+0.00973, +0.01097]; LOCO V3+CE US→India 0.94011, India→US 0.93718 | Stage-1 2.0–2.7 h/fold; CE ≈1.4 h/fold; Stage-2 35 min | DEC-041 |
+| SUB-HYB-FULL-V3-OWN | 2026-09-27 | Pipeline | Test submission HYB-FULL-V3 (t=0.67) + winner-takes-all target ownership in `output/HYB-FULL-V3-OWN/` (independent decode kept in `output/HYB-FULL-V3/`) | Test 1,732,544 S1; validator `--check-ids` **PASS** | 88,700,966 test pairs (51.2/S1) | — | — | not scored locally; 5,856,684 edges, 3.38/S1, empty 5.75%; France 3.39/S1; WTA removed 12,034 claims (98.5% France); 0 multi-claimed targets | CE test scoring ≈48 min/model | sha256 2cf2e7b8ae3027da… — **recommended final** |
 | HYB-FULL-V3-F/B | 2026-09-27 | Pipeline | + semantic target competition (7: best/second/margin/rank of bge-m3 combined cosine per target, name best/margin, strong competitors) + retrieval agreement (4: channels agreeing, best/mean rank, reverse top-5) | 250k FIT, LEGACY_DEV_V1, ret-v3 cache; Stage-1 LightGBM; control HYB3-N1 (0.97837) | 0.99132 | — | — | 0.97810 @ t=0.72; India 0.9750 / US 0.9801 | ≈16 min | Δ vs N1 −0.00028 [−0.00063, +0.00007]. REJECT |
 | HYB-FULL-V3-F/C | 2026-09-27 | Pipeline | B + cross-field (7: S1 name↔target address and target name↔S1 address token-set / partial ratio, bge-m3 name·addr cosines, max) | 250k FIT, LEGACY_DEV_V1, ret-v3 cache; Stage-1 LightGBM; control HYB3-N1 (0.97837) | 0.99132 | — | — | 0.97829 @ t=0.69; India 0.9757 / US 0.9800 | ≈16 min | Δ vs N1 −0.00008 [−0.00044, +0.00027]; vs B +0.00020 [−0.00013, +0.00053]. REJECT |
 
@@ -2526,3 +2528,59 @@ FINAL_GATE_V2 sealed.
   (≈+0.009), so LEGACY ranking has predicted the public ranking so far.
 - The public board still sits about 0.0125 below LEGACY, consistent with the unseen-country (France)
   share of test. No tuning is done against the public board.
+
+### DEC-041 — HYB-FULL-V3 Complete: LEGACY 0.99014; Test Submission with Winner-Takes-All Ownership
+
+**Role:** Pipeline
+**Status:** accepted (test submission under DEC-040; review of the full V3 handoff still pending)
+
+**Components (all FIT-only training; every LEGACY/test S1 scored by fold means):**
+
+| Component | Result |
+|---|---|
+| Stage-1 LightGBM, 90 features, 3-fold OOF | best iter 6,305 / 6,084 / 6,342; 2.7 / 2.0 / 2.4 h (21 threads each) |
+| Cross-encoder bge-reranker-v2-m3, 3 folds | 1M hard pairs per fold, 31,250 steps, ≈3,950 s each; 108,243 LEGACY hard pairs |
+| Stage-2 LightGBM, 3-fold cross-fit (90 + 18 collective + 2 CE) | best iter 400 / 461 / 370 |
+| Calibration (isotonic / Platt on 6M FIT OOF rows) | Brier raw 0.0010564, isotonic 0.0010565, Platt 0.0010568; no gain → **raw** |
+| Expected-F0.5 decoder vs threshold | +0.00003 [−0.00011, +0.00018], n.s. → **global threshold t = 0.67** |
+| Ownership (winner-takes-all) | LEGACY +0.00002 [0.00000, +0.00004]; train: 270 multi-claimed targets across 2.2M S1 |
+
+**LEGACY_DEV_V1: 0.99014** (cross-fitted 0.9901).
+- Precision / recall: macro 0.99653 / 0.97420; pair 0.99857 / 0.97311.
+- By segment: singleton 0.99166, truth=1 0.96837, missing address 0.96019, Indic↔Latin 0.99077.
+- By country: India 0.98949, US 0.99057.
+
+Paired S1 bootstrap, 10k reps:
+
+| Control | Δ | 95% CI |
+|---|---|---|
+| HYB-FULL-1 | **+0.01036** | [+0.00973, +0.01097] (3,412 better / 163 worse) |
+| STACK-NCE (250k) | +0.00380 | [+0.00339, +0.00421] |
+| stack-n (250k) | +0.01327 | [+0.01259, +0.01397] |
+| EXP-005F | +0.02861 | [+0.02765, +0.02961] |
+
+**LOCO** (source-only models on the 250k sample; target-country LEGACY S1s; threshold transferred from source):
+
+| Direction | HYB-FULL-1 arch (neural_v2) | V3 classical | V3 + CE | V3+CE − HYB-FULL-1 arch |
+|---|---|---|---|---|
+| US → India | 0.90675 | 0.92289 | 0.94011 | +0.03336 [+0.03059, +0.03607] |
+| India → US | 0.93736 | 0.94124 | 0.93718 | −0.00018 [−0.00183, +0.00149] |
+
+- The expected-F decoder does not help transfer.
+- India→US with CE over-predicts at the transferred threshold (precision 0.940; target-tuned t = 0.95).
+- WTA on LOCO: US→India +0.00013 [+0.00006, +0.00021]; India→US 0.
+
+**Test submission (DEC-040):**
+- Pipeline: ret-v3 test cache (88,700,966 pairs, 51.2 per S1); CE on 4,384,168 test hard pairs (3 models, ≈48 min each); Stage-2 fold mean at t = 0.67.
+- `output/HYB-FULL-V3/` (independent decode) had **1,931 targets claimed by >1 S1** (12,034 excess claims).
+  - 98.5% of the claims come from France: same-name S1s at different street addresses all claim one
+    target whose address is only the city (e.g. 111 × "Bordeaux Club SAS" → target "Bordeaux Club SAS, BORDEAUX").
+  - No train target has two owners, so at least 12,034 of these claims are false.
+- **Fix:** the generic, label-free winner-takes-all rule, non-negative on LEGACY and LOCO. It was adopted
+  after seeing the unlabeled test prediction structure; this is disclosed here.
+  - Output `output/HYB-FULL-V3-OWN/`, validator `--check-ids` PASS.
+  - 5,856,684 edges, 3.38 matches per S1, empty 5.75%; France 3.39, India 3.37, US 3.39.
+  - LEGACY V3 predicts 3.37 per S1.
+  - vs HYB-FULL-1: 5,703,907 common edges, Jaccard 0.962.
+  - matching_results.tsv sha256 2cf2e7b8ae3027da…
+- **Recommended final submission: `output/HYB-FULL-V3-OWN/matching_results.tsv`**. HYB-FULL-1 is the fallback.

@@ -359,7 +359,11 @@ S2_COLUMNS = ["p_lgb", "t_best_lgb", "t_second_lgb", "t_margin_lgb", "t_rank_lgb
 S2_NAMES = set(S2_COLUMNS)
 
 
-def cmd_write(arch: str, cal: str = "raw", decoder: str = "threshold", threshold: float | None = None) -> dict:
+def cmd_write(arch: str, cal: str = "raw", decoder: str = "threshold", threshold: float | None = None,
+              ownership: str = "independent") -> dict:
+    """ownership="wta": a target kept by several S1s stays only with its top-scoring S1 (DEC-041;
+    no train target has two owners; LEGACY +0.00002, LOCO US->India +0.00013, never negative)."""
+
     from .hybrid import _files, side_dir
     from .submission import run_validator
 
@@ -385,10 +389,19 @@ def cmd_write(arch: str, cal: str = "raw", decoder: str = "threshold", threshold
 
         codes, uniques = pd.factorize(keys["source1_entity_id"])
         keep, _ = expected_f_decode(codes, keys["p"].to_numpy(), len(uniques))
+    removed = 0
+    if ownership == "wta":
+        kept = np.flatnonzero(keep)
+        t_codes = pd.factorize(keys["target_id"].to_numpy()[kept])[0]
+        order = np.lexsort((-keys["p"].to_numpy()[kept], t_codes))
+        first = np.r_[True, t_codes[order][1:] != t_codes[order][:-1]]
+        removed = int(len(kept) - first.sum())
+        keep = np.zeros(len(keys), bool)
+        keep[kept[order[first]]] = True
     keys = keys.assign(keep=keep).sort_values(["source1_entity_id", "p"], ascending=[True, False], kind="stable")
     cands = keys.groupby("source1_entity_id", sort=False)["target_id"].agg(",".join)
     matches = keys[keys["keep"]].groupby("source1_entity_id", sort=False)["target_id"].agg(",".join)
-    out_dir = spec["out"]
+    out_dir = spec["out"] if ownership == "independent" else spec["out"].with_name(spec["out"].name + "-OWN")
     out_dir.mkdir(parents=True, exist_ok=True)
     order = s1_all["entity_id"]
     match_col = matches.reindex(order).fillna("")
@@ -402,7 +415,7 @@ def cmd_write(arch: str, cal: str = "raw", decoder: str = "threshold", threshold
     top = keys.groupby("source1_entity_id", sort=False)["p"].max().reindex(order).to_numpy()
     stats = {"arch": arch, "stage1": [str(x.relative_to(ROOT)) for x in spec["stage1"]],
              "stage2": [str(x.relative_to(ROOT)) for x in spec["stage2"]], "calibration": cal, "decoder": decoder,
-             "threshold": threshold, "test_cache": str(test_dir.relative_to(ROOT)), "rows": int(len(order)),
+             "threshold": threshold, "ownership": ownership, "ownership_removed_claims": removed, "test_cache": str(test_dir.relative_to(ROOT)), "rows": int(len(order)),
              "candidate_pairs": int(len(keys)), "candidates_per_s1": float(len(keys) / len(order)),
              "s1_without_candidates": int(np.isnan(top).sum()), "predicted_pairs": int(counts.sum()),
              "empty_prediction_rate": float((counts == 0).mean()),
@@ -428,6 +441,7 @@ def main() -> int:
     parser.add_argument("--cal", default="raw", choices=["raw", "isotonic", "platt"])
     parser.add_argument("--decoder", default="threshold", choices=["threshold", "expected_f"])
     parser.add_argument("--threshold", type=float, default=None)
+    parser.add_argument("--ownership", default="independent", choices=["independent", "wta"])
     args = parser.parse_args()
     a = args.arch
     commands = {
@@ -436,7 +450,7 @@ def main() -> int:
         "competition": lambda: cmd_competition(a), "neural": lambda: cmd_neural(args.field, a),
         "stage1": lambda: cmd_stage1(a), "s2feat": lambda: cmd_s2feat(a), "ce-hardset": cmd_ce_hardset,
         "ce-score": lambda: cmd_ce_score(args.fold, args.device), "ce-side": cmd_ce_side,
-        "stage2": lambda: cmd_stage2(a), "write": lambda: cmd_write(a, args.cal, args.decoder, args.threshold),
+        "stage2": lambda: cmd_stage2(a), "write": lambda: cmd_write(a, args.cal, args.decoder, args.threshold, args.ownership),
     }
     result = commands[args.command]()
     if result:
