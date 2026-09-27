@@ -1,0 +1,27 @@
+{
+  "cal": "raw",
+  "decoder": "threshold",
+  "threshold": 0.67,
+  "pairs": 107448519,
+  "s1": 2206821,
+  "kept_pairs_all_train": 7458997,
+  "targets_claimed": 7458727,
+  "targets_claimed_by_2plus_s1": 270,
+  "excess_claims": 270,
+  "contested_claims": 540,
+  "contested_claims_true": 267,
+  "targets_with_2plus_true_owners": 0,
+  "legacy": {
+    "kept_pairs": 168355,
+    "contested_claims": 13,
+    "contested_true": 8,
+    "f0_5_independent": 0.9901409929733583,
+    "f0_5_winner_takes_all": 0.9901604079669798,
+    "wta_minus_independent": 1.941499362151536e-05,
+    "ci95": [
+      -7.1823305518899e-10,
+      4.3226981150894196e-05
+    ],
+    "s1_changed": 9
+  }
+}

@@ -34,3 +34,4 @@ graphify-out/
 catboost_info/
 models/**/*.txt
 models/**/xgb_*.json
+models/**/model_fold*/

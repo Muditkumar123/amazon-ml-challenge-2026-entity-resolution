@@ -1,0 +1,146 @@
+{
+  "signature": "36d0ed0845b2",
+  "layout": "pairs-all-v3",
+  "retrieval": "ret-v3",
+  "rows": 88700966,
+  "files": [
+    "France_s2_000.parquet",
+    "France_s2_001.parquet",
+    "France_s3_000.parquet",
+    "France_s3_001.parquet",
+    "India_s2_000.parquet",
+    "India_s2_001.parquet",
+    "India_s2_002.parquet",
+    "India_s2_003.parquet",
+    "India_s2_004.parquet",
+    "India_s3_000.parquet",
+    "India_s3_001.parquet",
+    "India_s3_002.parquet",
+    "India_s3_003.parquet",
+    "India_s3_004.parquet",
+    "US_s2_000.parquet",
+    "US_s2_001.parquet",
+    "US_s2_002.parquet",
+    "US_s2_003.parquet",
+    "US_s3_000.parquet",
+    "US_s3_001.parquet",
+    "US_s3_002.parquet",
+    "US_s3_003.parquet"
+  ],
+  "disk_bytes": 6055516399,
+  "seconds": 1759.0,
+  "n_jobs": 32,
+  "peak_rss": {
+    "self_gb": 13.16,
+    "children_gb": 5.54
+  },
+  "retrieval_features": [
+    "rev_rank_char3_addr",
+    "rev_score_char3_addr",
+    "rev_rank_name_addr_word",
+    "rev_score_name_addr_word",
+    "rev_margin_char3_addr",
+    "rev_top1",
+    "rev_top3",
+    "fb_rank",
+    "fb_score",
+    "mp_rank",
+    "mp_score",
+    "src_forward",
+    "src_reverse",
+    "src_fallback",
+    "src_mapped",
+    "nrev_rank_comb",
+    "nrev_score_comb",
+    "nrev_rank_name",
+    "nrev_score_name",
+    "nrev_margin_comb",
+    "src_neural"
+  ],
+  "units": {
+    "France_s2": {
+      "queries": 259452,
+      "corpus": 703378,
+      "rows": 6167919,
+      "forward_pairs": 3302206,
+      "seconds": 94.1,
+      "source_counts": {
+        "src_forward": 3302206,
+        "src_reverse": 780472,
+        "src_fallback": 1297250,
+        "src_mapped": 0,
+        "src_neural": 2154902
+      }
+    },
+    "France_s3": {
+      "queries": 259452,
+      "corpus": 731615,
+      "rows": 6230066,
+      "forward_pairs": 3293110,
+      "seconds": 94.6,
+      "source_counts": {
+        "src_forward": 3293110,
+        "src_reverse": 807055,
+        "src_fallback": 1297241,
+        "src_mapped": 0,
+        "src_neural": 2268446
+      }
+    },
+    "India_s2": {
+      "queries": 809986,
+      "corpus": 2312565,
+      "rows": 22374821,
+      "forward_pairs": 10886228,
+      "seconds": 447.0,
+      "source_counts": {
+        "src_forward": 10886228,
+        "src_reverse": 2347239,
+        "src_fallback": 4049904,
+        "src_mapped": 4049596,
+        "src_neural": 7083082
+      }
+    },
+    "India_s3": {
+      "queries": 809986,
+      "corpus": 2405000,
+      "rows": 23294971,
+      "forward_pairs": 10986457,
+      "seconds": 486.1,
+      "source_counts": {
+        "src_forward": 10986457,
+        "src_reverse": 2506057,
+        "src_fallback": 4049775,
+        "src_mapped": 4049821,
+        "src_neural": 7314330
+      }
+    },
+    "US_s2": {
+      "queries": 663106,
+      "corpus": 1871330,
+      "rows": 15280846,
+      "forward_pairs": 8459776,
+      "seconds": 302.7,
+      "source_counts": {
+        "src_forward": 8459776,
+        "src_reverse": 1982830,
+        "src_fallback": 3315467,
+        "src_mapped": 0,
+        "src_neural": 5789832
+      }
+    },
+    "US_s3": {
+      "queries": 663106,
+      "corpus": 1945701,
+      "rows": 15352343,
+      "forward_pairs": 8405662,
+      "seconds": 315.2,
+      "source_counts": {
+        "src_forward": 8405662,
+        "src_reverse": 2051291,
+        "src_fallback": 3315473,
+        "src_mapped": 0,
+        "src_neural": 6045729
+      }
+    }
+  }
+}

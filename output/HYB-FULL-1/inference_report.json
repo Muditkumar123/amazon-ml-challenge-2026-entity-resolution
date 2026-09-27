@@ -1,0 +1,44 @@
+{
+  "arch": "v2",
+  "stage1": [
+    "models/HYB/STACK_FULL/lgb_fold0.txt",
+    "models/HYB/STACK_FULL/lgb_fold1.txt",
+    "models/HYB/STACK_FULL/lgb_fold2.txt"
+  ],
+  "stage2": [
+    "models/HYB/STACK_FULL/stage2_full.txt"
+  ],
+  "calibration": "raw",
+  "decoder": "threshold",
+  "threshold": 0.71,
+  "test_cache": "artifacts/cache/pairs_test_v2/bef744a47c83",
+  "rows": 1732544,
+  "candidate_pairs": 69401555,
+  "candidates_per_s1": 40.057600268737765,
+  "s1_without_candidates": 0,
+  "predicted_pairs": 5779463,
+  "empty_prediction_rate": 0.060515057626242104,
+  "matches_per_s1": {
+    "mean": 3.335824660152931,
+    "p95": 6.0,
+    "max": 11
+  },
+  "by_country": {
+    "France": {
+      "s1": 259452,
+      "empty_rate": 0.06015756286326565,
+      "mean_matches": 3.3369987512140975
+    },
+    "India": {
+      "s1": 809986,
+      "empty_rate": 0.062217124740427614,
+      "mean_matches": 3.30032000553096
+    },
+    "US": {
+      "s1": 663106,
+      "empty_rate": 0.058575853634260586,
+      "mean_matches": 3.3787343200031366
+    }
+  },
+  "validator_exit_code": 0
+}

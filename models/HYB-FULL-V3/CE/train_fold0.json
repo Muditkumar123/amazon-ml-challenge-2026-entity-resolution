@@ -1,0 +1,14 @@
+{
+  "fold": 0,
+  "train_pairs": 1000000,
+  "train_positives": 316672,
+  "steps": 31250,
+  "train_seconds": 3933.9,
+  "predict_seconds": 1052.6,
+  "held_pairs": 1259728,
+  "legacy_pairs": 108243,
+  "model_dir": "models/HYB-FULL-V3/CE/model_fold0",
+  "gpu_peak_gb": 11.01,
+  "model": "BAAI/bge-reranker-v2-m3",
+  "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+}

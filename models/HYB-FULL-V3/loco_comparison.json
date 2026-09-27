@@ -1,0 +1,84 @@
+{
+  "US->India": {
+    "s1": 19920,
+    "f0_5": {
+      "hyb_neural_v2 (HYB-FULL-1 arch)/source_threshold": 0.9067538194323583,
+      "hyb_neural_v2 (HYB-FULL-1 arch)/expected_f": 0.9087830797843119,
+      "v3_classical/source_threshold": 0.9228922331982569,
+      "v3_classical/expected_f": 0.9212902469154591,
+      "v3_ce/source_threshold": 0.9401102096191056,
+      "v3_ce/expected_f": 0.9398057644105487
+    },
+    "comparisons": {
+      "v3_ce - hyb_neural_v2 (HYB-FULL-1 arch) [source_threshold]": {
+        "delta": 0.033356390186747235,
+        "ci95": [
+          0.0305927471188991,
+          0.03607345560178824
+        ]
+      },
+      "v3_ce - v3_classical [source_threshold]": {
+        "delta": 0.017217976420848706,
+        "ci95": [
+          0.01472244549599682,
+          0.019692208970819393
+        ]
+      },
+      "v3_ce - hyb_neural_v2 (HYB-FULL-1 arch) [expected_f]": {
+        "delta": 0.031022684626236786,
+        "ci95": [
+          0.028408109845408265,
+          0.03365691765575947
+        ]
+      },
+      "v3_ce - v3_classical [expected_f]": {
+        "delta": 0.018515517495089628,
+        "ci95": [
+          0.016067288906428234,
+          0.020928831076746913
+        ]
+      }
+    }
+  },
+  "India->US": {
+    "s1": 30080,
+    "f0_5": {
+      "hyb_neural_v2 (HYB-FULL-1 arch)/source_threshold": 0.9373631084461032,
+      "hyb_neural_v2 (HYB-FULL-1 arch)/expected_f": 0.9312773317623193,
+      "v3_classical/source_threshold": 0.9412396436576191,
+      "v3_classical/expected_f": 0.9356777182152191,
+      "v3_ce/source_threshold": 0.9371843263404852,
+      "v3_ce/expected_f": 0.9333415610536998
+    },
+    "comparisons": {
+      "v3_ce - hyb_neural_v2 (HYB-FULL-1 arch) [source_threshold]": {
+        "delta": -0.00017878210561794638,
+        "ci95": [
+          -0.0018296278759087194,
+          0.001485710456764561
+        ]
+      },
+      "v3_ce - v3_classical [source_threshold]": {
+        "delta": -0.004055317317133784,
+        "ci95": [
+          -0.005660623210864444,
+          -0.0024179313524913763
+        ]
+      },
+      "v3_ce - hyb_neural_v2 (HYB-FULL-1 arch) [expected_f]": {
+        "delta": 0.002064229291380439,
+        "ci95": [
+          0.0003450963251859604,
+          0.0037672353428539903
+        ]
+      },
+      "v3_ce - v3_classical [expected_f]": {
+        "delta": -0.002336157161519287,
+        "ci95": [
+          -0.004005427427844743,
+          -0.0006576702460043428
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "arch": "v3",
+  "stage1": [
+    "models/HYB-FULL-V3/stage1_lgb_fold0.txt",
+    "models/HYB-FULL-V3/stage1_lgb_fold1.txt",
+    "models/HYB-FULL-V3/stage1_lgb_fold2.txt"
+  ],
+  "stage2": [
+    "models/HYB-FULL-V3/stage2_fold0.txt",
+    "models/HYB-FULL-V3/stage2_fold1.txt",
+    "models/HYB-FULL-V3/stage2_fold2.txt"
+  ],
+  "calibration": "raw",
+  "decoder": "threshold",
+  "threshold": 0.67,
+  "test_cache": "artifacts/cache/pairs_test_v3/36d0ed0845b2",
+  "rows": 1732544,
+  "candidate_pairs": 88700966,
+  "candidates_per_s1": 51.196948533486015,
+  "s1_without_candidates": 0,
+  "predicted_pairs": 5868718,
+  "empty_prediction_rate": 0.057350347235048574,
+  "matches_per_s1": {
+    "mean": 3.387341389309593,
+    "p95": 6.0,
+    "max": 12
+  },
+  "by_country": {
+    "France": {
+      "s1": 259452,
+      "empty_rate": 0.05394832184758645,
+      "mean_matches": 3.4386668825062054
+    },
+    "India": {
+      "s1": 809986,
+      "empty_rate": 0.058217055603430184,
+      "mean_matches": 3.3664865812495526
+    },
+    "US": {
+      "s1": 663106,
+      "empty_rate": 0.05762276317813442,
+      "mean_matches": 3.3927335901047493
+    }
+  },
+  "validator_exit_code": 0
+}

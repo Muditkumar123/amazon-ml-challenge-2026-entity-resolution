@@ -2584,3 +2584,27 @@ Paired S1 bootstrap, 10k reps:
   - vs HYB-FULL-1: 5,703,907 common edges, Jaccard 0.962.
   - matching_results.tsv sha256 2cf2e7b8ae3027da…
 - **Recommended final submission: `output/HYB-FULL-V3-OWN/matching_results.tsv`**. HYB-FULL-1 is the fallback.
+
+**HYB-FULL-V3 frozen (DEC-041).** Final versions filling the `## HYB-FULL-V3` table:
+
+| Item | Value |
+|---|---|
+| OOF_VERSION | Stage-1 3-fold S1 OOF, FOLD_SEED 2125; non-FIT = mean of fold models |
+| STAGE2_VERSION | 3-fold cross-fit LightGBM, 110 features (90 + 18 collective + ce_score, ce_vs_lgb) |
+| CALIBRATION_VERSION | none (raw); isotonic / Platt fitted on FIT OOF, no gain |
+| DECODER_VERSION | global threshold 0.67 + winner-takes-all target ownership (test) |
+| LEGACY_DEV_SCORE | 0.99014 (cross-fitted 0.9901) |
+| LOCO_RESULTS | US→India 0.94011, India→US 0.93718 (V3+CE, source threshold) |
+
+sha256 (first 16 hex characters):
+
+| Artifact | sha256 |
+|---|---|
+| stage1_lgb_fold0 / 1 / 2 | c3cde18361275bec / 427a2bcaa27ee647 / c34539278f8a5015 |
+| CE model_fold0 / 1 / 2 (model.safetensors) | 86e9b1968626da15 / ac4651e49bd12142 / 2642cecea92f5cb3 |
+| stage2_fold0 / 1 / 2 | d39d02f35136e96b / 8621abe72d4bca30 / ce2a5a8943d38917 |
+| stage2_calibrators.pkl | 0264db0b2039d5bc |
+| output/HYB-FULL-V3-OWN/matching_results.tsv | 2cf2e7b8ae3027da |
+| output/HYB-FULL-1/matching_results.tsv | 289fd10bab39d42e |
+
+Model binaries and CE weights (7.4 GB) are kept on the server and not in git.

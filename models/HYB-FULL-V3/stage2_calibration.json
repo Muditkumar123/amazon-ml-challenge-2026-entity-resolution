@@ -1,0 +1,6 @@
+{
+  "fit_rows": 6000000,
+  "fit_positive_rate": 0.07030283333333333,
+  "platt_coef": 0.997819477086441,
+  "platt_intercept": -0.06600220562179251
+}

@@ -1,0 +1,10 @@
+{
+  "fit": {
+    "pairs": 3769208,
+    "positives": 1194355
+  },
+  "legacy": {
+    "pairs": 108243,
+    "positives": 33966
+  }
+}
