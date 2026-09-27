@@ -2793,3 +2793,36 @@ Without the gate the blend is worse than V3.1 on LOCO, so the gate and the speci
 - 5,844,516 edges; vs V3.1-ROBUST −5,824 / +7,092.
 - France −1,571 net, India +758, US +2,081: tighter under shift, more recall in-distribution, as LOCO and LEGACY predict.
 - **Recommended over V3.1-ROBUST.** Expected public Δ ≈ +0.0006 (85% × +0.00028 + 15% × +0.0026); V3.1-ROBUST (0.985) is the fallback.
+
+### DEC-045 — Source-Conditional (S2 / S3) Thresholds: No Effect, STOP; V4-DIRECT-ROBUST Stays Final
+
+**Role:** Pipeline
+**Status:** accepted (reviewer final check, 2026-09-27 ~20:30 IST). Code: `src/source_thresholds.py`; reports in `models/HYB-FULL-V4/SOURCE/`.
+
+**Diagnostics** (FIT OOF, 500k-S1 sample; LEGACY afterwards): S2 and S3 are statistically the same.
+
+| V4R at t = 0.65, FIT OOF | Precision | Recall | FP | FN |
+|---|---|---|---|---|
+| S2 | 0.99853 | 0.98108 | 1,197 | 15,703 |
+| S3 | 0.99866 | 0.98087 | 1,165 | 16,937 |
+
+- V3: S2 0.99830 / 0.98137 vs S3 0.99846 / 0.98120.
+- Positive and negative score quantiles are identical to 3 decimals.
+
+**FIT-only search** (96 evaluations per system):
+
+| System | Best global t | Best (t_S2, t_S3) | FIT gain |
+|---|---|---|---|
+| V3 | 0.75 | (0.70, 0.74) | +0.0000016 |
+| V4R | 0.61 | (0.62, 0.61) | +0.0000036 |
+
+**Frozen, evaluated once on LEGACY:**
+- V4R source − current global: −0.00002 [−0.00011, +0.00007]; source − FIT global: +0.00001.
+- V3: −0.00006 [−0.00017, +0.00005].
+
+**LOCO (V4R, source-FIT-tuned):**
+- US→India: −0.000009.
+- India→US: +0.0021, but that source search chose t_S2 = 0.70 vs t_S3 = 0.65 for a FIT gain of only +0.0000018, so it is noise.
+
+**Decision:** fails the promotion bar (LEGACY < +0.0002). STOP. The optional source-margin check was skipped (its precondition was not met).
+No test file. **V4-DIRECT-ROBUST remains the recommended submission.**
