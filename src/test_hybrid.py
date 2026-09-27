@@ -360,7 +360,8 @@ S2_NAMES = set(S2_COLUMNS)
 
 
 def cmd_write(arch: str, cal: str = "raw", decoder: str = "threshold", threshold: float | None = None,
-              ownership: str = "independent", gate: bool = False, out_dir: str | None = None) -> dict:
+              ownership: str = "independent", gate: bool = False, out_dir: str | None = None,
+              score_side: str = "stage2_test") -> dict:
     """ownership="wta": a target kept by several S1s stays only with its top-scoring S1 (DEC-041);
     ownership="drop": contested targets are kept by no S1 (DEC-042). gate: V3.1 CE-disagreement gate
     (Stage-2 must clear t + 0.2 where Stage-1 < 0.5; DEC-042). Threshold decoding uses
@@ -373,7 +374,7 @@ def cmd_write(arch: str, cal: str = "raw", decoder: str = "threshold", threshold
     spec = ARCH[arch]
     parts = _files(config)
     keys = pa.concat_tables([pq.read_table(p, columns=["source1_entity_id", "target_id"]) for p in parts]).to_pandas()
-    p = pa.concat_tables([pq.read_table(side_dir(config, "stage2_test") / q.name) for q in parts])["p_stage2"].to_numpy()
+    p = pa.concat_tables([pq.read_table(side_dir(config, score_side) / q.name) for q in parts])["p_stage2"].to_numpy()
     if arch == "v3":
         from .stack_v3 import apply_calibration
 
@@ -421,7 +422,7 @@ def cmd_write(arch: str, cal: str = "raw", decoder: str = "threshold", threshold
     stats = {"arch": arch, "stage1": [str(x.relative_to(ROOT)) for x in spec["stage1"]],
              "stage2": [str(x.relative_to(ROOT)) for x in spec["stage2"]], "calibration": cal, "decoder": decoder,
              "threshold": threshold, "ownership": ownership, "ownership_removed_claims": removed,
-             "gate": [0.5, 0.2] if gate else None, "gate_removed_pairs": gate_removed, "test_cache": str(test_dir.relative_to(ROOT)), "rows": int(len(order)),
+             "gate": [0.5, 0.2] if gate else None, "gate_removed_pairs": gate_removed, "score_side": score_side, "test_cache": str(test_dir.relative_to(ROOT)), "rows": int(len(order)),
              "candidate_pairs": int(len(keys)), "candidates_per_s1": float(len(keys) / len(order)),
              "s1_without_candidates": int(np.isnan(top).sum()), "predicted_pairs": int(counts.sum()),
              "empty_prediction_rate": float((counts == 0).mean()),
@@ -450,6 +451,7 @@ def main() -> int:
     parser.add_argument("--ownership", default="independent", choices=["independent", "wta", "drop"])
     parser.add_argument("--gate", action="store_true")
     parser.add_argument("--out-dir", default=None)
+    parser.add_argument("--score-side", default="stage2_test")
     args = parser.parse_args()
     a = args.arch
     commands = {
@@ -459,7 +461,7 @@ def main() -> int:
         "stage1": lambda: cmd_stage1(a), "s2feat": lambda: cmd_s2feat(a), "ce-hardset": cmd_ce_hardset,
         "ce-score": lambda: cmd_ce_score(args.fold, args.device), "ce-side": cmd_ce_side,
         "stage2": lambda: cmd_stage2(a), "write": lambda: cmd_write(a, args.cal, args.decoder, args.threshold, args.ownership,
-                                                   args.gate, args.out_dir),
+                                                   args.gate, args.out_dir, args.score_side),
     }
     result = commands[args.command]()
     if result:

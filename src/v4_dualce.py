@@ -491,9 +491,160 @@ def blend(reps: int = 10_000) -> dict:
     return report
 
 
+def loco_eval(sample_s1: int = 100_000) -> dict:
+    """V4 LOCO (approximate, documented): for source -> target,
+    - blend weights / standardization and a source-only direct specialist are fitted on SOURCE-country
+      FIT OOF band rows (full-scale OOF components);
+    - the decision threshold of every system (V3 base included) is tuned on a SOURCE-country FIT OOF
+      S1 sample (entity-level F0.5), then applied unchanged to the target country;
+    - target-country LEGACY rows use source-only components: v3_ce LOCO score (as Stage-2), v3_classical
+      (as Stage-1), source-only BGE (ce_loco side), source-only MiniLM, source-only specialist."""
+
+    import lightgbm as lgb
+    import pyarrow as pa
+    import pyarrow.compute as pc
+    import pyarrow.parquet as pq
+    from sklearn.linear_model import LogisticRegression
+
+    from .conflict_study import paired_bootstrap
+    from .config import PipelineConfig
+    from .experiment import _entity_hash_fraction, evaluate_validation
+    from .ladder import _manifest_v2, _per_s1_f, _universe
+    from .pair_cache_v3 import cache_dir
+    from .split import ROLE_LEGACY_DEV, fit_sample_ids, role_ids
+
+    config = PipelineConfig()
+    manifest, _ = _manifest_v2(config)
+    country = dict(zip(manifest["source1_entity_id"], manifest["country"]))
+    legacy = role_ids(manifest, ROLE_LEGACY_DEV)
+    universe = _universe(config, legacy)
+    fit_ids = fit_sample_ids(manifest, None)
+    fit = _band_table("fit")
+    fit["country"] = fit["source1_entity_id"].map(country)
+    leg = _band_table("legacy")
+    directory = cache_dir(config)
+    keys = ["source1_entity_id", "target_id"]
+    systems = ["V3_BASE", *BLENDS]
+    report = {}
+    for source, target in (("US", "India"), ("India", "US")):
+        src = fit[fit["country"] == source].reset_index(drop=True)
+        stats = {"bge": (float(src["ce_score"].mean()), float(src["ce_score"].std())),
+                 "minilm": (float(src["minilm"].mean()), float(src["minilm"].std()))}
+        # source-only specialist (full-scale OOF inputs)
+        x = src[SPECIALIST_FEATURES].to_numpy(np.float32)
+        es = _entity_hash_fraction(src["source1_entity_id"], 2026) < 0.1
+        spec = lgb.train(SPEC_PARAMS, lgb.Dataset(x[~es], src["label"].to_numpy()[~es]), 3000,
+                         valid_sets=[lgb.Dataset(x[es], src["label"].to_numpy()[es])], callbacks=[lgb.early_stopping(100, verbose=False)])
+        Xs = _design(src, stats)
+        lrs = {name: LogisticRegression(max_iter=1000).fit(Xs[cols].to_numpy(), src["label"].to_numpy()) for name, cols in BLENDS.items()}
+        # thresholds on a source-country FIT S1 sample (entity-level), p_stage2 OOF outside the band
+        cand = sorted(s for s in fit_ids if country.get(s) == source)
+        sample = set(s for s, h in zip(cand, _entity_hash_fraction(pd.Series(cand), 2026 + 7)) if h < sample_s1 / len(cand))
+        vs = pa.array(sorted(sample), type=pa.string())
+        rows = []
+        for part in sorted(directory.glob("*.parquet")):
+            t = pq.read_table(part, columns=[*keys, "label"])
+            mask = pc.is_in(t["source1_entity_id"], value_set=vs)
+            fr = t.filter(mask).to_pandas()
+            fr["p_stage2"] = pq.read_table(directory / "side" / "stage2_v3" / part.name, columns=["p_stage2"]).filter(mask)["p_stage2"].to_numpy()
+            rows.append(fr)
+        sf = pd.concat(rows, ignore_index=True)
+        su = _universe(config, sample)
+        sb = sf.merge(src[[*keys]].assign(b=np.arange(len(src))), on=keys, how="left")
+        sin = sb["b"].notna().to_numpy()
+        sbi = sb["b"].fillna(-1).astype(int).to_numpy()
+        thresholds = {}
+        for name in systems:
+            sc = sf["p_stage2"].to_numpy().astype(np.float64).copy()
+            if name != "V3_BASE":
+                cols = BLENDS[name]
+                sc[sin] = lrs[name].predict_proba(Xs[cols].to_numpy()[sbi[sin]])[:, 1]
+            thresholds[name] = evaluate_validation(sf.assign(score=sc), su, config)[0]["threshold"]
+        # target country LEGACY with source-only components
+        u = universe[universe["country"] == target].reset_index(drop=True)
+        runs = {exp: pd.read_parquet(ROOT / "models" / "HYB3" / "LOCO" / f"{exp}__{source}" / "target_predictions.parquet")
+                for exp in ("v3_classical", "v3_ce")}
+        g = runs["v3_ce"].merge(runs["v3_classical"][[*keys, "score"]].rename(columns={"score": "cl"}), on=keys, how="left")
+        tl = leg[leg["source1_entity_id"].isin(set(u["source1_entity_id"]))][[*keys, *DIRECT_FEATURES, *CONFLICT_FEATURES]].reset_index(drop=True)
+        vsl = pa.array(sorted(u["source1_entity_id"]), type=pa.string())
+        ce_rows = []
+        for part in sorted(directory.glob("*.parquet")):
+            t = pq.read_table(part, columns=keys)
+            mask = pc.is_in(t["source1_entity_id"], value_set=vsl)
+            fr = t.filter(mask).to_pandas()
+            fr["ce_loco"] = pq.read_table(directory / "side" / f"ce_loco_{source}" / part.name, columns=["ce_score"]).filter(mask)["ce_score"].to_numpy()
+            ce_rows.append(fr)
+        tl = tl.merge(pd.concat(ce_rows, ignore_index=True), on=keys, how="left")
+        mdir = OUT / "MINILM" / "LOCO" / source
+        mm = [pd.read_parquet(mdir / f"legacy_fold{f}.parquet") for f in range(3)]
+        mdf = mm[0][keys].copy(); mdf["minilm"] = np.mean([m["minilm"].to_numpy() for m in mm], axis=0)
+        tl = tl.merge(mdf, on=keys, how="left").merge(g[[*keys, "score", "cl"]], on=keys, how="left")
+        tl["p_stage2"], tl["p_lgb"], tl["ce_score"] = tl["score"], tl["cl"], tl["ce_loco"]
+        tl["p_direct"] = spec.predict(tl[SPECIALIST_FEATURES].to_numpy(np.float32), num_iteration=spec.best_iteration)
+        Xt = _design(tl, stats)
+        gb = g.merge(tl[keys].assign(b=np.arange(len(tl))), on=keys, how="left")
+        tin = gb["b"].notna().to_numpy()
+        tbi = gb["b"].fillna(-1).astype(int).to_numpy()
+        f, res = {}, {}
+        for name in systems:
+            sc = gb["score"].to_numpy().astype(np.float64).copy()
+            if name != "V3_BASE":
+                cols = BLENDS[name]
+                sc[tin] = lrs[name].predict_proba(Xt[cols].to_numpy()[tbi[tin]])[:, 1]
+            f[name] = _per_s1_f(u, gb, sc >= thresholds[name])
+            oracle = evaluate_validation(gb.assign(score=sc), u, config)[0]["at_tuned_threshold"]["macro_f0_5"]
+            res[name] = {"threshold_from_source": thresholds[name], "f0_5": float(f[name].mean()), "target_oracle_f0_5": float(oracle)}
+        for name in BLENDS:
+            d = f[name] - f["V3_BASE"]
+            res[name]["delta_vs_v3"] = float(d.mean())
+            res[name]["ci95"] = paired_bootstrap(d, 5000, 2026 + 409)["ci95"]
+        report[f"{source}->{target}"] = res
+        print(f"{source}->{target}", json.dumps({k: (round(v['f0_5'], 5), round(v['target_oracle_f0_5'], 5), v['threshold_from_source'])
+                                                  for k, v in res.items()}), flush=True)
+    (OUT / "loco_v4.json").write_text(json.dumps(report, indent=2))
+    return report
+
+
+def test_side(name: str) -> dict:
+    """Side stage2_v4_<name> on the ret-v3 TEST cache: frozen V3 Stage-2 outside the band, the fitted
+    LR blend inside (MiniLM = mean of the 3 fold models, p_direct = mean of the 3 specialists)."""
+
+    import pickle
+
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    from .config import PipelineConfig
+    from .pair_cache_v3 import cache_dir
+
+    config = PipelineConfig()
+    directory = config.paths.cache / "pairs_test_v3" / cache_dir(config).name
+    with open(OUT / "blend_models.pkl", "rb") as handle:
+        bm = pickle.load(handle)
+    cols, lr = bm["models"][name]
+    t = _band_table("test")
+    band = pd.Series(lr.predict_proba(_design(t, bm["stats"])[cols].to_numpy())[:, 1],
+                     index=pd.MultiIndex.from_frame(t[["source1_entity_id", "target_id"]]))
+    out = directory / "side" / f"stage2_v4_{name}"
+    out.mkdir(parents=True, exist_ok=True)
+    replaced = 0
+    for part in sorted(directory.glob("*.parquet")):
+        keys = pq.read_table(part, columns=["source1_entity_id", "target_id"]).to_pandas()
+        p = pq.read_table(directory / "side" / "stage2_test" / part.name, columns=["p_stage2"])["p_stage2"].to_numpy().astype(np.float32)
+        b = band.reindex(pd.MultiIndex.from_frame(keys)).to_numpy()
+        hit = ~np.isnan(b)
+        p[hit] = b[hit]
+        replaced += int(hit.sum())
+        pq.write_table(pa.table({"p_stage2": p}), out / part.name, compression="zstd")
+    info = {"blend": name, "band_rows": int(len(t)), "replaced": replaced, "minilm_missing": int(t["minilm"].isna().sum())}
+    print(json.dumps(info), flush=True)
+    return info
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["minilm-train", "minilm-test", "direct-features", "direct-train", "blend", "minilm-loco"])
+    parser.add_argument("command", choices=["minilm-train", "minilm-test", "direct-features", "direct-train", "blend", "minilm-loco", "loco", "test-side"])
+    parser.add_argument("--blend", default="full_blend")
     parser.add_argument("--source", default="US")
     parser.add_argument("--part", default="legacy", choices=["fit", "legacy", "test"])
     parser.add_argument("--fold", type=int, default=0)
@@ -510,6 +661,10 @@ def main() -> int:
         print(json.dumps(direct_train()["folds"]))
     elif args.command == "blend":
         blend()
+    elif args.command == "loco":
+        loco_eval()
+    elif args.command == "test-side":
+        test_side(args.blend)
     else:
         print(json.dumps(minilm_test(args.fold, args.device)))
     return 0
