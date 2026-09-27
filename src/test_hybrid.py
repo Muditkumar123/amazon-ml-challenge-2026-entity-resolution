@@ -236,10 +236,11 @@ def cmd_s2feat(arch: str) -> dict:
     has2 = np.bincount(s_codes, weights=conf & (src == 2))[s_codes] > 0
     has3 = np.bincount(s_codes, weights=conf & (src == 3))[s_codes] > 0
     f["s_sources_confident"] = has2.astype(np.float32) + has3.astype(np.float32)
-    _, features = _boosters(ARCH[arch]["stage2"])
-    cols = [c for c in features if c in f]
-    if len(cols) != 18:
-        raise ValueError(f"unexpected Stage-2 collective columns: {cols}")
+    cols = list(S2_COLUMNS)
+    if all(p.exists() for p in ARCH[arch]["stage2"]):
+        _, features = _boosters(ARCH[arch]["stage2"])
+        if {c for c in features if c in S2_NAMES} != set(cols):
+            raise ValueError("Stage-2 model collective columns differ from S2_COLUMNS")
     table = pd.DataFrame({k: np.asarray(f[k], np.float32) for k in cols})
     out = side_dir(config, "s2feat_test")
     out.mkdir(parents=True, exist_ok=True)
@@ -352,9 +353,10 @@ def cmd_stage2(arch: str) -> dict:
     return {"rows": rows}
 
 
-S2_NAMES = {"p_lgb", "t_best_lgb", "t_second_lgb", "t_margin_lgb", "t_rank_lgb", "t_gap_mean", "t_n_above_0_5",
-            "s_best_mean", "s_second_mean", "s_margin_mean", "s_gap_mean", "s_rank_mean", "s_n_above_0_5",
-            "s_n_above_0_8", "s_n_above_0_95", "s_sibling_max", "s_sibling_mean_conf", "s_sources_confident"}
+S2_COLUMNS = ["p_lgb", "t_best_lgb", "t_second_lgb", "t_margin_lgb", "t_rank_lgb", "t_gap_mean", "t_n_above_0_5",
+              "s_best_mean", "s_second_mean", "s_margin_mean", "s_gap_mean", "s_rank_mean", "s_n_above_0_5",
+              "s_n_above_0_8", "s_n_above_0_95", "s_sibling_max", "s_sibling_mean_conf", "s_sources_confident"]
+S2_NAMES = set(S2_COLUMNS)
 
 
 def cmd_write(arch: str, cal: str = "raw", decoder: str = "threshold", threshold: float | None = None) -> dict:
