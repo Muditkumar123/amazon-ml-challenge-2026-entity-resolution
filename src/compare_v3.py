@@ -1,4 +1,4 @@
-"""HYB-FULL-V3 Phases 8-9 extras (DEC-040).
+"""HYB-FULL-V3 Phases 8-9 extras (DEC-041).
 
 baselines  Paired S1 bootstrap on LEGACY_DEV_V1 of one frozen V3 decode (calibration x decoder)
            against earlier architectures. Candidate caches differ (ret-v1 / ret-v2 / ret-v3) but the

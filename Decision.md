@@ -2478,3 +2478,38 @@ target competitor margin < 0.1, OR a cross-script name / target address ≤ 2 to
 | LEGACY_DEV_SCORE / LOCO_RESULTS | pending |
 | AUDIT_V2_STATUS | CLOSED (not touched) |
 | FINAL_GATE_STATUS | SEALED |
+
+### DEC-040 — Deadline Override: Test Inference for Frozen HYB-FULL-1 Approved by the User
+
+**Role:** Pipeline
+**Status:** accepted (user decision, 2026-09-27 ~09:10 IST)
+
+**Context:**
+- Submission deadline is around midnight 2026-09-27.
+- HYB-FULL-V3 is expected to finish around 20:00–22:00. V3 test inference (ret-v3 on test,
+  cross-encoder scoring of test hard pairs, 3-fold Stage-2) needs several more hours.
+- The standing rule was "no test inference until the reviewer approves after LEGACY_DEV and LOCO review".
+
+**Decision (user):** build test inference now for the frozen HYB-FULL-1 stack; attempt a V3 test pass
+only if V3 finishes early enough and beats HYB-FULL-1; HYB-FULL-1 is the fallback.
+
+**What is frozen and reused (no refitting on test):**
+
+| Component | Source |
+|---|---|
+| Normalization | norm-v1 test records (as EXP-005F) |
+| Retrieval | ret-v2: Config A forward ∪ reverse (test S1 population) ∪ name-only fallback ∪ tmap-v1 mapped. The train token map is reused and never re-learned |
+| Features | feat-v1 (52) + 15 ret-v2 retrieval + 14 target competition (over test S1s) + 3 bge-m3 cosines |
+| Stage-1 | mean of `models/HYB/STACK_FULL/lgb_fold{0,1,2}.txt` (as for every non-FIT train S1) |
+| Stage-2 | `models/HYB/STACK_FULL/stage2_full.txt`; LightGBM-only collective features |
+| Threshold | t = 0.71 (LEGACY_DEV_V1) |
+
+**Implementation and output:**
+- Code: `src/test_hybrid.py`. Train modules are unchanged; loaders and cache dirs are re-pointed
+  to the test split.
+- Test caches: `artifacts/cache/{retrieval_v2_test, pairs_test_v2}`.
+- Output: `output/HYB-FULL-1/`. EXP-003, EXP-005E and EXP-005F are kept.
+
+**Known risk:** the test set has France (259,452 S1, 15%), which is absent from train. The only
+unseen-country evidence is the 250k hybrid LOCO (DEC-033/038). AUDIT_V2 remains closed and
+FINAL_GATE_V2 sealed.
