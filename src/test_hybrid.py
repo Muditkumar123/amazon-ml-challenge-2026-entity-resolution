@@ -360,9 +360,11 @@ S2_NAMES = set(S2_COLUMNS)
 
 
 def cmd_write(arch: str, cal: str = "raw", decoder: str = "threshold", threshold: float | None = None,
-              ownership: str = "independent") -> dict:
-    """ownership="wta": a target kept by several S1s stays only with its top-scoring S1 (DEC-041;
-    no train target has two owners; LEGACY +0.00002, LOCO US->India +0.00013, never negative)."""
+              ownership: str = "independent", gate: bool = False, out_dir: str | None = None) -> dict:
+    """ownership="wta": a target kept by several S1s stays only with its top-scoring S1 (DEC-041);
+    ownership="drop": contested targets are kept by no S1 (DEC-042). gate: V3.1 CE-disagreement gate
+    (Stage-2 must clear t + 0.2 where Stage-1 < 0.5; DEC-042). Threshold decoding uses
+    robust_v31.decode, the same function the LEGACY / LOCO evaluation uses."""
 
     from .hybrid import _files, side_dir
     from .submission import run_validator
@@ -381,27 +383,30 @@ def cmd_write(arch: str, cal: str = "raw", decoder: str = "threshold", threshold
     unknown = set(keys["source1_entity_id"].unique()) - set(s1_all["entity_id"])
     if unknown:
         raise ValueError(f"{len(unknown)} cache S1 ids not in test Source 1")
+    gate_removed = removed = 0
     if decoder == "threshold":
+        from .robust_v31 import decode
+
         threshold = spec["threshold"] if threshold is None else threshold
-        keep = keys["p"].to_numpy() >= threshold
+        p1 = (pa.concat_tables([pq.read_table(side_dir(config, "stage1_test") / q.name, columns=["p_lgb"]) for q in parts])["p_lgb"].to_numpy()
+              if gate else np.ones(len(keys)))
+        pv, tv = keys["p"].to_numpy(), keys["target_id"].to_numpy()
+        gated = decode(pv, p1, tv, threshold, gate, "independent")
+        gate_removed = int((pv >= threshold).sum() - gated.sum())
+        keep = decode(pv, p1, tv, threshold, gate, ownership)
+        removed = int(gated.sum() - keep.sum())
     else:
+        if ownership != "independent" or gate:
+            raise ValueError("ownership / gate are defined for threshold decoding only")
         from .decoder import expected_f_decode
 
         codes, uniques = pd.factorize(keys["source1_entity_id"])
         keep, _ = expected_f_decode(codes, keys["p"].to_numpy(), len(uniques))
-    removed = 0
-    if ownership == "wta":
-        kept = np.flatnonzero(keep)
-        t_codes = pd.factorize(keys["target_id"].to_numpy()[kept])[0]
-        order = np.lexsort((-keys["p"].to_numpy()[kept], t_codes))
-        first = np.r_[True, t_codes[order][1:] != t_codes[order][:-1]]
-        removed = int(len(kept) - first.sum())
-        keep = np.zeros(len(keys), bool)
-        keep[kept[order[first]]] = True
     keys = keys.assign(keep=keep).sort_values(["source1_entity_id", "p"], ascending=[True, False], kind="stable")
     cands = keys.groupby("source1_entity_id", sort=False)["target_id"].agg(",".join)
     matches = keys[keys["keep"]].groupby("source1_entity_id", sort=False)["target_id"].agg(",".join)
-    out_dir = spec["out"] if ownership == "independent" else spec["out"].with_name(spec["out"].name + "-OWN")
+    out_dir = (Path(out_dir) if out_dir else
+               spec["out"] if ownership == "independent" else spec["out"].with_name(spec["out"].name + "-OWN"))
     out_dir.mkdir(parents=True, exist_ok=True)
     order = s1_all["entity_id"]
     match_col = matches.reindex(order).fillna("")
@@ -415,7 +420,8 @@ def cmd_write(arch: str, cal: str = "raw", decoder: str = "threshold", threshold
     top = keys.groupby("source1_entity_id", sort=False)["p"].max().reindex(order).to_numpy()
     stats = {"arch": arch, "stage1": [str(x.relative_to(ROOT)) for x in spec["stage1"]],
              "stage2": [str(x.relative_to(ROOT)) for x in spec["stage2"]], "calibration": cal, "decoder": decoder,
-             "threshold": threshold, "ownership": ownership, "ownership_removed_claims": removed, "test_cache": str(test_dir.relative_to(ROOT)), "rows": int(len(order)),
+             "threshold": threshold, "ownership": ownership, "ownership_removed_claims": removed,
+             "gate": [0.5, 0.2] if gate else None, "gate_removed_pairs": gate_removed, "test_cache": str(test_dir.relative_to(ROOT)), "rows": int(len(order)),
              "candidate_pairs": int(len(keys)), "candidates_per_s1": float(len(keys) / len(order)),
              "s1_without_candidates": int(np.isnan(top).sum()), "predicted_pairs": int(counts.sum()),
              "empty_prediction_rate": float((counts == 0).mean()),
@@ -441,7 +447,9 @@ def main() -> int:
     parser.add_argument("--cal", default="raw", choices=["raw", "isotonic", "platt"])
     parser.add_argument("--decoder", default="threshold", choices=["threshold", "expected_f"])
     parser.add_argument("--threshold", type=float, default=None)
-    parser.add_argument("--ownership", default="independent", choices=["independent", "wta"])
+    parser.add_argument("--ownership", default="independent", choices=["independent", "wta", "drop"])
+    parser.add_argument("--gate", action="store_true")
+    parser.add_argument("--out-dir", default=None)
     args = parser.parse_args()
     a = args.arch
     commands = {
@@ -450,7 +458,8 @@ def main() -> int:
         "competition": lambda: cmd_competition(a), "neural": lambda: cmd_neural(args.field, a),
         "stage1": lambda: cmd_stage1(a), "s2feat": lambda: cmd_s2feat(a), "ce-hardset": cmd_ce_hardset,
         "ce-score": lambda: cmd_ce_score(args.fold, args.device), "ce-side": cmd_ce_side,
-        "stage2": lambda: cmd_stage2(a), "write": lambda: cmd_write(a, args.cal, args.decoder, args.threshold, args.ownership),
+        "stage2": lambda: cmd_stage2(a), "write": lambda: cmd_write(a, args.cal, args.decoder, args.threshold, args.ownership,
+                                                   args.gate, args.out_dir),
     }
     result = commands[args.command]()
     if result:
