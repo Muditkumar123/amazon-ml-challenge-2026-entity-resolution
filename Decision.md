@@ -2513,3 +2513,15 @@ only if V3 finishes early enough and beats HYB-FULL-1; HYB-FULL-1 is the fallbac
 **Known risk:** the test set has France (259,452 S1, 15%), which is absent from train. The only
 unseen-country evidence is the 250k hybrid LOCO (DEC-033/038). AUDIT_V2 remains closed and
 FINAL_GATE_V2 sealed.
+
+**Public leaderboard observation (SUB-EXP-005F, reported by the user 2026-09-27):**
+
+| Submission | LEGACY_DEV_V1 | Public LB | Gap |
+|---|---|---|---|
+| EXP-003 | 0.95485 | ≈0.94 | ≈−0.015 |
+| EXP-005F | 0.96153 | 0.949 | −0.0125 |
+
+- The local gain of EXP-005F over EXP-003 (+0.0067) transferred to the public board
+  (≈+0.009), so LEGACY ranking has predicted the public ranking so far.
+- The public board still sits about 0.0125 below LEGACY, consistent with the unseen-country (France)
+  share of test. No tuning is done against the public board.
