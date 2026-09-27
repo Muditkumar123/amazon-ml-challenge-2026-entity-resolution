@@ -239,10 +239,6 @@ def main() -> int:
     return 0
 
 
-if __name__ == "__main__":
-    raise SystemExit(main())
-
-
 # ---- Stage-2 collective features (LightGBM-only; XGBoost dropped, DEC-038) ----------------------
 
 S2_COLUMNS = ["p_lgb", "t_best_lgb", "t_second_lgb", "t_margin_lgb", "t_rank_lgb", "t_gap_mean", "t_n_above_0_5",
@@ -679,3 +675,7 @@ def ce_loco_side(source: str) -> dict:
         pq.write_table(pa.table({"ce_score": scores.reindex(pd.MultiIndex.from_frame(keys)).to_numpy(np.float32)}),
                        out / part.name, compression="zstd")
     return {"source": source}
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
