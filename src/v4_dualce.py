@@ -525,6 +525,7 @@ def loco_eval(sample_s1: int = 100_000) -> dict:
     directory = cache_dir(config)
     keys = ["source1_entity_id", "target_id"]
     systems = ["V3_BASE", *BLENDS]
+    gated = ["V3_BASE+gate", "stage2_bge_direct+gate", "full_blend+gate"]
     report = {}
     for source, target in (("US", "India"), ("India", "US")):
         src = fit[fit["country"] == source].reset_index(drop=True)
@@ -547,6 +548,7 @@ def loco_eval(sample_s1: int = 100_000) -> dict:
             mask = pc.is_in(t["source1_entity_id"], value_set=vs)
             fr = t.filter(mask).to_pandas()
             fr["p_stage2"] = pq.read_table(directory / "side" / "stage2_v3" / part.name, columns=["p_stage2"]).filter(mask)["p_stage2"].to_numpy()
+            fr["p_lgb"] = pq.read_table(directory / "side" / "stage1_v3" / part.name, columns=["p_lgb"]).filter(mask)["p_lgb"].to_numpy()
             rows.append(fr)
         sf = pd.concat(rows, ignore_index=True)
         su = _universe(config, sample)
@@ -554,11 +556,14 @@ def loco_eval(sample_s1: int = 100_000) -> dict:
         sin = sb["b"].notna().to_numpy()
         sbi = sb["b"].fillna(-1).astype(int).to_numpy()
         thresholds = {}
-        for name in systems:
+        for name in systems + gated:
+            base_name = name.replace("+gate", "")
             sc = sf["p_stage2"].to_numpy().astype(np.float64).copy()
-            if name != "V3_BASE":
-                cols = BLENDS[name]
-                sc[sin] = lrs[name].predict_proba(Xs[cols].to_numpy()[sbi[sin]])[:, 1]
+            if base_name != "V3_BASE":
+                cols = BLENDS[base_name]
+                sc[sin] = lrs[base_name].predict_proba(Xs[cols].to_numpy()[sbi[sin]])[:, 1]
+            if name.endswith("+gate"):
+                sc = sc - 0.2 * (sf["p_lgb"].to_numpy() < 0.5)
             thresholds[name] = evaluate_validation(sf.assign(score=sc), su, config)[0]["threshold"]
         # target country LEGACY with source-only components
         u = universe[universe["country"] == target].reset_index(drop=True)
@@ -585,16 +590,24 @@ def loco_eval(sample_s1: int = 100_000) -> dict:
         gb = g.merge(tl[keys].assign(b=np.arange(len(tl))), on=keys, how="left")
         tin = gb["b"].notna().to_numpy()
         tbi = gb["b"].fillna(-1).astype(int).to_numpy()
+        from .robust_v31 import decode
+
         f, res = {}, {}
-        for name in systems:
+        for name in systems + gated:
+            base_name = name.replace("+gate", "")
             sc = gb["score"].to_numpy().astype(np.float64).copy()
-            if name != "V3_BASE":
-                cols = BLENDS[name]
-                sc[tin] = lrs[name].predict_proba(Xt[cols].to_numpy()[tbi[tin]])[:, 1]
+            if base_name != "V3_BASE":
+                cols = BLENDS[base_name]
+                sc[tin] = lrs[base_name].predict_proba(Xt[cols].to_numpy()[tbi[tin]])[:, 1]
+            if name.endswith("+gate"):
+                sc = sc - 0.2 * (np.nan_to_num(gb["cl"].to_numpy(), nan=0.0) < 0.5)
             f[name] = _per_s1_f(u, gb, sc >= thresholds[name])
+            f[name + "+drop"] = _per_s1_f(u, gb, decode(sc, np.ones(len(sc)), gb["target_id"].to_numpy(), thresholds[name], False, "drop"))
+            res[name + "+drop"] = {"f0_5": float(f[name + "+drop"].mean()), "threshold_from_source": thresholds[name],
+                                   "target_oracle_f0_5": float("nan")}
             oracle = evaluate_validation(gb.assign(score=sc), u, config)[0]["at_tuned_threshold"]["macro_f0_5"]
             res[name] = {"threshold_from_source": thresholds[name], "f0_5": float(f[name].mean()), "target_oracle_f0_5": float(oracle)}
-        for name in BLENDS:
+        for name in [*BLENDS, *gated]:
             d = f[name] - f["V3_BASE"]
             res[name]["delta_vs_v3"] = float(d.mean())
             res[name]["ci95"] = paired_bootstrap(d, 5000, 2026 + 409)["ci95"]

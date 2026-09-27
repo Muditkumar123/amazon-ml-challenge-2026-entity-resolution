@@ -111,7 +111,9 @@ not evaluated on AUDIT_V2 (closed). EXP-005F remains the verified reference and 
 | SUB-HYB-FULL-1 | 2026-09-27 | Pipeline | Test submission with frozen HYB-FULL-1 (ret-v2 test cache; Stage-1 = mean of 3 fold models; stage2_full; t=0.71) in `output/HYB-FULL-1/` (EXP-003/005E/005F kept); user-approved under DEC-040 | Test 1,732,544 S1 (no labels); validator `--check-ids` **PASS** | test cache 69,401,555 pairs, 40.06 cands/S1, 0 S1 without candidates | — | — | not scored locally; 5,779,463 edges, 3.34 matches/S1, empty 6.05% (LEGACY at t=0.71: 3.32/S1, empty 5.94%, truth 3.40/S1); France 3.34/S1, empty 6.02%; vs EXP-005F: 5,450,677 common edges, 82,800 dropped, 328,786 added (Jaccard 0.930); targets claimed by >1 S1: 31,863 → 6 | ≈2.5 h wall (embeddings 30 min/field on 2 GPUs, cache 25 min, Stage-1 51 min) | matching_results.tsv sha256 289fd10bab39d42e… |
 | HYB-FULL-V3 | 2026-09-27 | Pipeline | Full FIT_POOL hybrid on ret-v3: Stage-1 LightGBM (90 feats, 3-fold OOF) + full-scale hard-pair cross-encoder (3 folds, 1M pairs each) + 3-fold Stage-2 LightGBM; raw scores, global threshold (calibration / expected-F n.s.) | LEGACY_DEV_V1; no AUDIT_V2 | 0.99132 (48.6 cands/S1) | pair 0.99857 / macro 0.99653 | pair 0.97311 / macro 0.97420 | **0.99014** @ t=0.67 (cross-fitted 0.9901); India 0.98949 / US 0.99057; vs HYB-FULL-1 +0.01036 [+0.00973, +0.01097]; LOCO V3+CE US→India 0.94011, India→US 0.93718 | Stage-1 2.0–2.7 h/fold; CE ≈1.4 h/fold; Stage-2 35 min | DEC-041 |
 | SUB-HYB-FULL-V3-OWN | 2026-09-27 | Pipeline | Test submission HYB-FULL-V3 (t=0.67) + winner-takes-all target ownership in `output/HYB-FULL-V3-OWN/` (independent decode kept in `output/HYB-FULL-V3/`) | Test 1,732,544 S1; validator `--check-ids` **PASS** | 88,700,966 test pairs (51.2/S1) | — | — | not scored locally; 5,856,684 edges, 3.38/S1, empty 5.75%; France 3.39/S1; WTA removed 12,034 claims (98.5% France); 0 multi-claimed targets | CE test scoring ≈48 min/model | sha256 2cf2e7b8ae3027da… — public LB **0.984** |
-| SUB-HYB-FULL-V3.1-ROBUST | 2026-09-27 | Pipeline | Frozen V3 scores + CE-disagreement gate (Stage-1 < 0.5 ⇒ Stage-2 ≥ 0.87) + drop-contested ownership, in `output/HYB-FULL-V3.1-ROBUST/` (V3-OWN untouched) | Test 1,732,544 S1; validator `--check-ids` **PASS** | same ret-v3 test cache | LEGACY macro 0.99668 | LEGACY macro 0.97293 | LEGACY 0.98991 (−0.00025 vs V3-OWN); LOCO US→India 0.94362 (+0.0034), India→US 0.94612 (+0.0089); test: 5,843,248 edges, France −0.70% / India −0.12% / US −0.17% edges vs V3-OWN | minutes (post-hoc) | sha256 88dd2eeb8bcd2749… — DEC-042 |
+| SUB-HYB-FULL-V3.1-ROBUST | 2026-09-27 | Pipeline | Frozen V3 scores + CE-disagreement gate (Stage-1 < 0.5 ⇒ Stage-2 ≥ 0.87) + drop-contested ownership, in `output/HYB-FULL-V3.1-ROBUST/` (V3-OWN untouched) | Test 1,732,544 S1; validator `--check-ids` **PASS** | same ret-v3 test cache | LEGACY macro 0.99668 | LEGACY macro 0.97293 | LEGACY 0.98991 (−0.00025 vs V3-OWN); LOCO US→India 0.94362 (+0.0034), India→US 0.94612 (+0.0089); test: 5,843,248 edges, France −0.70% / India −0.12% / US −0.17% edges vs V3-OWN | minutes (post-hoc) | sha256 88dd2eeb8bcd2749… — DEC-042; public LB **0.985** |
+| SUB-HYB-FULL-V3.2-FR | 2026-09-27 | Pipeline | V3.1-ROBUST + generic Latin-diacritic folding of the CE input (484,438 test band pairs re-scored) in `output/HYB-FULL-V3.2-FR/` | Test; validator `--check-ids` **PASS** | same | — | — | LEGACY −0.0000016 (n.s.); accent stress +0.00216; 2,096 edges changed vs V3.1-ROBUST | ≈30 min | sha256 66061b9bc52d8ad7… — DEC-044 |
+| SUB-HYB-FULL-V4-DIRECT-ROBUST | 2026-09-27 | Pipeline | Frozen V3 + direct-evidence specialist LR blend (Stage-2 + BGE + p_direct) in the CE band, t=0.65, V3.1 gate, drop-contested ownership, in `output/HYB-FULL-V4-DIRECT-ROBUST/` | Test; validator `--check-ids` **PASS** | same | LEGACY macro 0.99670 | LEGACY macro 0.97384 | LEGACY 0.99019 (+0.00028 vs V3.1-ROBUST); LOCO US→India 0.94506 / India→US 0.94127 (+0.0026 / +0.0026 vs V3.1 rule) | ≈3 h incl. MiniLM | sha256 c4e4d8b4599f55bd… — **recommended**; DEC-043/044 |
 | HYB-FULL-V3-F/B | 2026-09-27 | Pipeline | + semantic target competition (7: best/second/margin/rank of bge-m3 combined cosine per target, name best/margin, strong competitors) + retrieval agreement (4: channels agreeing, best/mean rank, reverse top-5) | 250k FIT, LEGACY_DEV_V1, ret-v3 cache; Stage-1 LightGBM; control HYB3-N1 (0.97837) | 0.99132 | — | — | 0.97810 @ t=0.72; India 0.9750 / US 0.9801 | ≈16 min | Δ vs N1 −0.00028 [−0.00063, +0.00007]. REJECT |
 | HYB-FULL-V3-F/C | 2026-09-27 | Pipeline | B + cross-field (7: S1 name↔target address and target name↔S1 address token-set / partial ratio, bge-m3 name·addr cosines, max) | 250k FIT, LEGACY_DEV_V1, ret-v3 cache; Stage-1 LightGBM; control HYB3-N1 (0.97837) | 0.99132 | — | — | 0.97829 @ t=0.69; India 0.9757 / US 0.9800 | ≈16 min | Δ vs N1 −0.00008 [−0.00044, +0.00027]; vs B +0.00020 [−0.00013, +0.00053]. REJECT |
 
@@ -2696,3 +2698,98 @@ Model binaries and CE weights (7.4 GB) are kept on the server and not in git.
   - France −0.70% of edges, India −0.12%, US −0.17%: the gate acts mostly on the unseen country, as LOCO predicted.
 - The writer now uses `robust_v31.decode`. Regenerating V3-OWN through it is bit-identical (sha256 2cf2e7b8…).
 - `output/HYB-FULL-V3-OWN/` is untouched.
+
+### DEC-043 — HYB-FULL-V4 Dual Cross-Encoder + Direct-Evidence Specialist: MiniLM Rejected, Specialist Kept
+
+**Role:** Pipeline
+**Status:** accepted (reviewer V4 sprint directive, 2026-09-27 ~17:35 IST; V3.1-ROBUST public = **0.985**)
+
+**Band:** the V3 CE hard-set rule, 4.45% of LEGACY pairs. It holds 199/240 V3 false positives and 3,057/3,146 false negatives.
+
+**A — MiniLM second cross-encoder:**
+- Model: cross-encoder/mmarco-mMiniLMv2-L12-H384-v1, Apache-2.0, revision 1427fd652930e4ba29e8149678df786c240d8825.
+- Training: V3 hard-set folds and text; 1M pairs per fold; 23 min per fold on an A100.
+- Test scoring: 4,384,168 band pairs, about 20 min per model.
+- Band AUC on FIT OOF: Stage-2 0.99199, direct 0.99231, BGE 0.9871, MiniLM 0.98369.
+
+**B — direct-evidence specialist:**
+- 30 direct features: address numbers, suffixes, unit-like tokens, unmatched name/address tokens with IDF, raw / alpha / no-digit / LCS agreement.
+- 5 conflict flags, plus Stage-1, Stage-2 and BGE as inputs.
+- 3-fold OOF LightGBM; best iterations 879 / 626 / 491.
+
+**C — LR blends** (FIT OOF band only), LEGACY vs V3 at t = 0.67:
+
+| Blend | F0.5 | Δ | 95% CI |
+|---|---|---|---|
+| Stage-2 + BGE | 0.99011 | −0.00003 | [−0.00017, +0.00011] |
+| Stage-2 + MiniLM | 0.99013 | −0.00001 | [−0.00016, +0.00013] |
+| Stage-2 + BGE + MiniLM | 0.99007 | −0.00007 | [−0.00018, +0.00004] |
+| **Stage-2 + BGE + direct** | **0.99032** | **+0.00018** | [+0.00003, +0.00034] (FP fixed / new 31 / 33; FN fixed / new 138 / 34) |
+| Full blend | 0.99027 | +0.00013 | [−0.00004, +0.00029] |
+
+- **MiniLM is not complementary**, in-distribution or cross-domain (LOCO ≤ +0.0008, India→US −0.0007 with BGE). REJECTED.
+
+**Error analysis:**
+- 84% of V3's LEGACY false negatives are address-less targets; 97.6% belong to S1s that already have a true positive.
+- Among rejected address-less candidates, sibling-name agreement does not separate true from false (6.2% precision at ≥ 90),
+  because distinct same-name entities are common. This is inherent ambiguity; no collective fix was built.
+
+### DEC-044 — France-Style Diagnostics; Accent-Folded CE (V3.2-FR, Tiny); V4-DIRECT-ROBUST Is the Best Candidate
+
+**Role:** Pipeline
+**Status:** accepted (reviewer France-style augmentation directive, 2026-09-27 ~19:15 IST)
+
+**Style characterization** (unlabeled; `models/FRANCE-STYLE/style_stats.json`):
+- Test India/US equal train India/US on every measured dimension.
+- France differs materially:
+  - Latin accents in 38–39% of records (vs 0–7%).
+  - Hyphens in 83% of S1 records (region names).
+  - Unseen legal forms (sarl, sas, eurl, sa, sasu, sci).
+  - Shorter names.
+  - Casing.
+- France does not differ in missing-address rate (3.0%) or street-number position.
+- norm-v1 already strips accents, hyphens and case for every lexical feature; only the CE and the embeddings see raw text.
+
+**CE sensitivity probe** (V3 BGE fold 0, LEGACY band, base AUC 0.98742):
+
+| Transform | AUC drop |
+|---|---|
+| Accents on target | 0.0071 |
+| Target all caps | 0.0031 |
+| Hyphens / region-first order | ≈ 0 |
+| Legal-form drop | 0.0325 (identity-bearing in-domain; France rate not measurable without labels) |
+
+**The prescribed augmentation + retraining was NOT run.**
+- The measured nuisance can be removed at inference at no in-distribution cost.
+- CE fine-tuning plus full re-scoring would not fit before the deadline.
+
+**V3.2-FR** (generic Latin-diacritic folding of the CE input, both sides; `src/fr_fold.py`):
+
+| Check | Δ | 95% CI |
+|---|---|---|
+| LEGACY Stage-2 recompute: folded − V3 | −0.0000016 | [−0.000013, +0.0000076] |
+| Accent-noise stress test: V3 | −0.00217 | |
+| Accent-noise stress test: folding | recovers +0.00216 | [+0.00188, +0.00246] |
+
+- Test: 484,438 band pairs re-scored.
+- `output/HYB-FULL-V3.2-FR/` changes only 2,096 edges vs V3.1-ROBUST (France −479 net); validator PASS, sha256 66061b9bc52d8ad7….
+- Expected public effect is tiny.
+
+**V4-DIRECT-ROBUST** = Stage-2 + BGE + direct LR blend in the band, then threshold 0.65, the V3.1 gate (+0.2 where Stage-1 < 0.5),
+and drop-contested ownership.
+
+| | V3.1-ROBUST (public 0.985) | V4-DIRECT-ROBUST | Δ |
+|---|---|---|---|
+| LEGACY F0.5 | 0.98991 | 0.99019 | **+0.00028** [+0.00012, +0.00044] |
+| LEGACY macro precision / recall | 0.99667 / 0.97295 | 0.99670 / 0.97384 | |
+| LEGACY S1 with a missing-address true target | 0.95955 | 0.96056 | +0.001 |
+| LOCO US→India * | 0.94248 | 0.94506 | **+0.0026** |
+| LOCO India→US * | 0.93869 | 0.94127 | **+0.0026** |
+
+\* One consistent method: thresholds tuned on source-country FIT OOF, source-only components; see `models/HYB-FULL-V4/loco_v4.json`.
+Without the gate the blend is worse than V3.1 on LOCO, so the gate and the specialist are complementary.
+
+**Test file** `output/HYB-FULL-V4-DIRECT-ROBUST/`: validator `--check-ids` PASS, sha256 c4e4d8b4599f55bd….
+- 5,844,516 edges; vs V3.1-ROBUST −5,824 / +7,092.
+- France −1,571 net, India +758, US +2,081: tighter under shift, more recall in-distribution, as LOCO and LEGACY predict.
+- **Recommended over V3.1-ROBUST.** Expected public Δ ≈ +0.0006 (85% × +0.00028 + 15% × +0.0026); V3.1-ROBUST (0.985) is the fallback.

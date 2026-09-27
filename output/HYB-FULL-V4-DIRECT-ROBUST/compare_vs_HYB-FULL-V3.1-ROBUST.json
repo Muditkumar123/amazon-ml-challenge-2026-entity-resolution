@@ -1,0 +1,133 @@
+{
+  "old": "output/HYB-FULL-V3.1-ROBUST",
+  "new": "output/HYB-FULL-V4-DIRECT-ROBUST",
+  "overall": {
+    "old": {
+      "s1": 1732544,
+      "empty": 99905,
+      "empty_rate": 0.057663759188799825,
+      "non_empty": 1632639,
+      "edges": 5843248,
+      "mean": 3.3726404639651286,
+      "median": 3.0,
+      "p95": 6.0,
+      "max": 11
+    },
+    "new": {
+      "s1": 1732544,
+      "empty": 99863,
+      "empty_rate": 0.057639517380222376,
+      "non_empty": 1632681,
+      "edges": 5844516,
+      "mean": 3.3733723357098,
+      "median": 3.0,
+      "p95": 6.0,
+      "max": 11
+    }
+  },
+  "by_country": {
+    "France": {
+      "old": {
+        "s1": 259452,
+        "empty": 14408,
+        "empty_rate": 0.05553242989069269,
+        "non_empty": 245044,
+        "edges": 874078,
+        "mean": 3.3689391486671907,
+        "median": 3.0,
+        "p95": 6.0,
+        "max": 11
+      },
+      "new": {
+        "s1": 259452,
+        "empty": 14452,
+        "empty_rate": 0.055702018099687035,
+        "non_empty": 245000,
+        "edges": 872507,
+        "mean": 3.3628840787505974,
+        "median": 3.0,
+        "p95": 6.0,
+        "max": 11
+      },
+      "s1_prediction_changed": 10048
+    },
+    "India": {
+      "old": {
+        "s1": 809986,
+        "empty": 47220,
+        "empty_rate": 0.05829730390401809,
+        "non_empty": 762766,
+        "edges": 2723336,
+        "mean": 3.362201321998158,
+        "median": 3.0,
+        "p95": 6.0,
+        "max": 11
+      },
+      "new": {
+        "s1": 809986,
+        "empty": 47189,
+        "empty_rate": 0.05825903163758386,
+        "non_empty": 762797,
+        "edges": 2724094,
+        "mean": 3.363137140641937,
+        "median": 3.0,
+        "p95": 6.0,
+        "max": 11
+      },
+      "s1_prediction_changed": 141713
+    },
+    "US": {
+      "old": {
+        "s1": 663106,
+        "empty": 38277,
+        "empty_rate": 0.05772380283091994,
+        "non_empty": 624829,
+        "edges": 2245834,
+        "mean": 3.3868401130437666,
+        "median": 3.0,
+        "p95": 6.0,
+        "max": 11
+      },
+      "new": {
+        "s1": 663106,
+        "empty": 38222,
+        "empty_rate": 0.05764085983236466,
+        "non_empty": 624884,
+        "edges": 2247915,
+        "mean": 3.389978374498195,
+        "median": 3.0,
+        "p95": 6.0,
+        "max": 11
+      },
+      "s1_prediction_changed": 36483
+    }
+  },
+  "edges": {
+    "old": 5843248,
+    "new": 5844516,
+    "common": 5837424,
+    "only_old": 5824,
+    "only_new": 7092,
+    "jaccard": 0.9977922650649363
+  },
+  "s1_prediction_changed": 188244,
+  "empty_transitions": {
+    "empty_to_nonempty": 248,
+    "nonempty_to_empty": 206
+  },
+  "collisions": {
+    "old": {
+      "targets_with_multiple_s1": 0,
+      "excess_assignments": 0
+    },
+    "new": {
+      "targets_with_multiple_s1": 0,
+      "excess_assignments": 0
+    }
+  },
+  "candidate_pairs_identical": false,
+  "candidate_pairs_sha256": {
+    "old": "fee53196445545933b514fc06cc32aed5da10ab34df83154debc51fa0db1e20a",
+    "new": "ec83d5903667f9ab7601d8a4db07f92073bffea57637c2a505e41a2e441faf6c"
+  }
+}

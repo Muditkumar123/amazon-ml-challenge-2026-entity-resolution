@@ -1,9 +1,19 @@
 {
   "US->India": {
+    "V3_BASE+drop": {
+      "f0_5": 0.9399522229307044,
+      "threshold_from_source": 0.68,
+      "target_oracle_f0_5": NaN
+    },
     "V3_BASE": {
       "threshold_from_source": 0.68,
       "f0_5": 0.9397477136495213,
       "target_oracle_f0_5": 0.9415783278683048
+    },
+    "stage2_bge+drop": {
+      "f0_5": 0.9403514980946281,
+      "threshold_from_source": 0.69,
+      "target_oracle_f0_5": NaN
     },
     "stage2_bge": {
       "threshold_from_source": 0.69,
@@ -15,6 +25,11 @@
         0.0006582191100631082
       ]
     },
+    "stage2_minilm+drop": {
+      "f0_5": 0.9403599542194806,
+      "threshold_from_source": 0.69,
+      "target_oracle_f0_5": NaN
+    },
     "stage2_minilm": {
       "threshold_from_source": 0.69,
       "f0_5": 0.940173591116082,
@@ -24,6 +39,11 @@
         0.0002083169663795291,
         0.0006505450274378653
       ]
+    },
+    "stage2_bge_minilm+drop": {
+      "f0_5": 0.9407364465435818,
+      "threshold_from_source": 0.69,
+      "target_oracle_f0_5": NaN
     },
     "stage2_bge_minilm": {
       "threshold_from_source": 0.69,
@@ -35,6 +55,11 @@
         0.0012483168700460992
       ]
     },
+    "stage2_bge_direct+drop": {
+      "f0_5": 0.9412187036258232,
+      "threshold_from_source": 0.65,
+      "target_oracle_f0_5": NaN
+    },
     "stage2_bge_direct": {
       "threshold_from_source": 0.65,
       "f0_5": 0.94084454061629,
@@ -45,6 +70,11 @@
         0.0019886131044305824
       ]
     },
+    "full_blend+drop": {
+      "f0_5": 0.9404573186851145,
+      "threshold_from_source": 0.63,
+      "target_oracle_f0_5": NaN
+    },
     "full_blend": {
       "threshold_from_source": 0.63,
       "f0_5": 0.940075993187244,
@@ -54,13 +84,68 @@
         -0.0006522664346547057,
         0.0012413472030742662
       ]
+    },
+    "V3_BASE+gate+drop": {
+      "f0_5": 0.9424779356853774,
+      "threshold_from_source": 0.61,
+      "target_oracle_f0_5": NaN
+    },
+    "V3_BASE+gate": {
+      "threshold_from_source": 0.61,
+      "f0_5": 0.942396025800335,
+      "target_oracle_f0_5": 0.9435664855638449,
+      "delta_vs_v3": 0.0026483121508138405,
+      "ci95": [
+        0.001704445242716002,
+        0.0036288922263973456
+      ]
+    },
+    "stage2_bge_direct+gate+drop": {
+      "f0_5": 0.9450637752621465,
+      "threshold_from_source": 0.63,
+      "target_oracle_f0_5": NaN
+    },
+    "stage2_bge_direct+gate": {
+      "threshold_from_source": 0.63,
+      "f0_5": 0.9449272716468442,
+      "target_oracle_f0_5": 0.946124955099889,
+      "delta_vs_v3": 0.005179557997323088,
+      "ci95": [
+        0.004093031284959725,
+        0.006291735029213711
+      ]
+    },
+    "full_blend+gate+drop": {
+      "f0_5": 0.9443273757273271,
+      "threshold_from_source": 0.6,
+      "target_oracle_f0_5": NaN
+    },
+    "full_blend+gate": {
+      "threshold_from_source": 0.6,
+      "f0_5": 0.9441908721120251,
+      "target_oracle_f0_5": 0.9465943508477384,
+      "delta_vs_v3": 0.0044431584625038,
+      "ci95": [
+        0.0033920435321224025,
+        0.005523209658468612
+      ]
     }
   },
   "India->US": {
+    "V3_BASE+drop": {
+      "f0_5": 0.9330124762228796,
+      "threshold_from_source": 0.68,
+      "target_oracle_f0_5": NaN
+    },
     "V3_BASE": {
       "threshold_from_source": 0.68,
       "f0_5": 0.9330124762228796,
       "target_oracle_f0_5": 0.9575271050984594
+    },
+    "stage2_bge+drop": {
+      "f0_5": 0.9320030180090049,
+      "threshold_from_source": 0.67,
+      "target_oracle_f0_5": NaN
     },
     "stage2_bge": {
       "threshold_from_source": 0.67,
@@ -72,6 +157,11 @@
         -0.0007371053718729771
       ]
     },
+    "stage2_minilm+drop": {
+      "f0_5": 0.9336166654070903,
+      "threshold_from_source": 0.7,
+      "target_oracle_f0_5": NaN
+    },
     "stage2_minilm": {
       "threshold_from_source": 0.7,
       "f0_5": 0.9336166654070903,
@@ -81,6 +171,11 @@
         0.0002693888591122332,
         0.0009470414345114203
       ]
+    },
+    "stage2_bge_minilm+drop": {
+      "f0_5": 0.9322806031170653,
+      "threshold_from_source": 0.7,
+      "target_oracle_f0_5": NaN
     },
     "stage2_bge_minilm": {
       "threshold_from_source": 0.7,
@@ -92,6 +187,11 @@
         -0.0002537554383535987
       ]
     },
+    "stage2_bge_direct+drop": {
+      "f0_5": 0.9382927655826836,
+      "threshold_from_source": 0.72,
+      "target_oracle_f0_5": NaN
+    },
     "stage2_bge_direct": {
       "threshold_from_source": 0.72,
       "f0_5": 0.9382927655826836,
@@ -102,6 +202,11 @@
         0.005999159948035087
       ]
     },
+    "full_blend+drop": {
+      "f0_5": 0.9359641649863577,
+      "threshold_from_source": 0.72,
+      "target_oracle_f0_5": NaN
+    },
     "full_blend": {
       "threshold_from_source": 0.72,
       "f0_5": 0.9359641649863577,
@@ -110,6 +215,51 @@
       "ci95": [
         0.002259039930934085,
         0.0036602338044836105
+      ]
+    },
+    "V3_BASE+gate+drop": {
+      "f0_5": 0.9386902021488102,
+      "threshold_from_source": 0.64,
+      "target_oracle_f0_5": NaN
+    },
+    "V3_BASE+gate": {
+      "threshold_from_source": 0.64,
+      "f0_5": 0.9386902021488102,
+      "target_oracle_f0_5": 0.9580737658975725,
+      "delta_vs_v3": 0.005677725925930602,
+      "ci95": [
+        0.004924949539385835,
+        0.006457470974500251
+      ]
+    },
+    "stage2_bge_direct+gate+drop": {
+      "f0_5": 0.9412681640066284,
+      "threshold_from_source": 0.65,
+      "target_oracle_f0_5": NaN
+    },
+    "stage2_bge_direct+gate": {
+      "threshold_from_source": 0.65,
+      "f0_5": 0.9412681640066284,
+      "target_oracle_f0_5": 0.9590365967247872,
+      "delta_vs_v3": 0.008255687783748777,
+      "ci95": [
+        0.007401180962587184,
+        0.009136764537344038
+      ]
+    },
+    "full_blend+gate+drop": {
+      "f0_5": 0.9350123150395026,
+      "threshold_from_source": 0.58,
+      "target_oracle_f0_5": NaN
+    },
+    "full_blend+gate": {
+      "threshold_from_source": 0.58,
+      "f0_5": 0.9350123150395026,
+      "target_oracle_f0_5": 0.9580641420780569,
+      "delta_vs_v3": 0.0019998388166229237,
+      "ci95": [
+        0.001178901510923537,
+        0.0028274607790870956
       ]
     }
   }
