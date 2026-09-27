@@ -107,6 +107,7 @@ not evaluated on AUDIT_V2 (closed). EXP-005F remains the verified reference and 
 | HYB-STACK-N | 2026-09-26 | Pipeline | Neural stack: Stage-1 LightGBM + XGBoost on feat-v2 + 3 bge-m3 cosines (3-fold OOF) → Stage-2 LightGBM (+29 collective features) → independent threshold | ablation scale (250k FIT), LEGACY_DEV_V1; every pair out-of-sample scored | 0.98362 (39.9 cands/S1) | pair 0.9931 / macro 0.9876 | pair 0.9519 / macro 0.9527 | **0.97687** @ t=0.68 (cross-fitted 0.97675); singleton **0.9771**; India **0.9713** / US 0.9806 | Stage-1 ≈20 min, Stage-1 predict (88M pairs) ≈20 min, Stage-2 ≈15 min | vs neural Stage-1 LGB +0.00152 [+0.00105, +0.00198]; **vs classical stack-v1 +0.00159 [+0.00117, +0.00202]** (India +0.0030 / US +0.0007); **vs EXP-005F (full-FIT reference) +0.01534 [+0.01444, +0.01625]** (India +0.0280 / US +0.0070 / singleton +0.0268). Global assignment on it: D +0.0001 [+0.00001, +0.00019], negligible; 137 colliding targets under A. BEST CURRENT PIPELINE |
 | HYB-STACK-NCE | 2026-09-27 | Pipeline | Neural stack + hard-pair cross-encoder (bge-reranker-v2-m3, Apache-2.0, 568M; 3-fold OOF on 566,603 hard pairs; 3 Stage-2 features) | 250k FIT, LEGACY_DEV_V1; ret-v2 | 0.98362 | pair **0.9984** / macro 0.9950 | pair 0.9644 / macro 0.9656 | **0.98635** @ t=0.74 (cross-fitted 0.98632); singleton **0.9906**; India 0.98278 / US 0.98871 | CE ≈25 min/fold (1 A100) | vs stack-n **+0.00948** [+0.00892, +0.01006]; 2,293 of 5,488 missed true pairs recovered (134 lost); FP 1,143 → 259. LOCO (Stage-1 + source-only CE) vs neural: US→India +0.0257, India→US +0.0037 (DEC-038). KEEP |
 | HYB3-N1 | 2026-09-27 | Pipeline | ret-v3 model-level check: Stage-1 LightGBM with N1 features on the ret-v3 cache (36d0ed0845b2, 107.4M pairs) | 250k FIT, LEGACY_DEV_V1 | **0.99132** (48.6 cands/S1) | pair 0.9928 / macro 0.9890 | pair 0.9538 / macro 0.9542 | **0.97837** @ t=0.70 (cross-fitted 0.97830); singleton 0.9648; India 0.9758 / US 0.9801 | train 973 s; 19.4 GB | vs ret-v2 N1 (0.97535) **+0.00302** [+0.00254, +0.00353]; India +0.0066 / US +0.0006; singleton +0.0015. ret-v3 KEEP |
+| HYB-FULL-1 | 2026-09-27 | Pipeline | Full FIT_POOL (1,765,458 S1) hybrid on ret-v2: Stage-1 LightGBM (feat-v2 + bge-m3, 3-fold S1 OOF; non-FIT S1s = mean of fold models) → Stage-2 LightGBM (LightGBM-only collective features; XGBoost dropped, DEC-038). No cross-encoder | LEGACY_DEV_V1; no AUDIT_V2 | 0.98362 (39.9 cands/S1) | pair 0.9951 / macro 0.9901 | pair 0.9549 / macro 0.9558 | **0.97978** @ t=0.71 (cross-fitted 0.97955); singleton 0.9844; India 0.97505 / US 0.98291. Stage-1 LGB alone 0.97781 @ t=0.75 | Stage-1 folds 5,618 / 5,936 / 7,902 s (best iter 5,147 / 5,554 / 7,008); Stage-2 4,034 s (best iter 2,775, 70.4M rows), peak 104 GB; OOF sides 2.6 GB | vs 250k stack-n +0.00291 [+0.00250, +0.00333] (India +0.0038 / US +0.0024); vs EXP-005F **+0.01825** [+0.01738, +0.01913] (India +0.0317 / US +0.0093). The stage1_xgb / stage1_mean rows in `evaluation.json` are empty placeholders (no XGBoost) |
 
 ## Decision History
 
@@ -2413,3 +2414,50 @@ target competitor margin < 0.1, OR a cross-script name / target address ≤ 2 to
   fixed.
 - The full-scale LightGBM fold 1 relaunch used 24 threads (folds 0 and 2 used 21);
   this affects float rounding only.
+
+### DEC-039 — HYB-FULL-1 Complete; Phase-2 Directive Closed; HYB-FULL-V3 Starts
+
+**Role:** Pipeline
+**Status:** accepted
+
+**HYB-FULL-1 (Phase-2 Step 2):** full FIT_POOL, ret-v2, LightGBM-only stack.
+- LEGACY_DEV_V1 **0.97978**:
+  - vs 250k stack-n: +0.00291 [+0.00250, +0.00333].
+  - vs EXP-005F: +0.01825 [+0.01738, +0.01913].
+- The 250k → full gain of the stack (+0.0029) is consistent with the corrected
+  classical scale gain (+0.0027, DEC-034).
+- Stage-1 alone: 0.97781.
+- Costs: 3 folds of 1.6–2.2 h each (21–24 threads; the first attempt at 3 concurrent
+  folds hit the OOM killer), Stage-2 1.1 h at 104 GB peak (pandas loader).
+
+**Phase-2 directive summary (Steps 1–8):**
+
+| Step | Component | Result | Verdict |
+|---|---|---|---|
+| 1 | XGBoost | +0.00025 (not credible) | DROPPED (DEC-038) |
+| 2 | HYB-FULL-1 | 0.97978 | done |
+| 3 | ret-v3 | recall 0.99109 at retrieval level; +0.00302 at model level | KEEP (DEC-035) |
+| 4 | Address-poor features | no gain | REJECT (DEC-036) |
+| 5 | Hard-pair cross-encoder | +0.00948 at 250k (0.98635) | KEEP (DEC-037) |
+| 6 | Calibration | not run separately | carried into HYB-FULL-V3 Phase 7 (entity-disjoint FIT calibration) |
+| 7 | Cross-encoder LOCO gate | passed (DEC-038) | — |
+| 8 | Internal target | 250k STACK-NCE 0.98635 already clears ≈0.983 on LEGACY | full-scale confirmation is HYB-FULL-V3 |
+
+**HYB-FULL-V3 (queued directive) starts now.** Planned composition and why:
+
+| Component | Status | Reason / source |
+|---|---|---|
+| ret-v3 (recall 0.99132) | IN | +0.0030 at model level |
+| FIT-only token map tmap-v1 | IN | unchanged, learned on FIT only |
+| 52 base + 21 ret-v3 retrieval + 14 competition + 3 bge-m3 features | IN | proven |
+| Semantic target competition, retrieval agreement, cross-field features | pending | added only if a 250k ablation on ret-v3 shows credible gain |
+| Address-quality interactions | OUT | rejected in DEC-036 |
+| XGBoost | OUT | DEC-038 |
+| Generic transliteration | OUT | never tested; the learned map is kept |
+| Stage-1 LightGBM | IN | 3-fold S1 OOF, memory-lean loader (`src/stack_v3.py`) |
+| Cross-encoder | IN | OOF, retrained on the ret-v3 hard set, weights saved for test |
+| Stage-2 LightGBM | IN | 3-fold cross-fit |
+| Isotonic / Platt calibration | to test | fitted on FIT OOF only |
+| Expected-F0.5 decoder vs global threshold | to test | `src/decoder.py`, brute-force tested |
+| Ownership check | to test | after decoding |
+| LOCO | to run | robustness of the final architecture |

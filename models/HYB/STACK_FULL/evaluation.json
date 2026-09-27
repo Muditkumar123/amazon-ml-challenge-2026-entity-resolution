@@ -1,0 +1,111 @@
+{
+  "metrics": {
+    "stage1_lgb": {
+      "threshold": 0.75,
+      "macro_f0_5": 0.97780591044152,
+      "macro_precision": 0.9901958968253968,
+      "macro_recall": 0.9493402857142859,
+      "pair_precision": 0.9950142709661748,
+      "pair_recall": 0.948419773095624,
+      "singleton_accuracy": 0.9727965179542981,
+      "cross_fitted": 0.9774795872748102,
+      "by_country": {
+        "India": 0.9723599022500181,
+        "US": 0.981412442461956
+      }
+    },
+    "stage1_xgb": {
+      "threshold": 0.05,
+      "macro_f0_5": 0.05514,
+      "macro_precision": 0.05514,
+      "macro_recall": 0.05514,
+      "pair_precision": 0.0,
+      "pair_recall": 0.0,
+      "singleton_accuracy": 1.0,
+      "cross_fitted": 0.05514,
+      "by_country": {
+        "India": 0.055471887550200806,
+        "US": 0.054920212765957446
+      }
+    },
+    "stage1_mean": {
+      "threshold": 0.05,
+      "macro_f0_5": 0.05514,
+      "macro_precision": 0.05514,
+      "macro_recall": 0.05514,
+      "pair_precision": 0.0,
+      "pair_recall": 0.0,
+      "singleton_accuracy": 1.0,
+      "cross_fitted": 0.05514,
+      "by_country": {
+        "India": 0.055471887550200806,
+        "US": 0.054920212765957446
+      }
+    },
+    "stage2": {
+      "threshold": 0.71,
+      "macro_f0_5": 0.9797813319558047,
+      "macro_precision": 0.9900972222222222,
+      "macro_recall": 0.9558137301587302,
+      "pair_precision": 0.9951499064969536,
+      "pair_recall": 0.9548853901366057,
+      "singleton_accuracy": 0.9844033369604642,
+      "cross_fitted": 0.9795540052712203,
+      "by_country": {
+        "India": 0.9750529251989497,
+        "US": 0.9829126438772327
+      }
+    }
+  },
+  "comparisons": {
+    "stage2 - stage1_lgb": {
+      "delta": 0.0019754215142847066,
+      "ci95": [
+        0.0015817305916306268,
+        0.0023710894668393496
+      ],
+      "india": 0.0026930229489316457,
+      "us": 0.0015002014152764942,
+      "singleton": 0.011606819006166122
+    },
+    "stage1_xgb - stage1_lgb": {
+      "delta": -0.9226659104415199,
+      "ci95": [
+        -0.9248100657744344,
+        -0.9204706063270089
+      ],
+      "india": -0.9168880146998174,
+      "us": -0.9264922296959985,
+      "singleton": 0.02720348204570185
+    },
+    "stage1_mean - stage1_lgb": {
+      "delta": -0.9226659104415199,
+      "ci95": [
+        -0.9248100657744344,
+        -0.9204706063270089
+      ],
+      "india": -0.9168880146998174,
+      "us": -0.9264922296959985,
+      "singleton": 0.02720348204570185
+    },
+    "stage2 - stage1_mean": {
+      "delta": 0.9246413319558048,
+      "ci95": [
+        0.9224624457747467,
+        0.9267648745246437
+      ],
+      "india": 0.9195810376487489,
+      "us": 0.9279924311112752,
+      "singleton": -0.015596663039535727
+    }
+  },
+  "disagreement": {
+    "STAGE1_CORRECT_STAGE2_WRONG": 349,
+    "STAGE2_CORRECT_STAGE1_WRONG": 1483,
+    "BOTH_WRONG": 5420,
+    "LGB_CORRECT_XGB_WRONG": 163849,
+    "XGB_CORRECT_LGB_WRONG": 821,
+    "stage2_fixes_false_positives": 186,
+    "stage2_fixes_false_negatives": 1297
+  }
+}
