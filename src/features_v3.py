@@ -23,7 +23,6 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from .hybrid import _config, _files, side_dir
 from .preprocessing import load_normalized
 
 SEMCOMP_FEATURES = ["tgt_best_sem", "tgt_second_sem", "tgt_sem_margin", "tgt_sem_rank", "tgt_best_semname",
@@ -36,6 +35,8 @@ RANK_COLUMNS = ["rank_addr_word", "rank_name_addr_word", "rank_char3_addr", "rev
 
 
 def _write(name: str, parts, table: pd.DataFrame, sizes) -> None:
+    from .hybrid import _config, _files, side_dir  # lazy: hybrid imports this module
+
     config = _config()
     out = side_dir(config, name)
     out.mkdir(parents=True, exist_ok=True)
@@ -47,6 +48,8 @@ def _write(name: str, parts, table: pd.DataFrame, sizes) -> None:
 
 
 def build_competition_sem() -> dict:
+    from .hybrid import _config, _files, side_dir  # lazy: hybrid imports this module
+
     from .stacking import _group_best_second
 
     config = _config()
@@ -69,6 +72,8 @@ def build_competition_sem() -> dict:
 
 
 def build_retderived() -> dict:
+    from .hybrid import _config, _files, side_dir  # lazy: hybrid imports this module
+
     config = _config()
     out = side_dir(config, "retderived")
     out.mkdir(parents=True, exist_ok=True)
@@ -86,6 +91,8 @@ def build_retderived() -> dict:
 
 
 def build_crossfield(workers: int = 12) -> dict:
+    from .hybrid import _config, _files, side_dir  # lazy: hybrid imports this module
+
     from rapidfuzz import fuzz
     from rapidfuzz.process import cpdist
 

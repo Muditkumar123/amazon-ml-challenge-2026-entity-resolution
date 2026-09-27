@@ -108,6 +108,8 @@ not evaluated on AUDIT_V2 (closed). EXP-005F remains the verified reference and 
 | HYB-STACK-NCE | 2026-09-27 | Pipeline | Neural stack + hard-pair cross-encoder (bge-reranker-v2-m3, Apache-2.0, 568M; 3-fold OOF on 566,603 hard pairs; 3 Stage-2 features) | 250k FIT, LEGACY_DEV_V1; ret-v2 | 0.98362 | pair **0.9984** / macro 0.9950 | pair 0.9644 / macro 0.9656 | **0.98635** @ t=0.74 (cross-fitted 0.98632); singleton **0.9906**; India 0.98278 / US 0.98871 | CE ≈25 min/fold (1 A100) | vs stack-n **+0.00948** [+0.00892, +0.01006]; 2,293 of 5,488 missed true pairs recovered (134 lost); FP 1,143 → 259. LOCO (Stage-1 + source-only CE) vs neural: US→India +0.0257, India→US +0.0037 (DEC-038). KEEP |
 | HYB3-N1 | 2026-09-27 | Pipeline | ret-v3 model-level check: Stage-1 LightGBM with N1 features on the ret-v3 cache (36d0ed0845b2, 107.4M pairs) | 250k FIT, LEGACY_DEV_V1 | **0.99132** (48.6 cands/S1) | pair 0.9928 / macro 0.9890 | pair 0.9538 / macro 0.9542 | **0.97837** @ t=0.70 (cross-fitted 0.97830); singleton 0.9648; India 0.9758 / US 0.9801 | train 973 s; 19.4 GB | vs ret-v2 N1 (0.97535) **+0.00302** [+0.00254, +0.00353]; India +0.0066 / US +0.0006; singleton +0.0015. ret-v3 KEEP |
 | HYB-FULL-1 | 2026-09-27 | Pipeline | Full FIT_POOL (1,765,458 S1) hybrid on ret-v2: Stage-1 LightGBM (feat-v2 + bge-m3, 3-fold S1 OOF; non-FIT S1s = mean of fold models) → Stage-2 LightGBM (LightGBM-only collective features; XGBoost dropped, DEC-038). No cross-encoder | LEGACY_DEV_V1; no AUDIT_V2 | 0.98362 (39.9 cands/S1) | pair 0.9951 / macro 0.9901 | pair 0.9549 / macro 0.9558 | **0.97978** @ t=0.71 (cross-fitted 0.97955); singleton 0.9844; India 0.97505 / US 0.98291. Stage-1 LGB alone 0.97781 @ t=0.75 | Stage-1 folds 5,618 / 5,936 / 7,902 s (best iter 5,147 / 5,554 / 7,008); Stage-2 4,034 s (best iter 2,775, 70.4M rows), peak 104 GB; OOF sides 2.6 GB | vs 250k stack-n +0.00291 [+0.00250, +0.00333] (India +0.0038 / US +0.0024); vs EXP-005F **+0.01825** [+0.01738, +0.01913] (India +0.0317 / US +0.0093). The stage1_xgb / stage1_mean rows in `evaluation.json` are empty placeholders (no XGBoost) |
+| HYB-FULL-V3-F/B | 2026-09-27 | Pipeline | + semantic target competition (7: best/second/margin/rank of bge-m3 combined cosine per target, name best/margin, strong competitors) + retrieval agreement (4: channels agreeing, best/mean rank, reverse top-5) | 250k FIT, LEGACY_DEV_V1, ret-v3 cache; Stage-1 LightGBM; control HYB3-N1 (0.97837) | 0.99132 | — | — | 0.97810 @ t=0.72; India 0.9750 / US 0.9801 | ≈16 min | Δ vs N1 −0.00028 [−0.00063, +0.00007]. REJECT |
+| HYB-FULL-V3-F/C | 2026-09-27 | Pipeline | B + cross-field (7: S1 name↔target address and target name↔S1 address token-set / partial ratio, bge-m3 name·addr cosines, max) | 250k FIT, LEGACY_DEV_V1, ret-v3 cache; Stage-1 LightGBM; control HYB3-N1 (0.97837) | 0.99132 | — | — | 0.97829 @ t=0.69; India 0.9757 / US 0.9800 | ≈16 min | Δ vs N1 −0.00008 [−0.00044, +0.00027]; vs B +0.00020 [−0.00013, +0.00053]. REJECT |
 
 ## Decision History
 
@@ -2461,3 +2463,18 @@ target competitor margin < 0.1, OR a cross-script name / target address ≤ 2 to
 | Expected-F0.5 decoder vs global threshold | to test | `src/decoder.py`, brute-force tested |
 | Ownership check | to test | after decoding |
 | LOCO | to run | robustness of the final architecture |
+
+## HYB-FULL-V3
+
+| Item | Value |
+|---|---|
+| NORMALIZATION_VERSION | norm-v1 + tmap-v1 (1,282 FIT-only Indic→Latin maps; used by the mapped retrieval channel) |
+| RETRIEVAL_VERSION | **ret-v3** = ret-v2 ∪ bge-m3 neural reverse (combined top-3 ≤50/S1, name top-1 ≤3/S1); cache 36d0ed0845b2, 107.4M pairs |
+| CANDIDATE_RECALL (LEGACY_DEV_V1) | **0.99132** (ret-v2 0.98362); 1,330 of 2,829 ret-v2 misses recovered, 0 lost, 1,499 remain; mean 48.6 / median 46 / p95 73 / max 159 cands per S1; India 0.9868, US 0.9943, Indic↔Latin 0.9769, missing address 0.9132 |
+| FEATURE_VERSION | **feat-v3** = 52 base + 21 ret-v3 retrieval + 14 target competition + 3 bge-m3 cosines = **90**. Semantic competition, retrieval agreement and cross-field were tested and REJECTED (no credible gain; rows above); address-quality interactions were rejected earlier (DEC-036) |
+| STAGE1_LGB_VERSION | LightGBM (DEC-011 params, 10k cap), 3-fold S1-level OOF over FIT_POOL, memory-lean loader; non-FIT S1 = mean of 3 fold models — running |
+| STAGE1_XGB_VERSION | DROPPED (DEC-038) |
+| OOF_VERSION / STAGE2_VERSION / CALIBRATION_VERSION / DECODER_VERSION | pending |
+| LEGACY_DEV_SCORE / LOCO_RESULTS | pending |
+| AUDIT_V2_STATUS | CLOSED (not touched) |
+| FINAL_GATE_STATUS | SEALED |
