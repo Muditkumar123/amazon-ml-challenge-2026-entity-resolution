@@ -35,3 +35,5 @@ catboost_info/
 models/**/*.txt
 models/**/xgb_*.json
 models/**/model_fold*/
+MoonWalkers_submission/output/
+MoonWalkers_submission.zip

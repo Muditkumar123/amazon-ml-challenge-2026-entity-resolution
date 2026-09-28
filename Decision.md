@@ -2895,3 +2895,167 @@ A rescue may only add pairs rejected by V4-DIRECT-ROBUST in the CE band, and onl
 
 **Decision:** fails the Step-2/5 signal test. STOP. No CE core-name rescoring, no LOCO, no test file.
 **The uploaded 0.985378 submission (V4-DIRECT-ROBUST) remains final.**
+
+### AUDIT-005 — Independent Endgame Inference Audit: Implementation Correct; Rule Sweep STOP
+
+**Role:** Independent validation/audit
+**Status:** complete; no production or frozen pipeline artifact modified
+
+**Protocol:**
+- Frozen base: HYB-FULL-V4-DIRECT-ROBUST, public 0.985378.
+- Rule fitting: deterministic 499,789-S1 FIT OOF sample (the same population size and
+  selection used by the source-threshold control), 24,340,259 cached candidate rows.
+- Independent checks: 50,000 LEGACY S1s / 2,431,492 cached rows and existing LOCO
+  predictions. Only FIT_POOL and LEGACY_DEV_V1 roles were selected.
+- No model fitting, transformer/embedding run, candidate regeneration, external data,
+  country-specific rule, AUDIT_V2, FINAL_GATE_V2, or public-LB tuning.
+- Code and complete machine-readable results:
+  `analysis/inference_rule_audit.py` and
+  `models/INF-RULE-SWEEP/report.{json,md}`.
+
+**Implementation audit — BUG_FOUND: NO:**
+- The exact test path reads frozen V4 direct-blend scores, accepts raw score >= 0.65,
+  raises the cut to 0.85 exactly where Stage-1 < 0.5, then drops every accepted
+  claim to any target claimed by multiple S1s.
+- S2 and S3 use identical logic. Rows are stably sorted by descending score inside
+  S1 before joining target IDs. S1s with no kept candidate receive an empty string.
+- Independent replay of all 88,700,966 test candidate rows exactly reproduced every
+  ordered row in the frozen TSV:
+  - 5,866,878 clear the raw 0.65 threshold.
+  - 21,550 are removed by the disagreement gate.
+  - 5,845,328 remain before ownership.
+  - 304 targets have 812 contested claims; drop-contested removes all 812.
+  - Final = 5,844,516 edges, exactly matching the frozen file.
+- Duplicate accepted candidate pairs: 0. Duplicate targets within an S1: 0. Targets
+  emitted by multiple S1s: 0. Mismatched replay rows: 0.
+- Frozen TSV sha256:
+  `c4e4d8b4599f55bde4126765a17a3a5f9a8a0bf7b50d941b977f53df7f99f3ce`.
+- Evaluation caveat, not a decoder bug: subset-only LEGACY ownership cannot observe
+  claimants outside LEGACY, whereas test ownership is population-wide. The prior
+  all-train ownership audit found this effect negligible.
+
+**Source calibration / Rule 1:**
+- Pair behavior at current t=0.65 is nearly identical: S2 precision/recall
+  0.99853/0.98108; S3 0.99866/0.98087. Positive and negative quantiles match to
+  three decimals.
+- Independent FIT search reproduces t_S2=0.62, t_S3=0.61 versus best global t=0.61.
+  Source-specific gain over FIT-global is only +0.000003621.
+- Frozen LEGACY: 0.990169301 versus base 0.990187659, delta -0.000018358.
+- Existing exact V4 LOCO source-threshold deltas: US→India -0.000008739;
+  India→US +0.002134412. The latter comes from a source-FIT gain of only
+  +0.000001841 and is not credible promotion evidence.
+
+**Rule 2 — within-source margin veto:**
+- Best FIT rule: top score within 0.07 of threshold and top/second margin <=0.05,
+  unless strong direct evidence exists.
+- FIT: 3 FP removed, 6 TP lost; removal precision 33.3%; delta +0.000000208.
+- LEGACY: no pair changed; delta 0. LOCO proxy deltas: -0.000130 / +0.000030.
+- No systematic accepted-low-margin error exists at useful scale.
+
+**Rule 3 — numeric-conflict veto:**
+- Least harmful FIT choice still requires essentially exact name evidence
+  (name-token-set >=99), primary numeric conflict, and address cosine <0.30.
+- FIT: 28 FP removed, **3,179 TP lost**, removal precision 0.87%; delta
+  -0.000631771.
+- LEGACY: 2 FP removed, 305 TP lost, removal precision 0.65%; delta
+  -0.000581383.
+- Numeric disagreements are overwhelmingly legitimate noisy-address matches. REJECT.
+
+**Rule 4 — anchored high-precision rescue:**
+- The strictest selected FIT rule (full normalized name exact + shared 4–8 digit
+  token + address cosine >=0.60 + score >=0.20) rescues 1 TP / 0 FP: nominal 100%
+  precision but only +0.000002001 and zero LEGACY changes.
+- A larger reverse-rank/address rule reaches only 10 TP / 2 FP (83.3%). Other
+  core-name/address rules range lower. No >=99% rescue exists at systematic scale.
+  REJECT.
+
+**Rule 5 — singleton / low-support safeguard:**
+- Weak-score, tiny-margin, CE-only, and weak-or-CE cases were tested separately.
+- Best rule is a no-op. Every nontrivial rule lowers FIT F0.5. For example, emptying
+  single predictions with top score <0.68 removes 5 FP but loses 16 TP (23.8%
+  removal precision), delta -0.000022009.
+- The truth=0 improvement is more than offset by truth=1 damage. REJECT.
+
+**Rule 6 — source cardinality:**
+- Complete FIT truth mean matches/S1: S2 1.673980; S3 1.787189.
+- FIT sample prediction means: S2 1.631430 (truth 1.674197, delta -0.042766);
+  S3 1.739436 (truth 1.787610, delta -0.048174).
+- Both sources are under-predicted, not over-predicted. There is no evidence for a
+  source count cap or soft count-pruning rule.
+
+**Combined cascade and LOCO:**
+- Eligibility required a nontrivial FIT gain plus the requested precision standard.
+  Source thresholds, margin veto, numeric veto, rescue, and singleton safeguard all
+  fail eligibility. The final cascade is therefore the frozen base.
+- LEGACY base/new: 0.990187659 / 0.990187659, delta 0. Macro precision/recall remain
+  0.996702468 / 0.973844095. Truth=0/1/2/3+ remain
+  0.992383025 / 0.967443358 / 0.988960559 / 0.992060675.
+- Final LOCO deltas are 0 / 0 because no rule is retained.
+- Exact per-pair V4 LOCO scores were not persisted. Non-source-threshold individual
+  transfer diagnostics therefore use the persisted source-only V3+CE gate/drop score;
+  the audit did not recreate missing scores because that would retrain source-only
+  specialists and blends. Exact frozen V4 aggregate LOCO baselines remain
+  0.945063775 (US→India) and 0.941268164 (India→US).
+
+**Decision:**
+No inference implementation bug or large systematic rule error was found. Every
+meaningful rule gives <+0.0002 on LEGACY; most are zero or harmful. STOP. No audit
+test TSV was generated, test edges changed = 0, and HYB-FULL-V4-DIRECT-ROBUST remains
+the recommended submission.
+
+### DEC-048 — Final Submission Package Build (MoonWalkers)
+
+**Role:** Pipeline
+**Status:** built and self-checked; awaiting independent audit. **No ZIP created.**
+
+**Identity:**
+- Team: **MoonWalkers**.
+- Final public model: **HYB-FULL-V4-DIRECT-ROBUST**, public leaderboard **0.985378**, LEGACY_DEV_V1 0.99019.
+- Package folder: `MoonWalkers_submission/`.
+  - `output/`: matching_results.tsv and candidate_pairs.tsv.
+  - `code/business_entity_resolution/`: `src/` (34 files), `README.md`, `requirements.txt`.
+  - `Documentation_template.md` (official template, filled).
+
+**Outputs:**
+
+| File | sha256 | Rows | Bytes | Source |
+|---|---|---|---|---|
+| matching_results.tsv | `c4e4d8b4599f55bde4126765a17a3a5f9a8a0bf7b50d941b977f53df7f99f3ce` (= the leaderboard file, verified before and after copy) | 1,732,544 | 97,760,356 | `output/HYB-FULL-V4-DIRECT-ROBUST/` |
+| candidate_pairs.tsv | `ec83d5903667f9ab7601d8a4db07f92073bffea57637c2a505e41a2e441faf6c` | 1,732,544 | 1,165,641,468 | same run |
+
+- candidate_pairs.tsv is the complete ret-v3 test candidate set that the final model scored (`pairs_test_v3/36d0ed0845b2`, 88,700,966 pairs, per-S1 ordered by final score).
+- The official validator passes plain and with `--check-ids`.
+- 11 independent schema checks pass, including matched ⊆ candidates for every S1.
+
+**Code:**
+- `src/` is the exact local-import closure (32 modules + `__init__`) of the final pipeline, plus the new orchestrator `run_pipeline.py` (47 stages).
+- Two edits to the copied modules, neither changing algorithm or output logic:
+  1. `config.py`: `BER_ROOT` environment override of the working root.
+  2. `v4_dualce.py`: reduced to the final path. The direct-evidence features, specialist, a MiniLM-free
+     `final-blend` and `test-side` remain; the rejected MiniLM / ablation / LOCO code is removed.
+- **Byte-exact check:** in a read-only sandbox the package code re-fitted the final blend (coefficients,
+  intercept and standardization **bit-identical** to the frozen model), rebuilt the test score side and
+  decoded. Both output files came out byte-identical (same sha256 values), validator `--check-ids` PASS.
+- Static audit:
+  - `py_compile` passes; no missing local imports.
+  - No absolute or user paths, no TODO / FIXME.
+  - No France / country strings, no HTTP / API / geocoding calls.
+  - Every Hugging Face load is revision-pinned.
+- Smoke test on a deterministic data subset (6k train S1, 4k test S1), in a temp root:
+  - all 33 modules import; `run_pipeline --list` works;
+  - preprocess, split v1, ret-v2 reverse / fallback and training (Config A → 52 features → LightGBM) run;
+  - the test writer produces correctly shaped TSVs, and the organizer validator `--check-ids` passes.
+
+**Models** (licences re-verified on Hugging Face at the pinned revisions):
+- `BAAI/bge-m3` @ `5617a9f61b028005a4858fdac845db406aefb181`: MIT, 567,754,752 parameters, embeddings.
+- `BAAI/bge-reranker-v2-m3` @ `953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e`: Apache-2.0, ≈ 568M, fine-tuned cross-encoder.
+- MiniLM is not part of the final model.
+
+**Environment:** Python 3.10.20. `requirements.txt` has 29 exact pins (numpy 1.25.2, pandas 2.3.3,
+lightgbm 4.7.0, torch 2.11.0+cu128, transformers 5.17.0, sentence-transformers 6.1.0, …).
+
+**Known reproduction notes:**
+- A full retrain is subject to GPU / LightGBM numeric non-determinism at about the 1e-6 level.
+- Train embeddings were originally computed incrementally; `embed_train` recomputes them in one pass.
+- The v2 split manifest only rebuilds on the full official training data (v1 checksum assertion).
+- The team-member list in the documentation must be completed by the team.

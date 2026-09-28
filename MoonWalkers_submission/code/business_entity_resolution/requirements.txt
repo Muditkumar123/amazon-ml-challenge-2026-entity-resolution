@@ -1,0 +1,41 @@
+# MoonWalkers — Business Entity Resolution (Amazon ML Challenge 2026)
+# Python 3.10 (3.10.20 used), Linux x86_64. Exact versions of the environment that produced the final
+# submission (conda env "ber310-shootout" = "ber310" + the GPU stack). CUDA 12.8 wheels for torch:
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+# core numerics / data
+numpy==1.25.2
+pandas==2.3.3
+pyarrow==24.0.0
+scipy==1.9.3
+scikit-learn==1.7.2
+joblib==1.2.0
+threadpoolctl==3.7.0
+numba==0.60.0
+llvmlite==0.43.0
+rapidfuzz==3.14.5
+
+# gradient boosting
+lightgbm==4.7.0
+
+# GPU / pretrained models (bge-m3 embeddings, bge-reranker-v2-m3 cross-encoder)
+torch==2.11.0+cu128
+triton==3.6.0
+transformers==5.17.0
+sentence-transformers==6.1.0
+tokenizers==0.23.2
+safetensors==0.8.0
+huggingface_hub==1.33.0
+
+# transitive, pinned for exactness
+tqdm==4.70.1
+regex==2026.9.10
+PyYAML==6.0.3
+filelock==4.0.3
+fsspec==2026.9.0
+packaging==26.0
+typing_extensions==4.16.0
+Jinja2==3.1.6
+networkx==3.4.2
+sympy==1.14.0
+pillow==12.3.0
