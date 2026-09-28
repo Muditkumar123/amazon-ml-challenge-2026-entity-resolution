@@ -3059,3 +3059,71 @@ lightgbm 4.7.0, torch 2.11.0+cu128, transformers 5.17.0, sentence-transformers 6
 - Train embeddings were originally computed incrementally; `embed_train` recomputes them in one pass.
 - The v2 split manifest only rebuilds on the full official training data (v1 checksum assertion).
 - The team-member list in the documentation must be completed by the team.
+
+### DEC-049 — Independent Final Package Audit
+
+**Date:** 2026-09-28
+**Role:** Audit
+**Status:** **PASS — READY TO SUBMIT**
+
+**Package audited:** `MoonWalkers_submission/`, prepared by the pipeline in
+DEC-048. All checks below were repeated independently against the files on disk rather than accepted
+from the package handoff.
+
+**Changes made by the audit (documentation/packaging only):**
+- Replaced the incomplete team placeholder with the authoritative members: Mudit Kumar, Reehan
+  Sharma, and Vedika Jain.
+- Expanded both pretrained-model revisions in `Documentation_template.md` to their exact 40-character
+  commits.
+- Corrected the `run_pipeline.py` help example from nonexistent `stage1_train` to
+  `stage1_train_fold0`.
+- None of these changes affects model, candidate, decode, or output behavior.
+
+**Independent output and provenance checks:**
+- `matching_results.tsv`: 1,732,544 data rows, 97,760,356 bytes, SHA-256
+  `c4e4d8b4599f55bde4126765a17a3a5f9a8a0bf7b50d941b977f53df7f99f3ce`.
+- `candidate_pairs.tsv`: 1,732,544 data rows, 88,700,966 candidate edges, 1,165,641,468 bytes,
+  SHA-256 `ec83d5903667f9ab7601d8a4db07f92073bffea57637c2a505e41a2e441faf6c`.
+- Both package files are byte-identical to `output/HYB-FULL-V4-DIRECT-ROBUST/`. A fresh replay with
+  the packaged writer from frozen ret-v3 cache `36d0ed0845b2` and final score side
+  `stage2_v4_stage2_bge_direct` reproduced both files byte-for-byte.
+- Independent streaming checks found zero malformed rows, wrong-order S1 IDs, duplicate list IDs,
+  null literals, invalid line endings, or matched-not-in-candidate pairs. The 5,844,516 emitted
+  targets are globally unique after drop-contested ownership.
+- The organizer validator passed both plain and `--check-ids` modes (9,969,589 valid target IDs).
+
+**Code, documentation, and compliance:**
+- Required package topology only: `output/`, `code/`, and `Documentation_template.md`; no symlinks,
+  caches, temporary files, raw data, checkpoints, logs, or secrets.
+- Python 3.10.20 production environment exactly matches all 29 pinned requirements and `pip check`
+  passes. Compile, local-import closure, all 45 external stage argument parsers, and all 47 pipeline
+  stage mappings pass.
+- A fresh `/tmp` copy with `BER_ROOT` ran preprocessing, blocking, pair-feature construction, tiny
+  LightGBM training, inference, output writing, and validator `--check-ids` on a deterministic official
+  data subset. `strace` found zero accesses to the original Challenge tree during the run.
+- Final architecture, threshold 0.65, disagreement gate (Stage-1 < 0.5 requires final >= 0.85), final
+  score side, and drop-contested ownership agree across code, README, documentation, frozen report,
+  and replay.
+- Exact loaded parameter counts: bge-m3 567,754,752 (MIT) and bge-reranker-v2-m3 567,755,777
+  (Apache-2.0), both at the documented pinned commits and below 8B. No other pretrained model is on
+  the final execution path.
+- No external business lookup, geocoding, enrichment, test-label use, public-score tuning, or
+  country-specific final inference rule was found. Country literals occur only in diagnostics/LOCO
+  helpers; there is no France literal in packaged Python source.
+- The official documentation section order and prompts are preserved, all required fields are filled,
+  and no unresolved template placeholder remains.
+
+**Final archive:**
+- Path: `MoonWalkers_submission.zip`
+- Size: 523,930,176 bytes (500 MiB)
+- SHA-256: `c8c9403988926570a0baa4f3976963aa5a2a3b8fcc794182f889b7502f1643f2`
+- ZIP root, streamed member hashes, CRC test, no-symlink/junk checks, fresh extraction, extracted
+  compile/import audit, and extracted 47-stage entrypoint check all pass.
+
+**Residual caveats:**
+- The full 15–24 hour training pipeline was not rerun during this independent package audit; frozen
+  cache replay was byte-exact and the full isolated CPU smoke path passed.
+- `stacking.py` retains lazy helpers from the rejected XGBoost experiment. No final stage calls them,
+  and XGBoost is intentionally not added as an unrelated production dependency.
+
+**Decision:** No critical blocker remains. Submit `MoonWalkers_submission.zip` as audited.

@@ -7,7 +7,7 @@ artifacts already exist where the underlying module supports it.
 
     python -m src.run_pipeline --list
     python -m src.run_pipeline                          # everything, train + test
-    python -m src.run_pipeline --from stage1_train      # resume
+    python -m src.run_pipeline --from stage1_train_fold0  # resume
     python -m src.run_pipeline --only write_submission  # one stage
 
 Final outputs: ``output/matching_results.tsv`` and ``output/candidate_pairs.tsv`` (+ inference_report.json).

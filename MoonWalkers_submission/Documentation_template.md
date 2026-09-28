@@ -1,7 +1,11 @@
 # ML Challenge 2026: Business Entity Resolution Solution Template
 
 **Team Name:** MoonWalkers  
-**Team Members:** Mudit [TEAM TO COMPLETE: remaining member names]  
+**Team Members:**
+- Mudit Kumar
+- Reehan Sharma
+- Vedika Jain
+
 **Submission Date:** 2026-09-27 (final leaderboard submission); package prepared 2026-09-28
 
 ---
@@ -145,13 +149,15 @@ accents, hyphens and case for every lexical feature.
   - Parameters: lr 0.05, 63 leaves, min 100 per leaf, feature / bagging fraction 0.8, L2 1.0, deterministic,
     up to 10,000 rounds with early stopping on a 10% S1 hold-out.
   - Training: 3-fold S1-level out-of-fold on FIT_POOL (best iterations 6,305 / 6,084 / 6,342).
-- **Cross-encoder:** `BAAI/bge-reranker-v2-m3` (Apache-2.0, ≈ 568M parameters, revision 953dc6f6…).
+- **Cross-encoder:** `BAAI/bge-reranker-v2-m3` (Apache-2.0, ≈ 568M parameters, revision
+  `953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e`).
   - Fine-tuned per fold on up to 1M label-free "hard" training pairs: 1 epoch, batch 32, lr 2e-5, bf16, max length 128.
   - Text format: `[S1 NAME] … [S1 ADDRESS] …` / `[TARGET NAME] … [TARGET ADDRESS] …`.
 - **Stage-2:** LightGBM, 3-fold cross-fit on 110 features (best iterations 400 / 461 / 370).
 - **Direct-evidence specialist:** regularized LightGBM (31 leaves, min 500 per leaf, L2 10), 3-fold OOF on the hard-pair band.
 - **Final score:** logistic regression fitted on FIT out-of-fold band rows over logit(Stage-2), the standardized CE score and logit(specialist).
-- **Embeddings:** `BAAI/bge-m3` (MIT, 567.8M parameters, revision 5617a9f6…) for retrieval and cosine features.
+- **Embeddings:** `BAAI/bge-m3` (MIT, 567.8M parameters, revision
+  `5617a9f61b028005a4858fdac845db406aefb181`) for retrieval and cosine features.
 
 **Threshold selection method:**
 - A single global threshold was tuned for entity-level macro F0.5 on LEGACY_DEV_V1 (**t = 0.65**).
