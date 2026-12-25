@@ -973,7 +973,7 @@
       "EXP-005A": true,
       "EXP-005E": true
     },
-    "freeze_commit": "8a319c2",
+    "freeze_commit": "aeb506b",
     "freeze_commit_precedes_prediction_files": true,
     "pair_signature": "0e2d73f71daa",
     "final_gate_reported_touched": false,

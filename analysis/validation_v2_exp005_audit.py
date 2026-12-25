@@ -550,7 +550,7 @@ def _audit_discipline(root: Path) -> dict:
         hashes_match[name] = _sha256(root / "models" / name / "model.txt") == item["model_sha256"]
         metadata = json.loads((root / "models" / name / "metadata.json").read_text())
         thresholds_match[name] = metadata["threshold"] == item["frozen_threshold"]
-    freeze_commit = "8a319c2"
+    freeze_commit = "aeb506b"
     commit_time = int(
         subprocess.check_output(
             ["git", "show", "-s", "--format=%ct", freeze_commit], cwd=root, text=True

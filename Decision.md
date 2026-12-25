@@ -56,7 +56,7 @@ reproduced on the server (EXP-003-SERVER-CHECK): every validation metric is iden
 and the normalized data, split manifest and all candidate pairs/features are
 bitwise identical. EXP-003-SERVER-CHECK is the same-machine reference for later
 experiments. The submission (EXP-003, `output/`) is unchanged. The repository is
-now under git (baseline commit `d4f87ca` = migrated EXP-003 state).
+now under git (baseline commit `c4bdf5c` = migrated EXP-003 state).
 
 **Update 2026-09-26 (pipeline, hybrid ensemble):** the best pipeline at ablation scale (250k FIT S1)
 is ret-v2 retrieval → feat-v2 (52 classical + 15 retrieval + 14 target-competition) + bge-m3 cosines →
@@ -891,7 +891,7 @@ pipeline packages. The pinned numpy 1.25.2 / scipy 1.9.3 have no 3.13 wheels.
 
 **Decision:**
 Conda env `ber310` (Python 3.10.20) with every pinned version installed unchanged.
-Git initialised; baseline commit `d4f87ca` is the migrated EXP-003 state. Untracked
+Git initialised; baseline commit `c4bdf5c` is the migrated EXP-003 state. Untracked
 large artifacts (models, caches, submission) are pinned by sha256 in
 `ARTIFACT_CHECKSUMS.sha256`. EXP-003-SERVER-CHECK is the same-machine reference.
 Thread policy for new work: 32 threads for numba and LightGBM, never all 128.
@@ -1511,7 +1511,7 @@ experiment was not run.
   time must not be used as a clean scaling benchmark.
 
 **AUDIT_V2 discipline and result:**
-- Commit `8a319c2` froze exactly EXP-005A and EXP-005E, their thresholds, model
+- Commit `aeb506b` froze exactly EXP-005A and EXP-005E, their thresholds, model
   hashes, pair signature, blocking, and features before either AUDIT prediction file
   was written. Only those two experiments have AUDIT_V2 predictions.
 - Model hashes remain unchanged and frozen thresholds 0.68 / 0.66 equal metadata.
