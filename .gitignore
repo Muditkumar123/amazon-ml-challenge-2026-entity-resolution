@@ -37,3 +37,6 @@ models/**/xgb_*.json
 models/**/model_fold*/
 MoonWalkers_submission/output/
 MoonWalkers_submission.zip
+
+# Per-record split derived from training labels; rebuilt by src/split.py
+manifests/split_v2_seed2026.parquet

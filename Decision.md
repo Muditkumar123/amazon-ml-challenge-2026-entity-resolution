@@ -1511,7 +1511,7 @@ experiment was not run.
   time must not be used as a clean scaling benchmark.
 
 **AUDIT_V2 discipline and result:**
-- Commit `67bd08d` froze exactly EXP-005A and EXP-005E, their thresholds, model
+- Commit `900143f` froze exactly EXP-005A and EXP-005E, their thresholds, model
   hashes, pair signature, blocking, and features before either AUDIT prediction file
   was written. Only those two experiments have AUDIT_V2 predictions.
 - Model hashes remain unchanged and frozen thresholds 0.68 / 0.66 equal metadata.
