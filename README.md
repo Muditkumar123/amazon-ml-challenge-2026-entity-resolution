@@ -1,263 +1,117 @@
-# ML Challenge 2026 Problem Statement
+# Business Entity Resolution: Amazon ML Challenge 2026
 
-## Business Entity Resolution Challenge
+Matching noisy business records across three data sources, with no shared IDs and one country that never appears in the training data.
 
-In large-scale commercial platforms, business identity data arrives from multiple independent sources — each contributing partial, noisy fragments of information about the same real-world entities. These fragments share no common identifiers, and the challenge of determining which records refer to the same business is known as Entity Resolution (ER). Your challenge is to build an ML solution that, given business records from 3 independent data sources with noisy and inconsistent fields, determines which records across sources refer to the same real-world business entity.
+**Author:** Mudit Kumar · **Team:** MoonWalkers
 
-Source 1 is the deduplicated reference source. Your task is to find all matching records from Source 2 and Source 3 for each Source 1 entity. A Source 1 entity may match zero, one, or many records from Source 2 and Source 3.
+| Result | Value |
+|---|---|
+| **Public leaderboard rank (all India)** | **421** |
+| **Public leaderboard score (macro F0.5)** | **0.985378** |
+| Held-out development score (macro F0.5) | 0.99019 |
+| Development macro precision / recall | 0.99670 / 0.97384 |
+| Candidate recall before matching | 99.13% at about 49 candidates per record |
 
-### File Format
+## The problem
 
-**All files in this challenge are tab-separated (`.tsv`), and your submissions must be tab-separated too.** Tabs are used because business addresses and the ID list columns both contain commas. Read them with an explicit tab separator, for example:
+The same business can appear in several databases with a different spelling, a shuffled address or another script. The task is to find which records describe the same real-world business.
 
-```python
-import pandas as pd
-df = pd.read_csv("dataset/train/train_source1.tsv", sep="\t")
-```
+- **Source 1** is the clean reference list. For each of its records, find every matching record in **Source 2** and **Source 3**. There may be none, one or many.
+- Each record has only an ID, a business name, an address and a country.
+- Training data covers the US and India. The test set adds **France**, which has no training examples.
+- External data, business lookups and geocoding are not allowed. Models must be MIT or Apache-2.0 licensed, with at most 8 billion parameters.
 
-Reading a `.tsv` without `sep="\t"` will silently produce a single column containing the whole line.
+| Split | Source 1 | Source 2 | Source 3 | Countries |
+|---|---|---|---|---|
+| Train | 2,206,821 | 5,034,616 | 5,285,603 | US, India |
+| Test | 1,732,544 | 4,887,273 | 5,082,316 | India, US, France (15% of Source 1) |
 
-### Data Description:
-
-Each source file (`*_source1.tsv`, `*_source2.tsv`, `*_source3.tsv`) has the following columns:
-
-1. **entity_id:** Unique identifier for the record. The prefix indicates the source — `S1-`, `S2-`, or `S3-`.
-2. **business_name:** Name of the business entity (may contain abbreviations, legal suffixes, typos, transliterations)
-3. **business_address:** Address of the business (may contain partial addresses, format variations, missing components, landmark-based references)
-4. **country:** Country label for the record. The **training** data covers `US` and `India`. The **test** set additionally contains a third country, `France`, that does **not** appear in the training data. Treat `country` as an open set of string labels: do **not** hard-code, filter, or one-hot your pipeline to only `{US, India}`, and remember that every test entity — `France` included — must appear in your submission.
-
-There is no separate *source* column — a record's source is given by its `entity_id` prefix (`S1-`/`S2-`/`S3-`) and by which file it appears in.
-
-The ground truth file (`train_ground_truth.tsv`) has two columns:
-
-1. **source1_entity_id:** The `entity_id` of a Source 1 record
-2. **matched_entity_ids:** Comma-separated list of matching `entity_id`s from Source 2 and/or Source 3 (empty when the entity has no matches)
-
-**Noise Patterns to Expect:**
-
-- **Name variations:** Abbreviations (Corp vs. Corporation, Pvt vs. Private, Ltd vs. Limited), legal suffix inconsistencies, DBA/trade names, punctuation differences (& vs. "and"), word-order transpositions, typos
-- **Address variations:** Abbreviations (Rd vs. Road, St vs. Street), transliteration variants, missing components (no PIN code, no state), landmark-based references (Near SBI ATM), municipal numbering formats, component reordering
-
-### Dataset Details:
-
-- **Training Dataset:** Business records across 3 sources with ground truth matching labels
-- **Test Set:** Business records across 3 sources without matching labels
-
-### File Descriptions:
-
-*Training files*
-
-1. **dataset/train/train_source1.tsv:** Source 1 training records (the deduplicated reference source)
-2. **dataset/train/train_source2.tsv:** Source 2 training records
-3. **dataset/train/train_source3.tsv:** Source 3 training records
-4. **dataset/train/train_ground_truth.tsv:** Ground truth matching labels for the training set
-
-*Test files*
-
-1. **dataset/test/test_source1.tsv:** Source 1 test records. Generate matches for every entity in this file.
-2. **dataset/test/test_source2.tsv:** Source 2 test records
-3. **dataset/test/test_source3.tsv:** Source 3 test records
-
-No ground truth is provided for the test set. To measure your own performance, hold out a validation split from the training data and score it yourself using the F_0.5 formula given below.
-
-### Output Format:
-
-Your solution produces **two** tab-separated files, both placed in the `output/`
-folder of your final submission package (see *Final Submission Package* below):
-
-1. **`matching_results.tsv`** — your final entity matches. **This is the only file
-   scored on the leaderboard** — it is what you upload to the Portal during the challenge.
-2. **`candidate_pairs.tsv`** — the candidate set your blocking / candidate-generation
-   stage produced, before your final matching model narrowed it down.
-
-#### matching_results.tsv
-
-Your final entity matches:
-
-| Column | Description |
-| --- | --- |
-| source1_entity_id | The `entity_id` of a Source 1 record |
-| matched_entity_ids | Comma-separated list of matching `entity_id`s from Source 2 and/or Source 3 |
-
-**Example** (columns separated by a single tab, ID lists separated by commas with no quoting):
+**Metric.** F0.5 is calculated for each Source 1 record and then averaged. It penalises a wrong match more than a missed one. A record with no true match scores 1 only if the prediction is empty.
 
 ```
-source1_entity_id	matched_entity_ids
-S1-00001	S2-00047,S2-00193,S3-00812
-S1-00002	S3-00004
-S1-00003	
+F0.5 = (1.25 × Precision × Recall) / (0.25 × Precision + Recall)
 ```
 
-**Important:**
+The organisers' full statement is in [PROBLEM_STATEMENT.md](PROBLEM_STATEMENT.md).
 
-- Every Source 1 entity in the test set must have exactly one row
-- Leave `matched_entity_ids` empty for entities with no matches (singletons)
-- No duplicate entity IDs within a single ID list
-- ID lists must only contain Source 2 or Source 3 IDs that exist in the test set
+## My approach
 
-#### candidate_pairs.tsv
+Comparing every pair is not feasible, so the pipeline first finds a short list of candidates, then scores them with increasingly expensive models.
 
-The candidate set from your blocking stage — every Source 2 / Source 3 record you
-considered a plausible match for each Source 1 entity, *before* your final matching
-model narrowed it down. This is the **exact set of records you feed into your matching model
-for inference** — the final candidate list *just before* the ML model scores them, not
-the raw output of an early blocking pass you later filter further. If your pipeline has
-several blocking/filtering stages, `candidate_pairs.tsv` is the *last* one: whatever
-your model actually runs inference over. Every ID in `matching_results.tsv` should
-therefore appear here.
-
-It is **not scored on the leaderboard**; we use it to analyse blocking quality (recall
-ceiling, reduction ratio) and to verify your pipeline.
-
-| Column | Description |
-| --- | --- |
-| source1_entity_id | The `entity_id` of a Source 1 record |
-| candidate_entity_ids | Comma-separated list of candidate `entity_id`s from Source 2 and/or Source 3 |
-
-**Example:**
-
-```
-source1_entity_id	candidate_entity_ids
-S1-00001	S2-00047,S2-00193,S3-00812,S3-00999
-S1-00002	S3-00004
-S1-00003	
+```mermaid
+flowchart TD
+    A[Raw records] --> B[Normalise names and addresses]
+    B --> C[Candidate retrieval<br/>TF-IDF in both directions + bge-m3 embeddings]
+    C --> D[Stage 1: LightGBM<br/>90 pair features]
+    D -->|uncertain pairs| E[Fine-tuned cross-encoder<br/>bge-reranker-v2-m3]
+    D --> F[Stage 2: LightGBM<br/>110 features]
+    E --> F
+    F -->|uncertain pairs| G[Direct-evidence model<br/>and logistic blend]
+    F --> H[Decision rules]
+    G --> H
+    H --> I[Final matches]
 ```
 
-Same rules as `matching_results.tsv`: one row per Source 1 entity, `candidate_entity_ids`
-empty when blocking found no candidates, S2-/S3- IDs only, no duplicates within a list.
-Your final matches should be a **subset** of your candidates (a matched ID that never
-appeared as a candidate signals a pipeline bug — the validator warns about it).
+1. **Retrieve candidates.** TF-IDF search runs from Source 1 to the targets and back again. Extra channels handle records with little or no address and names in Indic scripts, and `bge-m3` embeddings recover matches that share few words. This leaves 88.7 million test pairs, about 51 per record.
+2. **Score each pair.** A LightGBM model uses 90 features: name and address similarity, number agreement, retrieval ranks, embedding similarity, and how strongly other records compete for the same target.
+3. **Re-read the uncertain pairs.** A `bge-reranker-v2-m3` cross-encoder, fine-tuned on hard training pairs, reads both records together.
+4. **Judge pairs in context.** A second LightGBM model adds the cross-encoder score and compares each pair with the other candidates for the same record and target.
+5. **Check direct evidence.** A small specialist model looks at conflicts such as different house numbers, units or unmatched words. A logistic regression blends it with the earlier scores.
+6. **Decide cautiously.** A pair is kept if its score is at least 0.65, or 0.85 if Stage 1 gave it less than 0.5. A target claimed by more than one Source 1 record is dropped.
 
-**Validate before submitting:** a helper script `utils/validate_submission.py` (stdlib
-only, no dependencies) checks both files against every rule above so you can catch a
-rejection locally instead of spending a submission on it. Run it from this
-`student_resource/` directory:
+Models that feed a later stage are trained in three folds split by Source 1 record, so later stages learn from out-of-fold predictions. There are no country-specific rules.
+
+## Results
+
+| Version | Main change | Development F0.5 | Public F0.5 |
+|---|---|---|---|
+| EXP-003 | One LightGBM model, forward retrieval only | 0.95485 | ≈ 0.94 |
+| EXP-005F | Full training pool, longer training | 0.96153 | 0.949 |
+| HYB-FULL-1 | Reverse retrieval, competition features, embeddings, two stages | 0.97978 | not submitted |
+| HYB-FULL-V3 | Neural retrieval and fine-tuned cross-encoder | 0.99014 | 0.984 * |
+| V3.1-ROBUST | Cautious decision rules | 0.98991 | 0.985 |
+| **V4-DIRECT-ROBUST (final)** | Direct-evidence model and blend | **0.99019** | **0.985378** |
+
+\* Submitted with an added rule that gives each target to its highest-scoring record.
+
+**Unseen countries.** To estimate performance on a country with no training data, I trained on one country and tested on the other:
+
+| Train → test | F0.5 |
+|---|---|
+| US → India | 0.94506 |
+| India → US | 0.94127 |
+
+**How to read these numbers.** The development score comes from 50,000 Source 1 records kept out of model training. The score threshold and several design choices were tuned on them, so it is slightly optimistic. The public leaderboard is the independent check.
+
+**What still goes wrong.** Most missed matches are records with an empty address (84% when measured on HYB-FULL-V3). When several businesses share a name, the name alone cannot separate them.
+
+**What did not help:** XGBoost, a second cross-encoder, probability calibration, separate thresholds per source, and matching on core names without legal suffixes. [Decision.md](Decision.md) records each experiment and why it was kept or dropped.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| [MoonWalkers_submission/](MoonWalkers_submission/) | Final pipeline and the methodology document |
+| [src/](src/) | Development code, including experiments that were dropped |
+| [models/](models/) | Metrics and settings for each experiment |
+| [analysis/](analysis/) | Data analysis and result checks |
+| [tests/](tests/) | Unit tests |
+| [Decision.md](Decision.md) | Full experiment and decision log |
+
+## Running it
+
+The dataset, trained models and submission files are not in this repository. Place the official data under `MoonWalkers_submission/code/business_entity_resolution/dataset/`, then run:
 
 ```bash
-python3 utils/validate_submission.py \
-    --matching output/matching_results.tsv \
-    --candidate output/candidate_pairs.tsv \
-    --test-dir dataset/test
+cd MoonWalkers_submission/code/business_entity_resolution
+conda create -n moonwalkers python=3.10 pip -y && conda activate moonwalkers
+pip install -r requirements.txt
+python -m src.run_pipeline --list          # show the stages
+python -m src.run_pipeline --gpu0 cuda:0   # run everything
 ```
 
-It prints `PASS` (exit 0) when the files are safe to submit, or a numbered list of issues
-to fix (exit 1). It only reads your output files and the test source files; it does not
-compute your score.
+A full run needs about 250 GB of disk and a 40 GB GPU. I used a machine with 252 GB of RAM and two NVIDIA A100s. Expect about 15 hours with parallel jobs, or 24 hours on one GPU. The [pipeline README](MoonWalkers_submission/code/business_entity_resolution/README.md) covers each stage.
 
-### Final Submission Package:
+The final step was reproduced byte for byte from the saved models. The full training run has not been repeated from scratch.
 
-In addition to your live leaderboard uploads, **every team submits a single zip
-archive** with your code and outputs. We use it to reproduce your results, audit your
-blocking, and check the fair-play and model-license rules — the top teams' packages are
-reviewed in detail before the final rankings are confirmed.
-
-Structure:
-
-```
-<team_name>_submission.zip
-├── output/
-│   ├── matching_results.tsv        # final matches (same file you upload to the leaderboard)
-│   └── candidate_pairs.tsv         # your blocking candidate set
-├── code/
-│   └── business_entity_resolution/
-│       ├── src/                    # all your source code
-│       ├── README.md               # how to reproduce end-to-end (data → blocking → matching → output)
-│       └── requirements.txt        # pinned dependencies / environment
-└── Documentation_template.md       # your methodology write-up (this filled-in template)
-```
-
-- **`output/`** — the two TSV files described above: `matching_results.tsv` and
-  `candidate_pairs.tsv`.
-- **`code/business_entity_resolution/`** — a self-contained, runnable copy of your
-  pipeline. Put all source under `src/`, and include a `README.md` with exact run
-  instructions plus a `requirements.txt` (or equivalent environment file) pinning
-  versions. Anyone should be able to regenerate both output files from the
-  training/test data using only what is in this folder.
-- **Methodology document** — fill in the provided `Documentation_template.md` and drop
-  it straight into the zip (the filled-in `.md` is fine; a `.pdf` export works too). No
-  need to rename it.
-
-### Constraints:
-
-1. Format your output exactly as described above. Submissions that fail validation will not be evaluated. You should see a `SCORED` status with your F_0.5 score if the output is correctly formatted.
-2. `matched_entity_ids` must only reference entities from Source 2 or Source 3. Self-matches to Source 1, and IDs that do not exist in the test set, will be rejected.
-3. Every Source 1 entity must appear in your submission. Missing entities will cause rejection.
-4. Duplicate entity IDs in any ID list will cause rejection, as will duplicate `source1_entity_id` rows.
-5. Final model should be a MIT/Apache 2.0 License model and up to 8 Billion parameters.
-
-### Evaluation Criteria:
-
-Submissions are evaluated using **F_β Score (β = 0.5)** — a precision-heavy metric that penalizes false merges (matching two different businesses) more than missed matches.
-
-**Formula:**
-
-```
-F_0.5 = (1.25 × Precision × Recall) / (0.25 × Precision + Recall)
-```
-
-Computed as a **macro-average**: F_0.5 is calculated per Source 1 entity, then averaged across **all** Source 1 entities in the evaluation set.
-
-Singletons are included in that average. A Source 1 entity with no true matches scores 1.0 when you correctly predict an empty list, and 0.0 when you predict any match for it. Correctly identifying singletons therefore earns credit, and false merges on them are penalised.
-
-**Why precision-heavy?** In real-world entity resolution, merging two distinct businesses (false positive) is more damaging than missing a link (false negative). F_0.5 weights precision 2× over recall.
-
-**Example:**
-
-- Your model predicts S1-00001 matches [S2-00047, S2-00193, S3-00812]
-- Ground truth says S1-00001 matches [S2-00047, S3-00812]
-- Precision = 2/3, Recall = 2/2 = 1.0
-- F_0.5 = (1.25 × 0.667 × 1.0) / (0.25 × 0.667 + 1.0) = **0.714**
-
-### Leaderboard Information:
-
-- **Public Leaderboard:** During the challenge, rankings will be based on a subset of the test set to provide real-time feedback on your model's performance.
-- **Private Leaderboard:** After the challenge ends, the private leaderboard will be revealed, which uses the remaining portion of the test set for evaluation.
-- **Final Rankings:** The final decision will be based on the private leaderboard.
-
-You submit predictions for the full test set in both cases; the split is applied during scoring.
-
-### Submission Requirements:
-
-1. **Leaderboard (during the challenge):** upload `matching_results.tsv` in the Portal —
-   tab-separated, with the exact column names described above. This is what drives the
-   public and private leaderboards.
-2. **Final submission package:** submit the single zip described in *Final Submission
-   Package* above — `output/` with **both** `matching_results.tsv` (final matches) and
-   `candidate_pairs.tsv` (your candidate-generation / blocking set fed to the model),
-   `code/business_entity_resolution/` (runnable pipeline), and your methodology document.
-   All teams must submit it; the top teams' packages are reviewed before the final
-   rankings are confirmed.
-3. Your methodology document must describe:
-   - Methodology used
-   - Candidate generation / blocking strategy
-   - Model architecture and feature engineering
-   - Any other relevant information about the approach
-
-   A template for this documentation is provided in `Documentation_template.md`. There is no page limit — prioritise clarity and technical depth over brevity.
-
-### **Academic Integrity and Fair Play:**
-
-**⚠️ STRICTLY PROHIBITED: External Data Lookup**
-
-Participants are **STRICTLY NOT ALLOWED** to use external databases, APIs, or services to look up business identities or resolve entities. This includes but is not limited to:
-
-- Using commercial entity resolution APIs or services
-- Looking up business registrations from government databases
-- Using geocoding APIs to normalize addresses
-- Any external data augmentation from internet sources
-
-**Enforcement:**
-
-- All submitted approaches, methodologies, and code pipelines will be thoroughly reviewed and verified
-- Any evidence of external data lookup will result in **immediate disqualification**
-
-**Fair Play:** This challenge is designed to test your machine learning and data science skills using only the provided training data.
-
-### Tips for Success:
-
-- Invest in a strong blocking/candidate generation strategy — it determines the upper bound of your recall
-- Explore string similarity features (Jaccard, Levenshtein, TF-IDF cosine) for name and address matching
-- Pay attention to country specific address patterns
-- Consider the precision-recall trade-off carefully — F_0.5 rewards precision more than recall
-- Do not neglect singletons — correctly predicting "no match" is worth a full 1.0 on that entity
-- Validate your own output format against the rules above before submitting
+**Pretrained models:** [`BAAI/bge-m3`](https://huggingface.co/BAAI/bge-m3) (MIT) and [`BAAI/bge-reranker-v2-m3`](https://huggingface.co/BAAI/bge-reranker-v2-m3) (Apache-2.0).
