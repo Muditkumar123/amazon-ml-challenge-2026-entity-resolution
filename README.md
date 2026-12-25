@@ -2,7 +2,7 @@
 
 Matching noisy business records across three data sources, with no shared IDs and one country that never appears in the training data.
 
-**Author:** Mudit Kumar · **Team:** MoonWalkers
+**Author:** Mudit Kumar · **Team:** MoonWalkers · **Teammates:** Reehan Sharma, Vedika Jain
 
 | Result | Value |
 |---|---|
